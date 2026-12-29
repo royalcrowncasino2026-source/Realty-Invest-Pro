@@ -8,8 +8,10 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
+<div class="toast" id="toastBox"></div>
+
 <div class="app">
-  <header class="topbar">
+  <header class="topbar" id="topBar" style="display:none">
     <div class="brand" onclick="go('home')">
       <div class="brand-badge">RP</div>
       <div>
@@ -17,128 +19,244 @@
         <div class="brand-sub">REAL ESTATE WEALTH</div>
       </div>
     </div>
-    <div class="top-actions" id="topAuthActions" style="display:none">
-      <button class="icon-btn" onclick="go('wallet')">🔔 <span id="notifCount">0</span></button>
-      <button class="avatar-pill" onclick="toggleDropdown()">
-        <span class="avatar-circle" id="headerAvatar">A</span>
+    <div class="top-actions">
+      <button class="pill-btn" onclick="go('wallet')">🔔 <span id="notifCount">0</span></button>
+      <button class="pill-btn" onclick="toggleDropdown()">
+        <span class="avatar-sm" id="headerAvatar">A</span>
         <span id="headerName">Member</span> ▾
       </button>
       <div class="dropdown" id="profileDropdown">
         <button onclick="go('account');toggleDropdown()">👤 Profile & Photo</button>
-        <button onclick="go('wallet');toggleDropdown()">💳 Recharge & Notices</button>
-        <button onclick="toggleSound();toggleDropdown()">🔊 Sound: <span id="soundState">ON</span></button>
+        <button onclick="go('wallet');toggleDropdown()">💳 Wallet & Notices</button>
+        <button onclick="toggleSound();toggleDropdown()">🔊 Click Sound: <span id="soundState">ON</span></button>
         <button onclick="logoutUser()" style="color:var(--err)">🚪 Logout</button>
       </div>
     </div>
   </header>
 
-  <div class="toast" id="toastBox"></div>
+  <!-- AUTH FULL MOBILE VIEW (NO WELCOME VOICE) -->
+  <section class="screen active auth-wrap" id="screen-auth">
+    <div>
+      <div class="auth-hero">
+        <div class="auth-top">
+          <div class="brand">
+            <div class="brand-badge">RP</div>
+            <div>
+              <div class="brand-title">RealtyInvest<span>Pro</span>™</div>
+              <div class="brand-sub">REAL ESTATE WEALTH</div>
+            </div>
+          </div>
+          <button class="pill-btn">🌐 EN ▾</button>
+        </div>
+        <h1 id="authHeading">Welcome <span>Back</span></h1>
+        <p id="authSub">Invest Smart. Grow Global.</p>
+      </div>
 
-  <section class="screen active" id="screen-auth">
-    <div class="hero">
-      <h1>Invest Smart.<br><span>Grow Global.</span></h1>
-      <p>Dubai & Global Real Estate Wealth Platform • INR (₹) Settlement</p>
+      <div class="auth-box">
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Login</button>
+          <button class="auth-tab" id="tabRegister" onclick="switchAuthTab('register')">Register</button>
+        </div>
+
+        <div id="loginForm">
+          <input id="loginId" placeholder="Enter Mobile Number or Email" autocomplete="username" />
+          <input id="loginPass" type="password" placeholder="Enter Password" autocomplete="current-password" />
+          <div class="flex-between mb">
+            <label class="muted xs"><input type="checkbox" checked style="width:auto;margin:0 4px 0 0" />Remember Me</label>
+            <button type="button" class="btn-outline" style="border:0;padding:2px 4px" onclick="openModal('forgotModal')">Forgot Password?</button>
+          </div>
+          <button class="btn-gold full" onclick="handleLogin()">Login →</button>
+        </div>
+
+        <div id="registerForm" style="display:none">
+          <input id="regName" placeholder="Full Name" />
+          <input id="regMobile" placeholder="+91 Mobile Number (Unique)" />
+          <input id="regEmail" type="email" placeholder="Email Address (Unique)" />
+          <input id="regPass" type="password" placeholder="Create Password" />
+          <input id="regPass2" type="password" placeholder="Confirm Password" />
+          <input id="regRef" placeholder="Referral Code (Optional)" />
+          <div class="muted xs mb">Starting Bonus: ₹0 • Duplicate Email/Mobile Blocked</div>
+          <button class="btn-gold full" onclick="handleRegister()">Register Now →</button>
+        </div>
+        <div class="center muted xs mt">🛡️ Your Data is 100% Secure & Encrypted</div>
+      </div>
     </div>
-    <div class="card gold-card">
-      <div class="auth-tabs">
-        <button class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Login</button>
-        <button class="auth-tab" id="tabRegister" onclick="switchAuthTab('register')">Register</button>
-      </div>
-      <div id="loginForm">
-        <input id="loginId" placeholder="Registered Gmail or Mobile Number" />
-        <input id="loginPass" type="password" placeholder="Password" />
-        <button class="btn-gold full" onclick="handleLogin()">Login →</button>
-        <div class="right-gap"><button class="btn-outline" onclick="openModal('forgotModal')">Forgot Password? (Direct Gmail Reset)</button></div>
-      </div>
-      <div id="registerForm" style="display:none">
-        <input id="regName" placeholder="Full Name" />
-        <input id="regMobile" placeholder="Mobile Number (Unique)" />
-        <input id="regEmail" type="email" placeholder="Gmail / Email Address (Unique)" />
-        <input id="regPass" type="password" placeholder="Create Password" />
-        <input id="regRef" placeholder="Referral Code (Optional)" />
-        <div class="muted gap-sm">Starting Bonus: ₹0 • Duplicate Email/Mobile Blocked</div>
-        <button class="btn-gold full" onclick="handleRegister()">Register Now →</button>
-      </div>
+
+    <div class="auth-footer">
+      <b>RealtyInvestPro</b>
+      <div>Building Wealth Together • Dubai & Global Real Estate</div>
     </div>
   </section>
 
+  <!-- HOME -->
   <section class="screen" id="screen-home">
     <div class="hero">
-      <h1>Invest Smart.<br><span>Grow Global.</span></h1>
+      <h2>Invest Smart.<br><span>Grow Global.</span></h2>
       <p>UAE Real Estate Portfolios • Instant Cloud Sync</p>
       <button class="btn-gold" onclick="go('invest')">Explore Opportunities →</button>
     </div>
+
     <div class="card gold-card">
-      <div class="muted">Recharge Wallet Balance (Plan Purchase Only)</div>
-      <div class="stat-num" id="homeRechargeBal">₹0</div>
-      <div class="grid-3 gap-top">
-        <div><div class="muted">Earning</div><b id="homeEarningBal">₹0</b></div>
-        <div><div class="muted">Invested</div><b id="homeInvested">₹0</b></div>
-        <div><div class="muted">Level</div><b id="homeLevel" class="gold-txt">None</b></div>
+      <div class="flex-between">
+        <div>
+          <div class="muted xs">Account Overview • Recharge Wallet</div>
+          <div class="stat-lg" id="homeRechargeBal">₹0</div>
+        </div>
+        <span class="pill pill-ok" id="homeLevel">None</span>
+      </div>
+      <div class="grid-3 mt">
+        <div><div class="muted xs">Earning</div><b id="homeEarningBal">₹0</b></div>
+        <div><div class="muted xs">Invested</div><b id="homeInvested">₹0</b></div>
+        <div><div class="muted xs">Approved</div><b id="homeApproved">₹0</b></div>
       </div>
     </div>
-    <div class="grid-4 gap-md">
-      <button class="quick-btn" onclick="go('invest')">📈<br>Invest Now</button>
-      <button class="quick-btn" onclick="go('wallet')">💳<br>Recharge</button>
-      <button class="quick-btn" onclick="openWithdrawFlow()">🏦<br>Withdraw</button>
-      <button class="quick-btn" onclick="go('team')">👥<br>My Team</button>
+
+    <div class="grid-4 mt">
+      <button class="tile" onclick="go('invest')"><div class="ic">📈</div>Invest Now</button>
+      <button class="tile" onclick="openWithdrawFlow()"><div class="ic">🏦</div>Withdraw</button>
+      <button class="tile" onclick="go('team')"><div class="ic">👥</div>My Team</button>
+      <button class="tile" onclick="go('wallet')"><div class="ic">💳</div>Wallet</button>
     </div>
+
+    <div class="grid-2 mt">
+      <div class="card" style="margin-top:0">
+        <div class="muted xs">Invest Team</div>
+        <b id="homeRefCode" class="gold">—</b>
+        <div class="muted xs mt">3-Level Network Active</div>
+      </div>
+      <div class="card" style="margin-top:0">
+        <div class="muted xs">Wallet Account</div>
+        <div class="flex-between mt">
+          <button class="btn-green" style="padding:7px 10px;font-size:11px" onclick="go('wallet')">+ Add Money</button>
+          <button class="btn-gold" style="padding:7px 10px;font-size:11px" onclick="openWithdrawFlow()">Withdraw</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- UAE REGULATORY ACCREDITATION GRID (NO INDIA) -->
     <div class="card">
-      <div class="flex-between gap-sm"><b>UAE Regulatory Accreditation</b><span class="verified">✓ Verified</span></div>
+      <div class="flex-between mb">
+        <div>
+          <b>UAE Regulatory Accreditation Grid</b>
+          <div class="muted xs">Official Registrations & Verifications</div>
+        </div>
+        <span class="pill pill-ok">✓ Verified</span>
+      </div>
       <div class="grid-2">
-        <div class="acc-item"><b>Dubai DET</b><br><span class="muted">Trade Licence</span><div class="verified">✓ Verified</div></div>
-        <div class="acc-item"><b>UAE Economic Register</b><br><span class="muted">CN-1234567</span><div class="verified">✓ Verified</div></div>
-        <div class="acc-item"><b>Federal Tax Authority</b><br><span class="muted">FTA Registered</span><div class="verified">✓ Verified</div></div>
-        <div class="acc-item"><b>Corporate Tax</b><br><span class="muted">Active Filing</span><div class="verified">✓ Verified</div></div>
-        <div class="acc-item"><b>Dubai Customs</b><br><span class="muted">Cleared</span><div class="verified">✓ Verified</div></div>
-        <div class="acc-item"><b>Free Zone Authority</b><br><span class="muted">DMCC Active</span><div class="verified">✓ Verified</div></div>
+        <div class="uae-card"><span class="badge">✓ Verified</span><b>Dubai DET — Trade Licence</b><span class="xs" style="color:#466157">Active UAE Permit</span></div>
+        <div class="uae-card"><span class="badge">✓ Verified</span><b>UAE National Economic Register</b><span class="xs" style="color:#466157">CN-1234567</span></div>
+        <div class="uae-card"><span class="badge">✓ Verified</span><b>Federal Tax Authority (FTA)</b><span class="xs" style="color:#466157">FTA Registered</span></div>
+        <div class="uae-card"><span class="badge">✓ Verified</span><b>Corporate Tax Registration</b><span class="xs" style="color:#466157">Active Filing</span></div>
+        <div class="uae-card"><span class="badge">✓ Verified</span><b>Dubai Customs</b><span class="xs" style="color:#466157">Cleared</span></div>
+        <div class="uae-card"><span class="badge">✓ Verified</span><b>Dubai Free Zone Authority</b><span class="xs" style="color:#466157">DMCC Active</span></div>
       </div>
     </div>
-  </section>
 
-  <section class="screen" id="screen-invest">
+    <!-- ABOUT REALTYINVESTPRO (UAE / DUBAI FOCUS) -->
     <div class="card">
-      <div class="flex-between"><b>11 Investment Plans</b><span class="pill" id="investWalletPill">Recharge: ₹0</span></div>
-      <div class="muted top-xs">Principal does NOT return to wallet. Only Recharge Wallet can buy plans.</div>
+      <b>About RealtyInvestPro</b>
+      <p class="muted mt" style="line-height:1.5">
+        RealtyInvestPro is a global real estate investment marketplace connecting investors with vetted Dubai residences, commercial towers, and institutional assets with transparent settlement.
+      </p>
+      <div class="row"><b>Our Mission</b><span class="muted xs">Verified UAE property yield</span></div>
+      <div class="row" style="border-bottom:0"><b>Our Vision</b><span class="muted xs">Borderless wealth access</span></div>
     </div>
-    <div class="grid-2" id="plansGrid"></div>
   </section>
 
+  <!-- INVEST (BIG PHOTO PER PLAN 1-11) -->
+  <section class="screen" id="screen-invest">
+    <div class="hero">
+      <h2>Luxury Residences<br><span>Project — Dubai</span></h2>
+      <p>Principal does NOT return to wallet. Only Recharge Wallet can buy plans.</p>
+      <div class="flex-between">
+        <span class="pill" id="investWalletPill">Recharge: ₹0</span>
+        <span class="pill pill-ok">11 Active Plans</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="flex-between"><b>Construction Progress</b><span class="ok" style="font-weight:800">68%</span></div>
+      <div class="prog-bar"><div class="prog-fill"></div></div>
+      <div class="muted xs">Current Phase: Structural Work • UAE Real Estate</div>
+    </div>
+    <div class="grid-2 mt" id="plansGrid"></div>
+  </section>
+
+  <!-- TEAM -->
   <section class="screen" id="screen-team">
     <div class="card gold-card">
       <b>Invite & Referral Link</b>
-      <div class="muted gap-sm" id="myRefCode">—</div>
-      <button class="btn-gold" onclick="copyRef()">Copy Referral Link</button>
+      <div class="muted mt" id="myRefCode">—</div>
+      <button class="btn-gold mt" onclick="copyRef()">Copy Referral Link</button>
+    </div>
+    <div class="card">
+      <b>3-Level Commission Structure</b>
+      <div class="row"><span>Level 1 • Direct Referrals</span><span class="pill pill-ok">10%</span></div>
+      <div class="row"><span>Level 2 • Secondary Network</span><span class="pill">5%</span></div>
+      <div class="row" style="border-bottom:0"><span>Level 3 • Extended Network</span><span class="pill">2%</span></div>
     </div>
     <div class="card">
       <b>Active Investments (No Principal Refund)</b>
-      <div id="myInvestmentsList" class="muted top-xs">No plans purchased yet.</div>
+      <div id="myInvestmentsList" class="muted mt">No plans purchased yet.</div>
     </div>
   </section>
 
+  <!-- WALLET -->
   <section class="screen" id="screen-wallet">
-    <div class="card gold-card">
-      <b>Submit Recharge Request (1:1 Credit After Admin Approval)</b>
-      <input id="recAmount" type="number" placeholder="Amount in ₹ (e.g. 1150)" class="top-xs" />
-      <input id="recUtr" placeholder="UTR / Reference Number" />
-      <button class="btn-gold full" onclick="submitRecharge()">Submit Recharge Request</button>
+    <div class="hero">
+      <h2>Wallet <span>Account</span></h2>
+      <p>Manage your wallet, submit recharge proof & track transactions.</p>
     </div>
+    <div class="card gold-card">
+      <div class="muted xs">Available Recharge Balance</div>
+      <div class="stat-lg" id="walletRechargeBal">₹0</div>
+      <div class="grid-2 mt">
+        <button class="btn-green" onclick="document.getElementById('recAmount').focus()">+ Add Money</button>
+        <button class="btn-gold" onclick="openWithdrawFlow()">↑ Withdraw</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabQR" onclick="switchPayTab('qr')">Payment QR Code</button>
+        <button class="auth-tab" id="tabUPI" onclick="switchPayTab('upi')">UPI Details</button>
+      </div>
+      <div id="payQRBox" class="center">
+        <div class="qr-box"><img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=upi://pay?pa=realtyinvestpro@upi&pn=RealtyInvestPro" alt="QR" /></div>
+        <div class="muted xs">Scan QR to pay, then enter Amount & UTR below</div>
+      </div>
+      <div id="payUPIBox" style="display:none">
+        <div class="upi-pill"><span>realtyinvestpro@upi</span><button class="btn-gold" style="padding:5px 10px;font-size:11px" onclick="copyUPI()">Copy</button></div>
+        <div class="muted xs mt">GPay • PhonePe • Paytm • BHIM Supported</div>
+      </div>
+
+      <label class="dropzone mt">
+        ☁️ <b>Upload Payment Screenshot</b><br>
+        <span class="muted xs" id="proofLabel">JPG, PNG (Max 5MB) — Optional Proof</span>
+        <input type="file" accept="image/*" hidden onchange="handleProofFile(event)" />
+      </label>
+      <input id="recAmount" type="number" placeholder="Amount in ₹ (e.g. 1150)" />
+      <input id="recUtr" placeholder="Enter UTR / Transaction ID" />
+      <button class="btn-gold full" onclick="submitRecharge()">Upload & Submit Recharge</button>
+    </div>
+
     <div class="card">
       <b>Recharge Notices (Instant Log with Name & Mobile)</b>
-      <div id="rechargeNoticesList" class="muted top-xs">No recharge notices yet.</div>
+      <div id="rechargeNoticesList" class="muted mt">No recharge notices yet.</div>
     </div>
+
     <div class="card">
-      <div class="flex-between"><b>Withdrawals</b><button class="btn-outline" onclick="openWithdrawFlow()">Check Level & Withdraw</button></div>
-      <div id="withdrawalsList" class="muted top-xs">No withdrawal requests yet.</div>
+      <b>Transaction History & Withdrawals</b>
+      <div id="withdrawalsList" class="muted mt">No withdrawal requests yet.</div>
     </div>
   </section>
 
+  <!-- ACCOUNT -->
   <section class="screen" id="screen-account">
     <div class="card gold-card center">
-      <div class="avatar-circle avatar-lg" id="accAvatar">A</div>
+      <div class="avatar-lg" id="accAvatar">A</div>
       <b id="accName">—</b>
-      <div class="muted" id="accMeta">—</div>
-      <label class="btn-outline upload-btn">Upload Profile Photo
+      <div class="muted xs mt" id="accMeta">—</div>
+      <label class="btn-outline mt" style="display:inline-block;cursor:pointer">Upload Profile Photo
         <input type="file" accept="image/*" hidden onchange="uploadAvatar(event)" />
       </label>
     </div>
@@ -146,12 +264,13 @@
       <b>Level Progression Rules</b>
       <div class="row"><span>Silver</span><span class="pill">First Investment</span></div>
       <div class="row"><span>Gold</span><span class="pill">₹1,150+ Recharge</span></div>
-      <div class="row"><span>Crown (Withdraw Unlock)</span><span class="pill">₹2,500+ Plan</span></div>
+      <div class="row" style="border-bottom:0"><span>Crown (Withdraw Unlock)</span><span class="pill">₹2,500+ Plan</span></div>
     </div>
   </section>
 
-  <div class="ticker-wrap" id="tickerWrap" style="display:none">
-    <div class="ticker"><span class="dot"></span><span id="tickerText">Live Withdrawal: R***41 • ₹2,450 • Completed • 3s ago</span></div>
+  <div class="ticker-bar" id="tickerWrap" style="display:none">
+    <span class="dot"></span>
+    <span id="tickerText">Live Withdrawal: A***92 • ₹1,250 • Completed • 3s ago</span>
   </div>
 
   <nav class="bottom-nav" id="bottomNav" style="display:none">
@@ -166,24 +285,24 @@
 <div class="modal-bg" id="forgotModal">
   <div class="modal">
     <b>Forgot Password (Direct Gmail Reset)</b>
-    <div class="muted gap-sm">No OTP required. Enter your registered Gmail & new password.</div>
+    <div class="muted xs mt mb">No OTP required. Enter registered Gmail & new password.</div>
     <input id="fpEmail" type="email" placeholder="Registered Gmail" />
     <input id="fpPass" type="password" placeholder="New Password" />
     <button class="btn-gold full" onclick="resetPasswordDirect()">Update Password</button>
-    <button class="btn-outline full top-xs" onclick="closeModal('forgotModal')">Close</button>
+    <button class="btn-outline full mt" onclick="closeModal('forgotModal')">Close</button>
   </div>
 </div>
 
 <div class="modal-bg" id="withdrawModal">
   <div class="modal">
     <b id="wdTitle">Withdrawal Status</b>
-    <p class="muted gap-sm" id="wdDesc"></p>
+    <p class="muted mt mb" id="wdDesc"></p>
     <div id="wdFormWrap" style="display:none">
       <input id="wdAmount" type="number" placeholder="Withdrawal Amount (₹)" />
       <input id="wdDetails" placeholder="UPI ID or Bank Account Details" />
       <button class="btn-gold full" onclick="submitWithdrawal()">Submit Withdrawal</button>
     </div>
-    <button class="btn-outline full top-xs" onclick="closeModal('withdrawModal')">Close</button>
+    <button class="btn-outline full mt" onclick="closeModal('withdrawModal')">Close</button>
   </div>
 </div>
 
