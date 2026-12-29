@@ -1,312 +1,142 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>RealtyInvestPro — Real Estate Wealth</title>
-  <link rel="stylesheet" href="./styles.css" />
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-</head>
-<body>
-<div class="toast" id="toastBox"></div>
-
-<div class="app">
-  <header class="topbar" id="topBar" style="display:none">
-    <div class="brand" onclick="go('home')">
-      <div class="brand-badge">RP</div>
-      <div>
-        <div class="brand-title">RealtyInvest<span>Pro</span>™</div>
-        <div class="brand-sub">REAL ESTATE WEALTH</div>
-      </div>
-    </div>
-    <div class="top-actions">
-      <button class="pill-btn" onclick="go('wallet')">🔔 <span id="notifCount">0</span></button>
-      <button class="pill-btn" onclick="toggleDropdown()">
-        <span class="avatar-sm" id="headerAvatar">A</span>
-        <span id="headerName">Member</span> ▾
-      </button>
-      <div class="dropdown" id="profileDropdown">
-        <button onclick="go('account');toggleDropdown()">👤 Profile & Photo</button>
-        <button onclick="go('wallet');toggleDropdown()">💳 Wallet & Notices</button>
-        <button onclick="toggleSound();toggleDropdown()">🔊 Click Sound: <span id="soundState">ON</span></button>
-        <button onclick="logoutUser()" style="color:var(--err)">🚪 Logout</button>
-      </div>
-    </div>
-  </header>
-
-  <!-- AUTH FULL MOBILE VIEW (NO WELCOME VOICE) -->
-  <section class="screen active auth-wrap" id="screen-auth">
-    <div>
-      <div class="auth-hero">
-        <div class="auth-top">
-          <div class="brand">
-            <div class="brand-badge">RP</div>
-            <div>
-              <div class="brand-title">RealtyInvest<span>Pro</span>™</div>
-              <div class="brand-sub">REAL ESTATE WEALTH</div>
-            </div>
-          </div>
-          <button class="pill-btn">🌐 EN ▾</button>
-        </div>
-        <h1 id="authHeading">Welcome <span>Back</span></h1>
-        <p id="authSub">Invest Smart. Grow Global.</p>
-      </div>
-
-      <div class="auth-box">
-        <div class="auth-tabs">
-          <button class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Login</button>
-          <button class="auth-tab" id="tabRegister" onclick="switchAuthTab('register')">Register</button>
-        </div>
-
-        <div id="loginForm">
-          <input id="loginId" placeholder="Enter Mobile Number or Email" autocomplete="username" />
-          <input id="loginPass" type="password" placeholder="Enter Password" autocomplete="current-password" />
-          <div class="flex-between mb">
-            <label class="muted xs"><input type="checkbox" checked style="width:auto;margin:0 4px 0 0" />Remember Me</label>
-            <button type="button" class="btn-outline" style="border:0;padding:2px 4px" onclick="openModal('forgotModal')">Forgot Password?</button>
-          </div>
-          <button class="btn-gold full" onclick="handleLogin()">Login →</button>
-        </div>
-
-        <div id="registerForm" style="display:none">
-          <input id="regName" placeholder="Full Name" />
-          <input id="regMobile" placeholder="+91 Mobile Number (Unique)" />
-          <input id="regEmail" type="email" placeholder="Email Address (Unique)" />
-          <input id="regPass" type="password" placeholder="Create Password" />
-          <input id="regPass2" type="password" placeholder="Confirm Password" />
-          <input id="regRef" placeholder="Referral Code (Optional)" />
-          <div class="muted xs mb">Starting Bonus: ₹0 • Duplicate Email/Mobile Blocked</div>
-          <button class="btn-gold full" onclick="handleRegister()">Register Now →</button>
-        </div>
-        <div class="center muted xs mt">🛡️ Your Data is 100% Secure & Encrypted</div>
-      </div>
-    </div>
-
-    <div class="auth-footer">
-      <b>RealtyInvestPro</b>
-      <div>Building Wealth Together • Dubai & Global Real Estate</div>
-    </div>
-  </section>
-
-  <!-- HOME -->
-  <section class="screen" id="screen-home">
-    <div class="hero">
-      <h2>Invest Smart.<br><span>Grow Global.</span></h2>
-      <p>UAE Real Estate Portfolios • Instant Cloud Sync</p>
-      <button class="btn-gold" onclick="go('invest')">Explore Opportunities →</button>
-    </div>
-
-    <div class="card gold-card">
-      <div class="flex-between">
-        <div>
-          <div class="muted xs">Account Overview • Recharge Wallet</div>
-          <div class="stat-lg" id="homeRechargeBal">₹0</div>
-        </div>
-        <span class="pill pill-ok" id="homeLevel">None</span>
-      </div>
-      <div class="grid-3 mt">
-        <div><div class="muted xs">Earning</div><b id="homeEarningBal">₹0</b></div>
-        <div><div class="muted xs">Invested</div><b id="homeInvested">₹0</b></div>
-        <div><div class="muted xs">Approved</div><b id="homeApproved">₹0</b></div>
-      </div>
-    </div>
-
-    <div class="grid-4 mt">
-      <button class="tile" onclick="go('invest')"><div class="ic">📈</div>Invest Now</button>
-      <button class="tile" onclick="openWithdrawFlow()"><div class="ic">🏦</div>Withdraw</button>
-      <button class="tile" onclick="go('team')"><div class="ic">👥</div>My Team</button>
-      <button class="tile" onclick="go('wallet')"><div class="ic">💳</div>Wallet</button>
-    </div>
-
-    <div class="grid-2 mt">
-      <div class="card" style="margin-top:0">
-        <div class="muted xs">Invest Team</div>
-        <b id="homeRefCode" class="gold">—</b>
-        <div class="muted xs mt">3-Level Network Active</div>
-      </div>
-      <div class="card" style="margin-top:0">
-        <div class="muted xs">Wallet Account</div>
-        <div class="flex-between mt">
-          <button class="btn-green" style="padding:7px 10px;font-size:11px" onclick="go('wallet')">+ Add Money</button>
-          <button class="btn-gold" style="padding:7px 10px;font-size:11px" onclick="openWithdrawFlow()">Withdraw</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- UAE REGULATORY ACCREDITATION GRID (NO INDIA) -->
-    <div class="card">
-      <div class="flex-between mb">
-        <div>
-          <b>UAE Regulatory Accreditation Grid</b>
-          <div class="muted xs">Official Registrations & Verifications</div>
-        </div>
-        <span class="pill pill-ok">✓ Verified</span>
-      </div>
-      <div class="grid-2">
-        <div class="uae-card"><span class="badge">✓ Verified</span><b>Dubai DET — Trade Licence</b><span class="xs" style="color:#466157">Active UAE Permit</span></div>
-        <div class="uae-card"><span class="badge">✓ Verified</span><b>UAE National Economic Register</b><span class="xs" style="color:#466157">CN-1234567</span></div>
-        <div class="uae-card"><span class="badge">✓ Verified</span><b>Federal Tax Authority (FTA)</b><span class="xs" style="color:#466157">FTA Registered</span></div>
-        <div class="uae-card"><span class="badge">✓ Verified</span><b>Corporate Tax Registration</b><span class="xs" style="color:#466157">Active Filing</span></div>
-        <div class="uae-card"><span class="badge">✓ Verified</span><b>Dubai Customs</b><span class="xs" style="color:#466157">Cleared</span></div>
-        <div class="uae-card"><span class="badge">✓ Verified</span><b>Dubai Free Zone Authority</b><span class="xs" style="color:#466157">DMCC Active</span></div>
-      </div>
-    </div>
-
-    <!-- ABOUT REALTYINVESTPRO (UAE / DUBAI FOCUS) -->
-    <div class="card">
-      <b>About RealtyInvestPro</b>
-      <p class="muted mt" style="line-height:1.5">
-        RealtyInvestPro is a global real estate investment marketplace connecting investors with vetted Dubai residences, commercial towers, and institutional assets with transparent settlement.
-      </p>
-      <div class="row"><b>Our Mission</b><span class="muted xs">Verified UAE property yield</span></div>
-      <div class="row" style="border-bottom:0"><b>Our Vision</b><span class="muted xs">Borderless wealth access</span></div>
-    </div>
-  </section>
-
-  <!-- INVEST (BIG PHOTO PER PLAN 1-11) -->
-  <section class="screen" id="screen-invest">
-    <div class="hero hero-invest">
-      <h2>Luxury Residences<br><span>Project — Dubai</span></h2>
-      <p>Principal does NOT return to wallet. Only Recharge Wallet can buy plans.</p>
-      <div class="flex-between">
-        <span class="pill" id="investWalletPill">Recharge: ₹0</span>
-        <span class="pill pill-ok">11 Active Plans</span>
-      </div>
-    </div>
-    <div class="card">
-      <div class="flex-between"><b>Construction Progress</b><span class="ok" style="font-weight:800">68%</span></div>
-      <div class="prog-bar"><div class="prog-fill"></div></div>
-      <div class="muted xs">Current Phase: Structural Work • UAE Real Estate</div>
-    </div>
-    <div class="grid-2 mt" id="plansGrid"></div>
-  </section>
-
-  <!-- TEAM -->
-  <section class="screen" id="screen-team">
-    <div class="card gold-card">
-      <b>Invite & Referral Link</b>
-      <div class="muted mt" id="myRefCode">—</div>
-      <button class="btn-gold mt" onclick="copyRef()">Copy Referral Link</button>
-    </div>
-    <div class="card">
-      <b>3-Level Commission Structure</b>
-      <div class="row"><span>Level 1 • Direct Referrals</span><span class="pill pill-ok">10%</span></div>
-      <div class="row"><span>Level 2 • Secondary Network</span><span class="pill">5%</span></div>
-      <div class="row" style="border-bottom:0"><span>Level 3 • Extended Network</span><span class="pill">2%</span></div>
-    </div>
-    <div class="card">
-      <b>Active Investments (No Principal Refund)</b>
-      <div id="myInvestmentsList" class="muted mt">No plans purchased yet.</div>
-    </div>
-  </section>
-
-  <!-- WALLET -->
-  <section class="screen" id="screen-wallet">
-    <div class="hero hero-wallet">
-      <h2>Wallet <span>Account</span></h2>
-      <p>Manage your wallet, submit recharge proof & track transactions.</p>
-    </div>
-    <div class="card gold-card">
-      <div class="muted xs">Available Recharge Balance</div>
-      <div class="stat-lg" id="walletRechargeBal">₹0</div>
-      <div class="grid-2 mt">
-        <button class="btn-green" onclick="document.getElementById('recAmount').focus()">+ Add Money</button>
-        <button class="btn-gold" onclick="openWithdrawFlow()">↑ Withdraw</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="auth-tabs">
-        <button class="auth-tab active" id="tabQR" onclick="switchPayTab('qr')">Payment QR Code</button>
-        <button class="auth-tab" id="tabUPI" onclick="switchPayTab('upi')">UPI Details</button>
-      </div>
-      <div id="payQRBox" class="center">
-        <div class="qr-box"><img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=upi://pay?pa=realtyinvestpro@upi&pn=RealtyInvestPro" alt="QR" /></div>
-        <div class="muted xs">Scan QR to pay, then enter Amount & UTR below</div>
-      </div>
-      <div id="payUPIBox" style="display:none">
-        <div class="upi-pill"><span>realtyinvestpro@upi</span><button class="btn-gold" style="padding:5px 10px;font-size:11px" onclick="copyUPI()">Copy</button></div>
-        <div class="muted xs mt">GPay • PhonePe • Paytm • BHIM Supported</div>
-      </div>
-
-      <label class="dropzone mt">
-        ☁️ <b>Upload Payment Screenshot</b><br>
-        <span class="muted xs" id="proofLabel">JPG, PNG (Max 5MB) — Optional Proof</span>
-        <input type="file" accept="image/*" hidden onchange="handleProofFile(event)" />
-      </label>
-      <input id="recAmount" type="number" placeholder="Amount in ₹ (e.g. 1150)" />
-      <input id="recUtr" placeholder="Enter UTR / Transaction ID" />
-      <button class="btn-gold full" onclick="submitRecharge()">Upload & Submit Recharge</button>
-    </div>
-
-    <div class="card">
-      <b>Recharge Notices (Instant Log with Name & Mobile)</b>
-      <div id="rechargeNoticesList" class="muted mt">No recharge notices yet.</div>
-    </div>
-
-    <div class="card">
-      <b>Transaction History & Withdrawals</b>
-      <div id="withdrawalsList" class="muted mt">No withdrawal requests yet.</div>
-    </div>
-  </section>
-
-  <!-- ACCOUNT -->
-  <section class="screen" id="screen-account">
-    <div class="card gold-card center">
-      <div class="avatar-lg" id="accAvatar">A</div>
-      <b id="accName">—</b>
-      <div class="muted xs mt" id="accMeta">—</div>
-      <label class="btn-outline mt" style="display:inline-block;cursor:pointer">Upload Profile Photo
-        <input type="file" accept="image/*" hidden onchange="uploadAvatar(event)" />
-      </label>
-    </div>
-    <div class="card">
-      <b>Portfolio Tiers</b>
-      <div class="row"><span>Silver</span><span class="pill">Active Tier</span></div>
-      <div class="row"><span>Gold</span><span class="pill">Growth Tier</span></div>
-      <div class="row" style="border-bottom:0"><span>Crown</span><span class="pill">Premier Tier</span></div>
-    </div>
-  </section>
-
-  <div class="ticker-bar" id="tickerWrap" style="display:none">
-    <span class="dot"></span>
-    <span id="tickerText">Live Withdrawal: A***92 • ₹1,250 • Completed • 3s ago</span>
-  </div>
-
-  <nav class="bottom-nav" id="bottomNav" style="display:none">
-    <button class="nav-btn active" data-tab="home" onclick="go('home')">🏠<span>Home</span></button>
-    <button class="nav-btn" data-tab="invest" onclick="go('invest')">📈<span>Invest</span></button>
-    <button class="nav-btn" data-tab="team" onclick="go('team')">👥<span>Team</span></button>
-    <button class="nav-btn" data-tab="wallet" onclick="go('wallet')">💳<span>Wallet</span></button>
-    <button class="nav-btn" data-tab="account" onclick="go('account')">👤<span>Account</span></button>
-  </nav>
-</div>
-
 <div class="modal-bg" id="forgotModal">
   <div class="modal">
-    <b>Forgot Password (Direct Gmail Reset)</b>
-    <div class="muted xs mt mb">No OTP required. Enter registered Gmail & new password.</div>
-    <input id="fpEmail" type="email" placeholder="Registered Gmail" />
+    <b>Forgot Password</b>
+    <input id="fpEmail" type="email" placeholder="Registered Email" />
     <input id="fpPass" type="password" placeholder="New Password" />
     <button class="btn-gold full" onclick="resetPasswordDirect()">Update Password</button>
-    <button class="btn-outline full mt" onclick="closeModal('forgotModal')">Close</button>
+    <button class="btn-out full mt" onclick="closeModal('forgotModal')">Close</button>
   </div>
 </div>
 
 <div class="modal-bg" id="withdrawModal">
   <div class="modal">
-    <b id="wdTitle">Withdrawal Status</b>
+    <b id="wdTitle">Withdrawal</b>
     <p class="muted mt mb" id="wdDesc"></p>
     <div id="wdFormWrap" style="display:none">
-      <input id="wdAmount" type="number" placeholder="Withdrawal Amount (₹)" />
-      <input id="wdDetails" placeholder="UPI ID or Bank Account Details" />
-      <button class="btn-gold full" onclick="submitWithdrawal()">Submit Withdrawal</button>
+      <input id="wdAmount" type="number" placeholder="Amount (₹)" />
+      <input id="wdDetails" placeholder="UPI ID or Bank Details" />
+      <button class="btn-gold full" onclick="submitWithdrawal()">Submit</button>
     </div>
-    <button class="btn-outline full mt" onclick="closeModal('withdrawModal')">Close</button>
+    <button class="btn-out full mt" onclick="closeModal('withdrawModal')">Close</button>
   </div>
 </div>
 
-<script src="./config.js"></script>
-<script src="./app.js"></script>
+<script>
+  const sb = supabase.createClient(
+    "https://haukyymlcqtxtqolfbqx.supabase.co",
+    "sb_publishable_SdDT-x6qf95uof1XLPQqJg_hru4ulhD"
+  );
+  const PLANS = [
+    { no:1, tier:"Silver", name:"Ajman One Phase 2", loc:"~650 – 1,800 sq. ft.", img:"https://sanimgcdn.com/u/1e361041a02d9bbe1d4cd38e99f3ec14.jpg", price:500, daily:300, days:7, total:2100 },
+    { no:2, tier:"Silver", name:"Verdana Residence", loc:"~400 – 1,400 sq. ft.", img:"https://sanimgcdn.com/u/f86ff8dc511dfef0db9a2c1940fd383e.jpg", price:700, daily:500, days:7, total:3500 },
+    { no:3, tier:"Silver", name:"Ghaff Land Residence", loc:"~450 – 1,250 sq. ft.", img:"https://sanimgcdn.com/u/7545f0332a662ab4f3ba6c69be56859c.jpg", price:900, daily:730, days:7, total:5110 },
+    { no:4, tier:"Silver", name:"Vista Del Mar", loc:"~850 – 3,500 sq. ft.", img:"https://sanimgcdn.com/u/7b51d43f1465c7f113ab9f0067b7ea65.jpg", price:1151, daily:900, days:10, total:9000 },
+    { no:5, tier:"Silver", name:"Elitz by Danube", loc:"~400 – 1,650 sq. ft.", img:"https://sanimgcdn.com/u/1959a43dd84df1da5cddea0e0b125e8c.jpg", price:1551, daily:1400, days:10, total:14000 },
+    { no:6, tier:"Gold", name:"Golf Views Seven City", loc:"~385 – 1,520 sq. ft.", img:"https://sanimgcdn.com/u/96e3d9321877ca9a69dac2057b277410.jpg", price:2100, daily:1951, days:10, total:19510 },
+    { no:7, tier:"Gold", name:"Al Habtoor Tower", loc:"~850 – 3,500+ sq. ft.", img:"https://sanimgcdn.com/u/004c02086866877e32695e23a783fbd3.jpg", price:2551, daily:2151, days:14, total:30114 },
+    { no:8, tier:"Crown", name:"Sharjah Garden City Villas", loc:"~3,000 – 6,000+ sq. ft.", img:"https://sanimgcdn.com/u/fa8c0c6b011d91e738d74a4811be712c.jpg", price:3100, daily:2751, days:15, total:41265 },
+    { no:9, tier:"Crown", name:"Binghatti Skyrise", loc:"~420 – 1,990 sq. ft.", img:"https://sanimgcdn.com/u/92dba31bdb83cac48a78d8547af06117.jpg", price:3551, daily:3351, days:15, total:50265 },
+    { no:10, tier:"Crown", name:"Baccarat Hotel & Residences", loc:"~2,100 – 14,000+ sq. ft.", img:"https://sanimgcdn.com/u/5f86fe25e4db2869c46c5d49232a7b79.jpg", price:5100, daily:5151, days:15, total:77265 },
+    { no:11, tier:"Crown", name:"Palm Beach Towers 3", loc:"~1,100 – 6,000+ sq. ft.", img:"https://sanimgcdn.com/u/0943d2c39a919610f1368f248c2829e5.jpg", price:4100, daily:4001, days:15, total:60015 }
+  ];
+  let currentUser = null, proofDataUrl = null, ch = null;
+  const toast = (m) => { const el = document.getElementById("toastBox"); el.textContent = m; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 3500); };
+  const openModal = (id) => document.getElementById(id).classList.add("open");
+  const closeModal = (id) => document.getElementById(id).classList.remove("open");
+  const toggleDropdown = () => document.getElementById("profileDropdown").classList.toggle("open");
+  function go(t) {
+    document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
+    document.getElementById("screen-" + t).classList.add("active");
+    document.querySelectorAll(".nav button").forEach((b) => b.classList.toggle("active", b.dataset.tab === t));
+    if (currentUser) refreshMemberData();
+  }
+  function renderPlans() {
+    document.getElementById("plansGrid").innerHTML = PLANS.map((p) => `
+      <div class="plan"><img src="${p.img}" alt="${p.name}" loading="lazy" /><div class="plan-b">
+        <div class="row-sb"><b>${p.name}</b><span class="pill">${p.tier}</span></div>
+        <div class="muted xs">${p.loc}</div>
+        <div class="plan-p">₹${p.price.toLocaleString("en-IN")}</div>
+        <div class="muted xs">Daily ₹${p.daily} • ${p.days}d • Total ₹${p.total}</div>
+        <button class="btn-gold mt" onclick="buyPlan(${p.no})">Invest Now →</button>
+      </div></div>`).join("");
+  }
+  async function handleRegister() {
+    const full_name = regName.value.trim(), mobile = regMobile.value.trim(), email = regEmail.value.trim().toLowerCase(), password_plain = regPass.value.trim();
+    if (!full_name || !mobile || !email || !password_plain) return toast("All fields required.");
+    const { data: ex } = await sb.from("members").select("id").or(`email.eq.${email},mobile.eq.${mobile}`).limit(1);
+    if (ex?.length) return toast("Already registered.");
+    const { data, error } = await sb.from("members").insert([{ full_name, mobile, email, password_plain, referral_code: "RIP" + Math.floor(1e5 + Math.random()*9e5), recharge_balance: 0, earning_balance: 0, total_invested: 0, total_recharge_approved: 0, level: "None", account_status: "active" }]).select().single();
+    if (error) return toast(error.message);
+    localStorage.setItem("rip_member_id", data.id); currentUser = data; enterApp();
+  }
+  async function handleLogin() {
+    const id = loginId.value.trim().toLowerCase(), pw = loginPass.value.trim();
+    const { data } = await sb.from("members").select("*").or(`email.eq.${id},mobile.eq.${id}`).eq("password_plain", pw).single();
+    if (!data) return toast("Invalid credentials.");
+    if (data.account_status === "banned") return toast("Account banned.");
+    localStorage.setItem("rip_member_id", data.id); currentUser = data; enterApp();
+  }
+  async function resetPasswordDirect() {
+    const { data } = await sb.from("members").update({ password_plain: fpPass.value.trim() }).eq("email", fpEmail.value.trim().toLowerCase()).select().single();
+    if (!data) return toast("Email not found.");
+    closeModal("forgotModal"); toast("Password updated.");
+  }
+  async function enterApp() {
+    topBar.style.display = "flex"; bottomNav.style.display = "grid"; tickerWrap.style.display = "flex";
+    go("home"); await refreshMemberData();
+    if (ch) sb.removeChannel(ch);
+    ch = sb.channel("rip-live").on("postgres_changes", { event: "*", schema: "public", table: "members", filter: `id=eq.${currentUser.id}` }, refreshMemberData).subscribe();
+  }
+  async function refreshMemberData() {
+    const id = localStorage.getItem("rip_member_id"); if (!id) return;
+    const { data: m } = await sb.from("members").select("*").eq("id", id).maybeSingle();
+    if (!m || m.account_status === "banned") return logoutUser();
+    currentUser = m;
+    const fmt = (n) => "₹" + Number(n || 0).toLocaleString("en-IN");
+    homeRechargeBal.textContent = walletRechargeBal.textContent = fmt(m.recharge_balance);
+    homeEarningBal.textContent = fmt(m.earning_balance); homeInvested.textContent = fmt(m.total_invested);
+    homeApproved.textContent = fmt(m.total_recharge_approved); homeLevel.textContent = m.level || "None";
+    homeRefCode.textContent = m.referral_code || "—"; investWalletPill.textContent = fmt(m.recharge_balance);
+    headerName.textContent = (m.full_name || "Member").split(" ")[0]; accName.textContent = m.full_name;
+    accMeta.textContent = `${m.email} • ${m.mobile} • ${m.level || "None"}`; myRefCode.textContent = "Code: " + m.referral_code;
+  }
+  function onProof(e) { const f = e.target.files?.[0]; if (f) { const r = new FileReader(); r.onload = () => proofDataUrl = r.result; r.readAsDataURL(f); } }
+  async function submitRecharge() {
+    if (!currentUser) return toast("Login first.");
+    const amount = Number(recAmount.value), utr_ref = recUtr.value.trim();
+    if (!amount || !utr_ref) return toast("Enter amount & UTR.");
+    await sb.from("recharge_requests").insert([{ member_id: currentUser.id, member_name: currentUser.full_name, mobile: currentUser.mobile, email: currentUser.email, amount, utr_ref, status: "pending" }]);
+    recAmount.value = recUtr.value = ""; toast("Recharge notice sent."); refreshMemberData();
+  }
+  async function buyPlan(no) {
+    const p = PLANS.find((x) => x.no === no); if (!p || !currentUser) return;
+    if (Number(currentUser.recharge_balance) < p.price) return toast("Low recharge balance.");
+    let nextLevel = currentUser.level || "None";
+    if (p.tier === "Crown") nextLevel = "Crown"; else if (p.tier === "Gold" && nextLevel !== "Crown") nextLevel = "Gold"; else if (nextLevel === "None") nextLevel = "Silver";
+    await sb.from("investments").insert([{ member_id: currentUser.id, member_name: currentUser.full_name, mobile: currentUser.mobile, plan_no: p.no, plan_name: `${p.name} (${p.tier})`, invest_amount: p.price, daily_income: p.daily, duration_days: p.days, total_income: p.total, status: "active" }]);
+    await sb.from("members").update({ recharge_balance: Number(currentUser.recharge_balance) - p.price, total_invested: Number(currentUser.total_invested) + p.price, level: nextLevel }).eq("id", currentUser.id);
+    toast(`${p.name} activated.`); refreshMemberData();
+  }
+  function openWithdrawFlow() {
+    const lvl = currentUser?.level || "None";
+    wdFormWrap.style.display = lvl === "Crown" ? "block" : "none";
+    wdTitle.textContent = lvl === "Crown" ? "100% Withdrawal Unlocked" : lvl === "Gold" ? "Upgrade to Crown Required" : lvl === "Silver" ? "Upgrade to Gold Required" : "Activate a Plan First";
+    wdDesc.textContent = lvl === "Crown" ? "Enter amount and payout details." : "Activate the required higher tier in Invest to continue.";
+    openModal("withdrawModal");
+  }
+  async function submitWithdrawal() {
+    const amount = Number(wdAmount.value), payout_details = wdDetails.value.trim();
+    if (!amount || !payout_details || amount > Number(currentUser.earning_balance)) return toast("Invalid amount.");
+    await sb.from("withdrawals").insert([{ member_id: currentUser.id, member_name: currentUser.full_name, mobile: currentUser.mobile, amount, payout_details, status: "pending" }]);
+    await sb.from("members").update({ earning_balance: Number(currentUser.earning_balance) - amount }).eq("id", currentUser.id);
+    closeModal("withdrawModal"); toast("Withdrawal submitted."); refreshMemberData();
+  }
+  function onAvatar(e) { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = async () => { await sb.from("members").update({ avatar_url: r.result }).eq("id", currentUser.id); toast("Photo updated."); refreshMemberData(); }; r.readAsDataURL(f); }
+  function copyRef() { navigator.clipboard?.writeText(location.origin + "?ref=" + currentUser.referral_code); toast("Copied."); }
+  function copyUPI() { navigator.clipboard?.writeText("realtyinvestpro@upi"); toast("UPI copied."); }
+  function logoutUser() { localStorage.removeItem("rip_member_id"); currentUser = null; location.reload(); }
+  renderPlans();
+  if (localStorage.getItem("rip_member_id")) enterApp();
+</script>
 </body>
 </html>
