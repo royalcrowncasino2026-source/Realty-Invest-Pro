@@ -1,142 +1,179 @@
-<div class="modal-bg" id="forgotModal">
-  <div class="modal">
-    <b>Forgot Password</b>
-    <input id="fpEmail" type="email" placeholder="Registered Email" />
-    <input id="fpPass" type="password" placeholder="New Password" />
-    <button class="btn-gold full" onclick="resetPasswordDirect()">Update Password</button>
-    <button class="btn-out full mt" onclick="closeModal('forgotModal')">Close</button>
-  </div>
-</div>
-
-<div class="modal-bg" id="withdrawModal">
-  <div class="modal">
-    <b id="wdTitle">Withdrawal</b>
-    <p class="muted mt mb" id="wdDesc"></p>
-    <div id="wdFormWrap" style="display:none">
-      <input id="wdAmount" type="number" placeholder="Amount (₹)" />
-      <input id="wdDetails" placeholder="UPI ID or Bank Details" />
-      <button class="btn-gold full" onclick="submitWithdrawal()">Submit</button>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+<title>RealtyInvestPro — Real Estate Wealth</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#02120d;--card:#07241b;--gold:#f4cf6a;--gold2:#c79325;--green:#20e07d;--text:#f5fbf8;--muted:#b2cec3;--err:#ff6b7a;--bd:rgba(244,207,106,.48)}
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:#010b08;color:#f5fbf8;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:hidden;min-height:100dvh;display:flex;justify-content:center}
+input{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--bd);background:#061f17;color:#f5fbf8;font-size:13px;margin-bottom:9px;outline:none}
+input::placeholder{color:#9ab8ac;opacity:1}
+input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-box-shadow:0 0 0 1000px #061f17 inset!important;-webkit-text-fill-color:#f5fbf8!important}
+.app{width:100%;max-width:440px;min-height:100dvh;background:radial-gradient(circle at top,#0a3628,#02120d 55%,#010b08);padding-bottom:106px;color:#f5fbf8}
+.screen{display:none;padding:0 12px 16px}.screen.active{display:block}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#03150f!important;border:0;border-radius:999px;padding:11px 15px;font-weight:900;cursor:pointer}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:13px;margin-top:12px;color:#f5fbf8}
+</style>
+</head>
+<body>
+<div id="toastBox" style="position:fixed;top:12px;left:50%;transform:translateX(-50%);width:92%;max-width:408px;z-index:140;display:none;background:#052119;color:#f5fbf8;border:1.5px solid #f4cf6a;border-radius:14px;padding:11px;text-align:center"></div>
+<div class="app">
+  <header id="topBar" style="display:none;position:sticky;top:0;z-index:40;align-items:center;justify-content:space-between;padding:10px 14px;background:rgba(2,18,13,.94);border-bottom:1px solid var(--bd)">
+    <div onclick="go('home')" style="display:flex;align-items:center;gap:8px;cursor:pointer">
+      <div style="width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,#f4cf6a,#c79325);color:#03150f;font-weight:900">RP</div>
+      <div><div style="font-weight:800;font-size:15px">RealtyInvest<span style="color:#20e07d">Pro</span>™</div><div style="font-size:8px;letter-spacing:1.5px;color:#f4cf6a">REAL ESTATE WEALTH</div></div>
     </div>
-    <button class="btn-out full mt" onclick="closeModal('withdrawModal')">Close</button>
-  </div>
+    <div style="display:flex;gap:7px">
+      <button class="btn-gold" style="padding:6px 10px;font-size:12px" onclick="go('wallet')">🔔 <span id="notifCount">0</span></button>
+      <button class="btn-gold" style="padding:6px 10px;font-size:12px" onclick="logoutUser()">Logout</button>
+    </div>
+  </header>
+
+  <section class="screen active" id="screen-auth" style="padding:0;min-height:100dvh;display:flex;flex-direction:column;justify-content:space-between">
+    <div style="flex:1;display:flex;flex-direction:column">
+      <div style="padding:18px 16px 34px;background:linear-gradient(180deg,rgba(2,18,13,.62),rgba(2,18,13,.97)),url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1080&q=85') center/cover">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:26px">
+          <div style="font-weight:900;font-size:16px">RealtyInvest<span style="color:#20e07d">Pro</span>™</div>
+          <span style="background:#061f17;border:1px solid var(--bd);border-radius:999px;padding:5px 10px;font-size:12px">🌐 EN ▾</span>
+        </div>
+        <h1 id="authHeading" style="margin:0;font-size:28px;font-weight:900">Welcome <span style="color:#f4cf6a">Back</span></h1>
+        <p id="authSub" style="margin:6px 0 0;font-size:13px;color:#e3f0ea">Invest Smart. Grow Global.</p>
+      </div>
+      <div class="card" style="margin:-16px 12px 10px;border:1.5px solid #f4cf6a;flex:1;display:flex;flex-direction:column;justify-content:center">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
+          <button class="btn-gold" id="tabLogin" onclick="switchAuthTab('login')">Login</button>
+          <button class="btn-gold" id="tabRegister" style="background:#061f17;color:#f5fbf8!important;border:1px solid var(--bd)" onclick="switchAuthTab('register')">Register</button>
+        </div>
+        <div id="loginForm">
+          <input id="loginId" placeholder="Mobile Number or Email" autocomplete="username" />
+          <input id="loginPass" type="password" placeholder="Password" autocomplete="current-password" />
+          <button class="btn-gold" style="width:100%" onclick="handleLogin()">Login →</button>
+          <button type="button" onclick="openModal('forgotModal')" style="width:100%;margin-top:8px;background:none;border:0;color:#f4cf6a;font-size:12px;cursor:pointer">Forgot Password?</button>
+        </div>
+        <div id="registerForm" style="display:none">
+          <input id="regName" placeholder="Full Name" />
+          <input id="regMobile" placeholder="Mobile Number (Unique)" />
+          <input id="regEmail" type="email" placeholder="Email Address (Unique)" />
+          <input id="regPass" type="password" placeholder="Create Password" />
+          <input id="regRef" placeholder="Referral Code (Optional)" />
+          <button class="btn-gold" style="width:100%" onclick="handleRegister()">Register Now →</button>
+        </div>
+      </div>
+    </div>
+    <div style="padding:14px 16px 22px;text-align:center;background:linear-gradient(180deg,rgba(4,28,20,.25),rgba(10,56,40,.96));border-top:2px solid #f4cf6a;border-radius:26px 26px 0 0">
+      <b style="color:#f4cf6a;font-size:17px">RealtyInvestPro</b>
+      <div style="font-size:11px;color:#cfe2da">Building Wealth Together • Dubai Real Estate</div>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-home">
+    <div class="card" style="border:1.5px solid #f4cf6a">
+      <div style="font-size:11px;color:#b2cec3">Recharge Wallet</div>
+      <div id="homeRechargeBal" style="font-size:26px;font-weight:900;color:#f4cf6a">₹0</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px;font-size:12px">
+        <div>Earning: <b id="homeEarningBal">₹0</b></div>
+        <div>Invested: <b id="homeInvested">₹0</b></div>
+        <div>Level: <b id="homeLevel">None</b></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
+        <button class="btn-gold" onclick="go('wallet')">+ Add Money</button>
+        <button class="btn-gold" onclick="openWithdrawFlow()">Withdraw</button>
+      </div>
+    </div>
+    <div class="card">
+      <b>UAE Regulatory Accreditation Grid</b>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;color:#06231a">
+        <div style="background:#f7fbf9;border-radius:12px;padding:9px;font-size:11px"><b>Dubai DET</b><br>Trade Licence</div>
+        <div style="background:#f7fbf9;border-radius:12px;padding:9px;font-size:11px"><b>UAE Register</b><br>CN-1234567</div>
+        <div style="background:#f7fbf9;border-radius:12px;padding:9px;font-size:11px"><b>FTA UAE</b><br>Tax Registered</div>
+        <div style="background:#f7fbf9;border-radius:12px;padding:9px;font-size:11px"><b>DMCC Free Zone</b><br>Active Filing</div>
+      </div>
+    </div>
+    <div class="card"><b>About RealtyInvestPro</b><p style="margin:6px 0 0;font-size:12px;color:#b2cec3">UAE real estate investment marketplace with transparent settlement.</p></div>
+  </section>
+
+  <section class="screen" id="screen-invest">
+    <div class="card"><b>11 Active UAE Plans</b> • <span id="investWalletPill" style="color:#f4cf6a">₹0</span>
+      <div style="height:8px;background:rgba(255,255,255,.12);border-radius:999px;margin-top:6px"><div style="width:68%;height:100%;background:linear-gradient(90deg,#20e07d,#f4cf6a);border-radius:999px"></div></div>
+    </div>
+    <div id="plansGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px"></div>
+  </section>
+
+  <section class="screen" id="screen-team">
+    <div class="card"><b>Referral Code:</b> <span id="myRefCode" style="color:#f4cf6a">—</span><button class="btn-gold" style="display:block;margin-top:8px" onclick="copyRef()">Copy Link</button></div>
+    <div class="card" id="myInvestmentsList">No plans purchased yet.</div>
+  </section>
+
+  <section class="screen" id="screen-wallet">
+    <div class="card">
+      <div style="font-size:11px;color:#b2cec3">Available Recharge Balance</div>
+      <div id="walletRechargeBal" style="font-size:26px;font-weight:900;color:#f4cf6a">₹0</div>
+      <div style="background:#fff;border-radius:12px;padding:8px;width:136px;height:136px;margin:8px auto"><img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=realtyinvestpro@upi&pn=RealtyInvestPro" style="width:100%;height:100%;object-fit:contain" /></div>
+      <input id="recAmount" type="number" placeholder="Amount ₹" />
+      <input id="recUtr" placeholder="UTR / Transaction ID" />
+      <button class="btn-gold" style="width:100%" onclick="submitRecharge()">Submit Recharge</button>
+    </div>
+    <div class="card" id="rechargeNoticesList">No recharge notices yet.</div>
+    <div class="card" id="withdrawalsList">No withdrawals yet.</div>
+  </section>
+
+  <section class="screen" id="screen-account">
+    <div class="card" style="text-align:center"><b id="accName">—</b><div id="accMeta" style="font-size:12px;color:#b2cec3;margin-top:4px"></div></div>
+  </section>
+
+  <nav id="bottomNav" style="display:none;position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:440px;height:58px;background:#02120d;border-top:1px solid var(--bd);grid-template-columns:repeat(5,1fr);z-index:45">
+    <button onclick="go('home')" style="background:none;border:0;color:#f5fbf8;font-size:10px">🏠<br>Home</button>
+    <button onclick="go('invest')" style="background:none;border:0;color:#f5fbf8;font-size:10px">📈<br>Invest</button>
+    <button onclick="go('team')" style="background:none;border:0;color:#f5fbf8;font-size:10px">👥<br>Team</button>
+    <button onclick="go('wallet')" style="background:none;border:0;color:#f5fbf8;font-size:10px">💳<br>Wallet</button>
+    <button onclick="go('account')" style="background:none;border:0;color:#f5fbf8;font-size:10px">👤<br>Account</button>
+  </nav>
 </div>
 
+<div id="forgotModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:90;align-items:center;justify-content:center;padding:16px">
+  <div class="card" style="width:100%;max-width:360px;background:#052119"><b>Reset Password</b><input id="fpEmail" placeholder="Registered Email" style="margin-top:8px" /><input id="fpPass" type="password" placeholder="New Password" /><button class="btn-gold" style="width:100%" onclick="resetPasswordDirect()">Update</button><button onclick="closeModal('forgotModal')" style="width:100%;margin-top:8px;background:none;border:0;color:#f4cf6a">Close</button></div>
+</div>
+<div id="withdrawModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:90;align-items:center;justify-content:center;padding:16px">
+  <div class="card" style="width:100%;max-width:360px;background:#052119"><b id="wdTitle">Withdraw</b><p id="wdDesc" style="font-size:12px;color:#b2cec3"></p><div id="wdFormWrap" style="display:none"><input id="wdAmount" type="number" placeholder="Amount ₹" /><input id="wdDetails" placeholder="UPI or Bank Details" /><button class="btn-gold" style="width:100%" onclick="submitWithdrawal()">Submit</button></div><button onclick="closeModal('withdrawModal')" style="width:100%;margin-top:8px;background:none;border:0;color:#f4cf6a">Close</button></div>
+</div>
 <script>
-  const sb = supabase.createClient(
-    "https://haukyymlcqtxtqolfbqx.supabase.co",
-    "sb_publishable_SdDT-x6qf95uof1XLPQqJg_hru4ulhD"
-  );
-  const PLANS = [
-    { no:1, tier:"Silver", name:"Ajman One Phase 2", loc:"~650 – 1,800 sq. ft.", img:"https://sanimgcdn.com/u/1e361041a02d9bbe1d4cd38e99f3ec14.jpg", price:500, daily:300, days:7, total:2100 },
-    { no:2, tier:"Silver", name:"Verdana Residence", loc:"~400 – 1,400 sq. ft.", img:"https://sanimgcdn.com/u/f86ff8dc511dfef0db9a2c1940fd383e.jpg", price:700, daily:500, days:7, total:3500 },
-    { no:3, tier:"Silver", name:"Ghaff Land Residence", loc:"~450 – 1,250 sq. ft.", img:"https://sanimgcdn.com/u/7545f0332a662ab4f3ba6c69be56859c.jpg", price:900, daily:730, days:7, total:5110 },
-    { no:4, tier:"Silver", name:"Vista Del Mar", loc:"~850 – 3,500 sq. ft.", img:"https://sanimgcdn.com/u/7b51d43f1465c7f113ab9f0067b7ea65.jpg", price:1151, daily:900, days:10, total:9000 },
-    { no:5, tier:"Silver", name:"Elitz by Danube", loc:"~400 – 1,650 sq. ft.", img:"https://sanimgcdn.com/u/1959a43dd84df1da5cddea0e0b125e8c.jpg", price:1551, daily:1400, days:10, total:14000 },
-    { no:6, tier:"Gold", name:"Golf Views Seven City", loc:"~385 – 1,520 sq. ft.", img:"https://sanimgcdn.com/u/96e3d9321877ca9a69dac2057b277410.jpg", price:2100, daily:1951, days:10, total:19510 },
-    { no:7, tier:"Gold", name:"Al Habtoor Tower", loc:"~850 – 3,500+ sq. ft.", img:"https://sanimgcdn.com/u/004c02086866877e32695e23a783fbd3.jpg", price:2551, daily:2151, days:14, total:30114 },
-    { no:8, tier:"Crown", name:"Sharjah Garden City Villas", loc:"~3,000 – 6,000+ sq. ft.", img:"https://sanimgcdn.com/u/fa8c0c6b011d91e738d74a4811be712c.jpg", price:3100, daily:2751, days:15, total:41265 },
-    { no:9, tier:"Crown", name:"Binghatti Skyrise", loc:"~420 – 1,990 sq. ft.", img:"https://sanimgcdn.com/u/92dba31bdb83cac48a78d8547af06117.jpg", price:3551, daily:3351, days:15, total:50265 },
-    { no:10, tier:"Crown", name:"Baccarat Hotel & Residences", loc:"~2,100 – 14,000+ sq. ft.", img:"https://sanimgcdn.com/u/5f86fe25e4db2869c46c5d49232a7b79.jpg", price:5100, daily:5151, days:15, total:77265 },
-    { no:11, tier:"Crown", name:"Palm Beach Towers 3", loc:"~1,100 – 6,000+ sq. ft.", img:"https://sanimgcdn.com/u/0943d2c39a919610f1368f248c2829e5.jpg", price:4100, daily:4001, days:15, total:60015 }
-  ];
-  let currentUser = null, proofDataUrl = null, ch = null;
-  const toast = (m) => { const el = document.getElementById("toastBox"); el.textContent = m; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 3500); };
-  const openModal = (id) => document.getElementById(id).classList.add("open");
-  const closeModal = (id) => document.getElementById(id).classList.remove("open");
-  const toggleDropdown = () => document.getElementById("profileDropdown").classList.toggle("open");
-  function go(t) {
-    document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
-    document.getElementById("screen-" + t).classList.add("active");
-    document.querySelectorAll(".nav button").forEach((b) => b.classList.toggle("active", b.dataset.tab === t));
-    if (currentUser) refreshMemberData();
-  }
-  function renderPlans() {
-    document.getElementById("plansGrid").innerHTML = PLANS.map((p) => `
-      <div class="plan"><img src="${p.img}" alt="${p.name}" loading="lazy" /><div class="plan-b">
-        <div class="row-sb"><b>${p.name}</b><span class="pill">${p.tier}</span></div>
-        <div class="muted xs">${p.loc}</div>
-        <div class="plan-p">₹${p.price.toLocaleString("en-IN")}</div>
-        <div class="muted xs">Daily ₹${p.daily} • ${p.days}d • Total ₹${p.total}</div>
-        <button class="btn-gold mt" onclick="buyPlan(${p.no})">Invest Now →</button>
-      </div></div>`).join("");
-  }
-  async function handleRegister() {
-    const full_name = regName.value.trim(), mobile = regMobile.value.trim(), email = regEmail.value.trim().toLowerCase(), password_plain = regPass.value.trim();
-    if (!full_name || !mobile || !email || !password_plain) return toast("All fields required.");
-    const { data: ex } = await sb.from("members").select("id").or(`email.eq.${email},mobile.eq.${mobile}`).limit(1);
-    if (ex?.length) return toast("Already registered.");
-    const { data, error } = await sb.from("members").insert([{ full_name, mobile, email, password_plain, referral_code: "RIP" + Math.floor(1e5 + Math.random()*9e5), recharge_balance: 0, earning_balance: 0, total_invested: 0, total_recharge_approved: 0, level: "None", account_status: "active" }]).select().single();
-    if (error) return toast(error.message);
-    localStorage.setItem("rip_member_id", data.id); currentUser = data; enterApp();
-  }
-  async function handleLogin() {
-    const id = loginId.value.trim().toLowerCase(), pw = loginPass.value.trim();
-    const { data } = await sb.from("members").select("*").or(`email.eq.${id},mobile.eq.${id}`).eq("password_plain", pw).single();
-    if (!data) return toast("Invalid credentials.");
-    if (data.account_status === "banned") return toast("Account banned.");
-    localStorage.setItem("rip_member_id", data.id); currentUser = data; enterApp();
-  }
-  async function resetPasswordDirect() {
-    const { data } = await sb.from("members").update({ password_plain: fpPass.value.trim() }).eq("email", fpEmail.value.trim().toLowerCase()).select().single();
-    if (!data) return toast("Email not found.");
-    closeModal("forgotModal"); toast("Password updated.");
-  }
-  async function enterApp() {
-    topBar.style.display = "flex"; bottomNav.style.display = "grid"; tickerWrap.style.display = "flex";
-    go("home"); await refreshMemberData();
-    if (ch) sb.removeChannel(ch);
-    ch = sb.channel("rip-live").on("postgres_changes", { event: "*", schema: "public", table: "members", filter: `id=eq.${currentUser.id}` }, refreshMemberData).subscribe();
-  }
-  async function refreshMemberData() {
-    const id = localStorage.getItem("rip_member_id"); if (!id) return;
-    const { data: m } = await sb.from("members").select("*").eq("id", id).maybeSingle();
-    if (!m || m.account_status === "banned") return logoutUser();
-    currentUser = m;
-    const fmt = (n) => "₹" + Number(n || 0).toLocaleString("en-IN");
-    homeRechargeBal.textContent = walletRechargeBal.textContent = fmt(m.recharge_balance);
-    homeEarningBal.textContent = fmt(m.earning_balance); homeInvested.textContent = fmt(m.total_invested);
-    homeApproved.textContent = fmt(m.total_recharge_approved); homeLevel.textContent = m.level || "None";
-    homeRefCode.textContent = m.referral_code || "—"; investWalletPill.textContent = fmt(m.recharge_balance);
-    headerName.textContent = (m.full_name || "Member").split(" ")[0]; accName.textContent = m.full_name;
-    accMeta.textContent = `${m.email} • ${m.mobile} • ${m.level || "None"}`; myRefCode.textContent = "Code: " + m.referral_code;
-  }
-  function onProof(e) { const f = e.target.files?.[0]; if (f) { const r = new FileReader(); r.onload = () => proofDataUrl = r.result; r.readAsDataURL(f); } }
-  async function submitRecharge() {
-    if (!currentUser) return toast("Login first.");
-    const amount = Number(recAmount.value), utr_ref = recUtr.value.trim();
-    if (!amount || !utr_ref) return toast("Enter amount & UTR.");
-    await sb.from("recharge_requests").insert([{ member_id: currentUser.id, member_name: currentUser.full_name, mobile: currentUser.mobile, email: currentUser.email, amount, utr_ref, status: "pending" }]);
-    recAmount.value = recUtr.value = ""; toast("Recharge notice sent."); refreshMemberData();
-  }
-  async function buyPlan(no) {
-    const p = PLANS.find((x) => x.no === no); if (!p || !currentUser) return;
-    if (Number(currentUser.recharge_balance) < p.price) return toast("Low recharge balance.");
-    let nextLevel = currentUser.level || "None";
-    if (p.tier === "Crown") nextLevel = "Crown"; else if (p.tier === "Gold" && nextLevel !== "Crown") nextLevel = "Gold"; else if (nextLevel === "None") nextLevel = "Silver";
-    await sb.from("investments").insert([{ member_id: currentUser.id, member_name: currentUser.full_name, mobile: currentUser.mobile, plan_no: p.no, plan_name: `${p.name} (${p.tier})`, invest_amount: p.price, daily_income: p.daily, duration_days: p.days, total_income: p.total, status: "active" }]);
-    await sb.from("members").update({ recharge_balance: Number(currentUser.recharge_balance) - p.price, total_invested: Number(currentUser.total_invested) + p.price, level: nextLevel }).eq("id", currentUser.id);
-    toast(`${p.name} activated.`); refreshMemberData();
-  }
-  function openWithdrawFlow() {
-    const lvl = currentUser?.level || "None";
-    wdFormWrap.style.display = lvl === "Crown" ? "block" : "none";
-    wdTitle.textContent = lvl === "Crown" ? "100% Withdrawal Unlocked" : lvl === "Gold" ? "Upgrade to Crown Required" : lvl === "Silver" ? "Upgrade to Gold Required" : "Activate a Plan First";
-    wdDesc.textContent = lvl === "Crown" ? "Enter amount and payout details." : "Activate the required higher tier in Invest to continue.";
-    openModal("withdrawModal");
-  }
-  async function submitWithdrawal() {
-    const amount = Number(wdAmount.value), payout_details = wdDetails.value.trim();
-    if (!amount || !payout_details || amount > Number(currentUser.earning_balance)) return toast("Invalid amount.");
-    await sb.from("withdrawals").insert([{ member_id: currentUser.id, member_name: currentUser.full_name, mobile: currentUser.mobile, amount, payout_details, status: "pending" }]);
-    await sb.from("members").update({ earning_balance: Number(currentUser.earning_balance) - amount }).eq("id", currentUser.id);
-    closeModal("withdrawModal"); toast("Withdrawal submitted."); refreshMemberData();
-  }
-  function onAvatar(e) { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = async () => { await sb.from("members").update({ avatar_url: r.result }).eq("id", currentUser.id); toast("Photo updated."); refreshMemberData(); }; r.readAsDataURL(f); }
-  function copyRef() { navigator.clipboard?.writeText(location.origin + "?ref=" + currentUser.referral_code); toast("Copied."); }
-  function copyUPI() { navigator.clipboard?.writeText("realtyinvestpro@upi"); toast("UPI copied."); }
-  function logoutUser() { localStorage.removeItem("rip_member_id"); currentUser = null; location.reload(); }
-  renderPlans();
-  if (localStorage.getItem("rip_member_id")) enterApp();
+const sb = supabase.createClient("https://haukyymlcqtxtqolfbqx.supabase.co","sb_publishable_SdDT-x6qf95uof1XLPQqJg_hru4ulhD");
+const PLANS = [
+  { no:1, tier:"Silver", name:"Ajman One Phase 2", loc:"~650 – 1,800 sq. ft.", img:"https://sanimgcdn.com/u/1e361041a02d9bbe1d4cd38e99f3ec14.jpg", price:500, daily:300, days:7, total:2100 },
+  { no:2, tier:"Silver", name:"Verdana Residence", loc:"~400 – 1,400 sq. ft.", img:"https://sanimgcdn.com/u/f86ff8dc511dfef0db9a2c1940fd383e.jpg", price:700, daily:500, days:7, total:3500 },
+  { no:3, tier:"Silver", name:"Ghaff Land Residence", loc:"~450 – 1,250 sq. ft.", img:"https://sanimgcdn.com/u/7545f0332a662ab4f3ba6c69be56859c.jpg", price:900, daily:730, days:7, total:5110 },
+  { no:4, tier:"Silver", name:"Vista Del Mar", loc:"~850 – 3,500 sq. ft.", img:"https://sanimgcdn.com/u/7b51d43f1465c7f113ab9f0067b7ea65.jpg", price:1151, daily:900, days:10, total:9000 },
+  { no:5, tier:"Silver", name:"Elitz by Danube", loc:"~400 – 1,650 sq. ft.", img:"https://sanimgcdn.com/u/1959a43dd84df1da5cddea0e0b125e8c.jpg", price:1551, daily:1400, days:10, total:14000 },
+  { no:6, tier:"Gold", name:"Golf Views Seven City", loc:"~385 – 1,520 sq. ft.", img:"https://sanimgcdn.com/u/96e3d9321877ca9a69dac2057b277410.jpg", price:2100, daily:1951, days:10, total:19510 },
+  { no:7, tier:"Gold", name:"Al Habtoor Tower", loc:"~850 – 3,500+ sq. ft.", img:"https://sanimgcdn.com/u/004c02086866877e32695e23a783fbd3.jpg", price:2551, daily:2151, days:14, total:30114 },
+  { no:8, tier:"Crown", name:"Sharjah Garden City Villas", loc:"~3,000 – 6,000+ sq. ft.", img:"https://sanimgcdn.com/u/fa8c0c6b011d91e738d74a4811be712c.jpg", price:3100, daily:2751, days:15, total:41265 },
+  { no:9, tier:"Crown", name:"Binghatti Skyrise", loc:"~420 – 1,990 sq. ft.", img:"https://sanimgcdn.com/u/92dba31bdb83cac48a78d8547af06117.jpg", price:3551, daily:3351, days:15, total:50265 },
+  { no:10, tier:"Crown", name:"Baccarat Hotel & Residences", loc:"~2,100 – 14,000+ sq. ft.", img:"https://sanimgcdn.com/u/5f86fe25e4db2869c46c5d49232a7b79.jpg", price:5100, daily:5151, days:15, total:77265 },
+  { no:11, tier:"Crown", name:"Palm Beach Towers 3", loc:"~1,100 – 6,000+ sq. ft.", img:"https://sanimgcdn.com/u/0943d2c39a919610f1368f248c2829e5.jpg", price:4100, daily:4001, days:15, total:60015 }
+];
+let currentUser = null;
+const toast = (m) => { toastBox.textContent = m; toastBox.style.display = "block"; setTimeout(() => toastBox.style.display = "none", 3500); };
+const openModal = (id) => document.getElementById(id).style.display = "flex";
+const closeModal = (id) => document.getElementById(id).style.display = "none";
+function switchAuthTab(m){ const l = m === "login"; loginForm.style.display = l?"block":"none"; registerForm.style.display = l?"none":"block"; }
+function go(t){ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active")); document.getElementById("screen-"+t).classList.add("active"); if(currentUser) refreshMemberData(); }
+function renderPlans(){ plansGrid.innerHTML = PLANS.map(p=>`<div class="card" style="padding:0;overflow:hidden;margin-top:0"><img src="${p.img}" style="width:100%;height:118px;object-fit:cover;display:block" /><div style="padding:9px"><div style="display:flex;justify-content:space-between;gap:4px"><b style="font-size:12px">${p.name}</b><span style="color:#f4cf6a;font-size:10px">${p.tier}</span></div><div style="font-size:10px;color:#b2cec3">${p.loc}</div><div style="font-size:16px;font-weight:900;color:#f4cf6a;margin:4px 0">₹${p.price}</div><button class="btn-gold" style="width:100%;padding:8px;font-size:11px" onclick="buyPlan(${p.no})">Invest →</button></div></div>`).join(""); }
+async function handleRegister(){ const full_name=regName.value.trim(),mobile=regMobile.value.trim(),email=regEmail.value.trim().toLowerCase(),password_plain=regPass.value.trim(); if(!full_name||!mobile||!email||!password_plain)return toast("All fields required."); const{data:ex}=await sb.from("members").select("id").or(`email.eq.${email},mobile.eq.${mobile}`).limit(1); if(ex?.length)return toast("Already registered."); const{data,error}=await sb.from("members").insert([{full_name,mobile,email,password_plain,referral_code:"RIP"+Math.floor(1e5+Math.random()*9e5),referred_by:regRef.value.trim()||null,recharge_balance:0,earning_balance:0,total_invested:0,total_recharge_approved:0,level:"None",account_status:"active"}]).select().single(); if(error)return toast(error.message); localStorage.setItem("rip_member_id",data.id); currentUser=data; enterApp(); }
+async function handleLogin(){ const id=loginId.value.trim().toLowerCase(),pw=loginPass.value.trim(); const{data}=await sb.from("members").select("*").or(`email.eq.${id},mobile.eq.${id}`).eq("password_plain",pw).single(); if(!data)return toast("Invalid login."); if(data.account_status==="banned")return toast("Account banned."); localStorage.setItem("rip_member_id",data.id); currentUser=data; enterApp(); }
+async function resetPasswordDirect(){ const{data}=await sb.from("members").update({password_plain:fpPass.value.trim()}).eq("email",fpEmail.value.trim().toLowerCase()).select().single(); if(!data)return toast("Email not found."); closeModal("forgotModal"); toast("Updated."); }
+async function enterApp(){ topBar.style.display="flex"; bottomNav.style.display="grid"; go("home"); await refreshMemberData(); }
+async function refreshMemberData(){ const id=localStorage.getItem("rip_member_id"); if(!id)return; const{data:m}=await sb.from("members").select("*").eq("id",id).maybeSingle(); if(!m||m.account_status==="banned")return logoutUser(); currentUser=m; homeRechargeBal.textContent=walletRechargeBal.textContent="₹"+Number(m.recharge_balance||0).toLocaleString("en-IN"); homeEarningBal.textContent="₹"+Number(m.earning_balance||0).toLocaleString("en-IN"); homeInvested.textContent="₹"+Number(m.total_invested||0).toLocaleString("en-IN"); homeLevel.textContent=m.level||"None"; investWalletPill.textContent=homeRechargeBal.textContent; accName.textContent=m.full_name; accMeta.textContent=`${m.email} • ${m.mobile}`; myRefCode.textContent=m.referral_code; }
+async function submitRecharge(){ if(!currentUser)return toast("Login first."); const amount=Number(recAmount.value),utr_ref=recUtr.value.trim(); if(!amount||!utr_ref)return toast("Enter amount & UTR."); await sb.from("recharge_requests").insert([{member_id:currentUser.id,member_name:currentUser.full_name,mobile:currentUser.mobile,email:currentUser.email,amount,utr_ref,status:"pending"}]); recAmount.value=recUtr.value=""; toast("Recharge notice sent."); }
+async function buyPlan(no){ const p=PLANS.find(x=>x.no===no); if(!p||!currentUser)return; if(Number(currentUser.recharge_balance)<p.price)return toast("Low recharge balance."); let lvl=currentUser.level||"None"; if(p.tier==="Crown")lvl="Crown"; else if(p.tier==="Gold"&&lvl!=="Crown")lvl="Gold"; else if(lvl==="None")lvl="Silver"; await sb.from("investments").insert([{member_id:currentUser.id,member_name:currentUser.full_name,mobile:currentUser.mobile,plan_no:p.no,plan_name:`${p.name} (${p.tier})`,invest_amount:p.price,daily_income:p.daily,duration_days:p.days,total_income:p.total,status:"active"}]); await sb.from("members").update({recharge_balance:Number(currentUser.recharge_balance)-p.price,total_invested:Number(currentUser.total_invested)+p.price,level:lvl}).eq("id",currentUser.id); toast(`${p.name} activated.`); refreshMemberData(); }
+function openWithdrawFlow(){ const lvl=currentUser?.level||"None"; wdFormWrap.style.display=lvl==="Crown"?"block":"none"; wdTitle.textContent=lvl==="Crown"?"100% Withdrawal Unlocked":lvl==="Gold"?"Upgrade to Crown Required":lvl==="Silver"?"Upgrade to Gold Required":"Activate a Plan First"; wdDesc.textContent=lvl==="Crown"?"Enter payout details.":"Activate the required higher tier in Invest."; openModal("withdrawModal"); }
+async function submitWithdrawal(){ const amount=Number(wdAmount.value),payout_details=wdDetails.value.trim(); if(!amount||!payout_details||amount>Number(currentUser.earning_balance))return toast("Invalid amount."); await sb.from("withdrawals").insert([{member_id:currentUser.id,member_name:currentUser.full_name,mobile:currentUser.mobile,amount,payout_details,status:"pending"}]); await sb.from("members").update({earning_balance:Number(currentUser.earning_balance)-amount}).eq("id",currentUser.id); closeModal("withdrawModal"); toast("Submitted."); refreshMemberData(); }
+function copyRef(){ navigator.clipboard?.writeText(location.origin+"?ref="+currentUser.referral_code); toast("Copied."); }
+function logoutUser(){ localStorage.removeItem("rip_member_id"); location.reload(); }
+renderPlans();
+if(localStorage.getItem("rip_member_id"))enterApp();
 </script>
 </body>
 </html>
