@@ -6,371 +6,169 @@
   <title>RealtyInvestPro — Real Estate Wealth</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-    :root {
-      --bg: #02120d;
-      --gold: #f4cf6a;
-      --gold2: #c79325;
-      --green: #20e07d;
-      --text: #f5fbf8;
-      --muted: #b2cec3;
-      --bd: rgba(244, 207, 106, 0.55);
-    }
-    *, *::before, *::after {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      min-height: 100dvh;
-      background: #02120d;
-      color: var(--text);
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      overflow-x: hidden;
-    }
-    body {
-      display: flex;
-      justify-content: center;
-      align-items: stretch;
-    }
-    .app {
-      width: 100%;
-      max-width: 440px;
-      min-height: 100dvh;
-      background: linear-gradient(180deg, #031a13 0%, #02120d 58%, #073324 100%);
-      position: relative;
-      display: flex;
-      flex-direction: column;
-    }
-    .toast {
-      position: fixed;
-      top: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 92%;
-      max-width: 408px;
-      z-index: 200;
-      display: none;
-      background: #052119;
-      color: var(--text);
-      border: 1.5px solid var(--gold);
-      border-radius: 14px;
-      padding: 11px 14px;
-      font-size: 12px;
-      font-weight: 700;
-      text-align: center;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.78);
-    }
-    .toast.show { display: block; }
-
-    /* FULL-BLEED AUTH SCREEN (NO BLACK BOTTOM GAP) */
-    .auth-screen {
-      flex: 1;
-      min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      background: linear-gradient(180deg, #031a13 0%, #042219 62%, #093b2a 100%);
-    }
-    .auth-hero {
-      position: relative;
-      min-height: 255px;
-      padding: 20px 16px 46px;
-      background:
-        radial-gradient(circle at 75% 24%, rgba(244, 207, 106, 0.24), transparent 46%),
-        linear-gradient(180deg, rgba(2, 18, 13, 0.34) 0%, rgba(2, 18, 13, 0.22) 50%, rgba(2, 18, 13, 0.96) 100%),
-        url("https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1280&q=90") center 25% / cover;
-      border-bottom: 1.5px solid rgba(244, 207, 106, 0.45);
-      box-shadow: inset 0 -22px 34px rgba(0, 0, 0, 0.65);
-    }
-    .auth-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 36px;
-    }
-    .brand { display: flex; align-items: center; gap: 9px; }
-    .badge-rp {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(135deg, var(--gold), var(--gold2));
-      color: #03150f;
-      font-weight: 900;
-      font-size: 16px;
-      box-shadow: 0 0 18px rgba(244, 207, 106, 0.45);
-    }
-    .b-title { font-weight: 800; font-size: 16px; line-height: 1.05; color: var(--text); }
-    .b-title span { color: var(--green); }
-    .b-sub { font-size: 8.5px; letter-spacing: 1.5px; color: var(--gold); font-weight: 700; }
-    .lang-pill {
-      border: 1px solid var(--bd);
-      background: rgba(5, 28, 21, 0.88);
-      color: var(--text);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-    .auth-hero h1 {
-      margin: 0;
-      font-size: 32px;
-      line-height: 1.08;
-      font-weight: 900;
-      color: var(--text);
-      text-shadow: 0 4px 22px rgba(0, 0, 0, 0.85);
-    }
-    .auth-hero h1 span { color: var(--gold); }
-    .auth-hero p {
-      margin: 7px 0 0;
-      font-size: 13px;
-      color: #e6f4ee;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
-    }
-
-    .auth-body {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      background: linear-gradient(180deg, #031811 0%, #05261b 70%, #093b2a 100%);
-    }
-    .auth-box {
-      margin: -24px 12px 16px;
-      padding: 16px;
-      border-radius: 22px;
-      background: rgba(4, 24, 17, 0.96);
-      border: 1.5px solid rgba(244, 207, 106, 0.82);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(244, 207, 106, 0.16) inset;
-    }
-    .tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .tab {
-      padding: 11px;
-      border-radius: 12px;
-      border: 1px solid var(--bd);
-      background: rgba(2, 18, 13, 0.85);
-      color: var(--text);
-      font-weight: 800;
-      font-size: 13px;
-      cursor: pointer;
-    }
-    .tab.active {
-      background: linear-gradient(135deg, var(--gold), var(--gold2));
-      color: #03150f;
-    }
-    input {
-      width: 100%;
-      padding: 12px 13px;
-      border-radius: 12px;
-      border: 1px solid rgba(244, 207, 106, 0.42);
-      background: #061f17;
-      color: var(--text);
-      font-size: 13px;
-      margin-bottom: 10px;
-      outline: none;
-    }
-    input::placeholder { color: #9ab8ac; opacity: 1; }
-    input:-webkit-autofill,
-    input:-webkit-autofill:hover,
-    input:-webkit-autofill:focus {
-      -webkit-box-shadow: 0 0 0 1000px #061f17 inset !important;
-      -webkit-text-fill-color: var(--text) !important;
-      caret-color: var(--text) !important;
-    }
-    .auth-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin: 2px 0 12px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-    .link-btn {
-      background: none;
-      border: 0;
-      color: var(--gold);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      padding: 0;
-    }
-    .btn-gold {
-      width: 100%;
-      background: linear-gradient(135deg, var(--gold), var(--gold2));
-      color: #03150f;
-      border: 0;
-      border-radius: 999px;
-      padding: 12px 16px;
-      font-weight: 900;
-      font-size: 14px;
-      cursor: pointer;
-      box-shadow: 0 6px 20px rgba(244, 207, 106, 0.25);
-    }
-    .auth-note {
-      text-align: center;
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 12px;
-    }
-    .auth-ft {
-      margin-top: auto;
-      padding: 18px 16px calc(26px + env(safe-area-inset-bottom, 0px));
-      text-align: center;
-      background: linear-gradient(180deg, #06291e 0%, #0b3f2e 100%);
-      border-top: 2px solid var(--gold);
-      border-radius: 26px 26px 0 0;
-      box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.45);
-    }
-    .auth-ft b { color: var(--gold); font-size: 18px; }
-    .auth-ft div { font-size: 11px; color: #d3e7df; margin-top: 3px; }
-
-    /* STEP 2+ PLACEHOLDER */
-    #appShell { display: none; }
+    :root{--gold:#f4cf6a;--gold2:#c79325;--green:#20e07d;--text:#f5fbf8;--muted:#b9d4c9;--bd:rgba(244,207,106,.58)}
+    *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html,body{margin:0;padding:0;width:100%;min-height:100dvh;background:#02120d;color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:hidden}
+    body{display:flex;justify-content:center}
+    .app{width:100%;max-width:440px;min-height:100dvh;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(circle at 50% 0%,#0b3d2c 0%,#031912 52%,#02110c 100%);position:relative}
+    .toast{position:fixed;top:12px;left:50%;transform:translateX(-50%);width:92%;max-width:408px;z-index:200;display:none;background:#052119;color:var(--text);border:1.5px solid var(--gold);border-radius:14px;padding:11px 14px;font-size:12px;font-weight:700;text-align:center;box-shadow:0 14px 32px rgba(0,0,0,.8)}.toast.show{display:block}
+    .auth-hero{position:relative;min-height:290px;padding:18px 16px 56px;background:radial-gradient(circle at 75% 22%,rgba(244,207,106,.22),transparent 46%),linear-gradient(180deg,rgba(2,18,13,.32) 0%,rgba(2,18,13,.16) 44%,rgba(2,18,13,.92) 86%,#031710 100%),url("https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1280&q=92") center 24%/cover;border-bottom:1px solid rgba(244,207,106,.25)}
+    .auth-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:46px;position:relative;z-index:30}
+    .brand{display:flex;align-items:center;gap:9px}
+    .badge-rp{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#03150f;font-weight:900;font-size:16px;box-shadow:0 0 20px rgba(244,207,106,.45)}
+    .b-title{font-weight:800;font-size:16px;line-height:1.05;letter-spacing:-.2px}.b-title span{color:var(--green)}.b-sub{font-size:8.5px;letter-spacing:1.6px;color:var(--gold);font-weight:700}
+    .lang-wrap{position:relative}
+    .lang-btn{border:1px solid var(--bd);background:rgba(4,24,18,.9);color:var(--text);border-radius:999px;padding:7px 12px;font-size:12px;font-weight:800;cursor:pointer;backdrop-filter:blur(8px)}
+    .lang-menu{position:absolute;right:0;top:40px;width:186px;max-height:280px;overflow-y:auto;display:none;flex-direction:column;gap:2px;background:#041f17;border:1.5px solid var(--gold);border-radius:14px;padding:6px;box-shadow:0 16px 36px rgba(0,0,0,.85)}.lang-menu.open{display:flex}
+    .lang-menu button{background:none;border:0;color:var(--text);text-align:left;padding:8px 10px;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer}.lang-menu button:hover,.lang-menu button.active{background:rgba(244,207,106,.18);color:var(--gold)}
+    .auth-hero h1{margin:0;font-size:33px;line-height:1.06;font-weight:900;letter-spacing:-.5px;text-shadow:0 6px 24px rgba(0,0,0,.9)}.auth-hero h1 span{color:var(--gold)}
+    .auth-hero p{margin:8px 0 0;font-size:13px;color:#e8f5ef;text-shadow:0 2px 12px rgba(0,0,0,.85)}
+    .auth-box{margin:-30px 12px 14px;padding:16px;border-radius:22px;background:rgba(4,24,17,.96);border:1.5px solid rgba(244,207,106,.85);box-shadow:0 18px 40px rgba(0,0,0,.62),0 0 0 1px rgba(244,207,106,.16) inset;position:relative;z-index:10}
+    .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+    .tab{padding:11px;border-radius:12px;border:1px solid var(--bd);background:rgba(2,18,13,.88);color:var(--text);font-weight:800;font-size:13px;cursor:pointer}.tab.active{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#03150f}
+    input{width:100%;padding:12px 13px;border-radius:12px;border:1px solid rgba(244,207,106,.42);background:#061f17;color:var(--text);font-size:13px;margin-bottom:10px;outline:none}
+    input::placeholder{color:#9ab8ac;opacity:1}
+    input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus{-webkit-box-shadow:0 0 0 1000px #061f17 inset!important;-webkit-text-fill-color:var(--text)!important;caret-color:var(--text)!important}
+    .auth-row{display:flex;justify-content:space-between;align-items:center;margin:2px 0 12px;font-size:12px;color:var(--muted)}
+    .link-btn{background:none;border:0;color:var(--gold);font-size:12px;font-weight:700;cursor:pointer;padding:0}
+    .btn-gold{width:100%;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#03150f;border:0;border-radius:999px;padding:12px 16px;font-weight:900;font-size:14px;cursor:pointer;box-shadow:0 8px 24px rgba(244,207,106,.28)}
+    .auth-note{text-align:center;font-size:11px;color:var(--muted);margin-top:12px}
+    .auth-ft{margin-top:auto;padding:18px 16px calc(26px + env(safe-area-inset-bottom,0px));text-align:center;background:linear-gradient(180deg,#06291e 0%,#0b402f 100%);border-top:2px solid var(--gold);border-radius:26px 26px 0 0}.auth-ft b{color:var(--gold);font-size:18px;letter-spacing:.2px}.auth-ft div{font-size:11px;color:#d6eae2;margin-top:3px}
+    #appShell{display:none}
   </style>
 </head>
 <body>
 <div class="toast" id="toastBox"></div>
-
 <div class="app">
-  <section class="auth-screen" id="screen-auth">
-    <div class="auth-body">
+  <section id="screen-auth" style="display:flex;flex-direction:column;flex:1;justify-content:space-between">
+    <div>
       <div class="auth-hero">
         <div class="auth-top">
           <div class="brand">
             <div class="badge-rp">RP</div>
-            <div>
-              <div class="b-title">RealtyInvest<span>Pro</span>™</div>
-              <div class="b-sub">REAL ESTATE WEALTH</div>
-            </div>
+            <div><div class="b-title">RealtyInvest<span>Pro</span>™</div><div class="b-sub">REAL ESTATE WEALTH</div></div>
           </div>
-          <div class="lang-pill">🌐 EN ▾</div>
+          <div class="lang-wrap">
+            <button class="lang-btn" id="langBtn" onclick="toggleLangMenu()">🌐 EN ▾</button>
+            <div class="lang-menu" id="langMenu"></div>
+          </div>
         </div>
-        <h1 id="authHeading">Welcome <span>Back</span></h1>
-        <p id="authSub">Invest Smart. Grow Global.</p>
+        <h1 id="authHeading">Create Your <span>Account</span></h1>
+        <p id="authSub">Join RealtyInvestPro and start your wealth journey today.</p>
       </div>
 
       <div class="auth-box">
         <div class="tabs">
-          <button class="tab active" id="tabLogin" onclick="switchAuthTab('login')">Login</button>
-          <button class="tab" id="tabRegister" onclick="switchAuthTab('register')">Register</button>
+          <button class="tab" id="tabLogin" onclick="switchAuthTab('login')">Login</button>
+          <button class="tab active" id="tabRegister" onclick="switchAuthTab('register')">Register</button>
         </div>
 
-        <div id="loginForm">
+        <div id="loginForm" style="display:none">
           <input id="loginId" placeholder="Enter Mobile Number or Email" autocomplete="username" />
           <input id="loginPass" type="password" placeholder="Enter Password" autocomplete="current-password" />
           <div class="auth-row">
-            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
-              <input type="checkbox" checked style="width:auto;margin:0;" /> Remember Me
-            </label>
-            <button type="button" class="link-btn" onclick="toast('Step 2 mein Forgot Password modal jud jayega.')">Forgot Password?</button>
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" checked style="width:auto;margin:0" /><span id="lblRemember">Remember Me</span></label>
+            <button type="button" class="link-btn" id="lblForgot" onclick="toast('Step 2 mein Forgot Password modal jud jayega.')">Forgot Password?</button>
           </div>
-          <button class="btn-gold" onclick="handleLogin()">Login →</button>
+          <button class="btn-gold" id="btnLogin" onclick="handleLogin()">Login →</button>
         </div>
 
-        <div id="registerForm" style="display:none;">
+        <div id="registerForm">
           <input id="regName" placeholder="Full Name" />
           <input id="regMobile" placeholder="Mobile Number (Unique)" />
           <input id="regEmail" type="email" placeholder="Email Address (Unique)" />
           <input id="regPass" type="password" placeholder="Create Password" />
           <input id="regPass2" type="password" placeholder="Confirm Password" />
           <input id="regRef" placeholder="Referral Code (Optional)" />
-          <div style="font-size:11px;color:#b2cec3;margin-bottom:10px;">
-            Starting Bonus: ₹0 • Duplicate Email/Mobile Blocked
-          </div>
-          <button class="btn-gold" onclick="handleRegister()">Register Now →</button>
+          <div class="auth-row" style="margin-bottom:10px"><span id="lblBonus">Starting Bonus: ₹0 • Duplicate Email/Mobile Blocked</span></div>
+          <button class="btn-gold" id="btnRegister" onclick="handleRegister()">Register Now →</button>
         </div>
 
-        <div class="auth-note">🛡️ Your Data is 100% Secure & Encrypted</div>
+        <div class="auth-note" id="lblSecure">🛡️ Your Data is 100% Secure & Encrypted</div>
       </div>
     </div>
 
     <div class="auth-ft">
       <b>RealtyInvestPro</b>
-      <div>Building Wealth Together • Dubai & Global Real Estate</div>
+      <div id="lblFooter">Building Wealth Together • Dubai & Global Real Estate</div>
     </div>
   </section>
-
-  <!-- Step 2 (Home) & Step 3 (Invest 11 Plans) will attach here -->
   <div id="appShell"></div>
 </div>
 
 <script>
-  const sb = supabase.createClient(
-    "https://haukyymlcqtxtqolfbqx.supabase.co",
-    "sb_publishable_SdDT-x6qf95uof1XLPQqJg_hru4ulhD"
-  );
+  const sb = supabase.createClient("https://haukyymlcqtxtqolfbqx.supabase.co","sb_publishable_SdDT-x6qf95uof1XLPQqJg_hru4ulhD");
+  const LANGS = [
+    { code:"EN", label:"English", hLogin:"Welcome <span>Back</span>", sLogin:"Invest Smart. Grow Global.", hReg:"Create Your <span>Account</span>", sReg:"Join RealtyInvestPro and start your wealth journey today." },
+    { code:"HI", label:"हिन्दी (Hindi)", hLogin:"वापसी पर <span>स्वागत</span>", sLogin:"स्मार्ट निवेश करें, वैश्विक बढ़त पाएं।", hReg:"अपना <span>खाता बनाएं</span>", sReg:"RealtyInvestPro से जुड़ें और आज ही संपत्ति बनाएं।" },
+    { code:"HING", label:"Hinglish", hLogin:"Welcome <span>Back</span>", sLogin:"Smart Invest Karo, Global Grow Karo.", hReg:"Apna <span>Account Banao</span>", sReg:"RealtyInvestPro join karo aur aaj se wealth banao." },
+    { code:"AR", label:"العربية (Arabic)", hLogin:"مرحباً <span>بعودتك</span>", sLogin:"استثمر بذكاء وانمُ عالمياً.", hReg:"أنشئ <span>حسابك</span>", sReg:"انضم إلى RealtyInvestPro وابدأ رحلة الثروة." },
+    { code:"BN", label:"বাংলা (Bengali)", hLogin:"স্বাগতম <span>ফিরে আসায়</span>", sLogin:"স্মার্ট বিনিয়োগ, বৈশ্বিক প্রবৃদ্ধি।", hReg:"আপনার <span>অ্যাকাউন্ট তৈরি করুন</span>", sReg:"RealtyInvestPro-এ যুক্ত হয়ে সম্পদ গড়ুন।" },
+    { code:"MR", label:"मराठी (Marathi)", hLogin:"पुन्हा <span>स्वागत आहे</span>", sLogin:"स्मार्ट गुंतवणूक, जागतिक प्रगती.", hReg:"तुमचे <span>खाते तयार करा</span>", sReg:"RealtyInvestPro मध्ये सामील व्हा." },
+    { code:"TA", label:"தமிழ் (Tamil)", hLogin:"மீண்டும் <span>வருக</span>", sLogin:"புத்திசாலி முதலீடு, உலகளாவிய வளர்ச்சி.", hReg:"உங்கள் <span>கணக்கை உருவாக்கவும்</span>", sReg:"RealtyInvestPro-இல் இணையுங்கள்." },
+    { code:"KN", label:"ಕನ್ನಡ (Kannada)", hLogin:"ಮತ್ತೆ <span>ಸ್ವಾಗತ</span>", sLogin:"ಸ್ಮಾರ್ಟ್ ಹೂಡಿಕೆ, ಜಾಗತಿಕ ಬೆಳವಣಿಗೆ.", hReg:"ನಿಮ್ಮ <span>ಖಾತೆ ರಚಿಸಿ</span>", sReg:"RealtyInvestPro ಸೇರಿಕೊಳ್ಳಿ." },
+    { code:"TE", label:"తెలుగు (Telugu)", hLogin:"తిరిగి <span>స్వాగతం</span>", sLogin:"స్మార్ట్ పెట్టుబడి, ప్రపంచ వృద్ధి.", hReg:"మీ <span>ఖాతా తెరవండి</span>", sReg:"RealtyInvestPro లో చేరండి." },
+    { code:"GU", label:"ગુજરાતી (Gujarati)", hLogin:"ફરીથી <span>સ્વાગત છે</span>", sLogin:"સ્માર્ટ રોકાણ, વૈશ્વિક વૃદ્ધિ.", hReg:"તમારું <span>ખાતું બનાવો</span>", sReg:"RealtyInvestPro સાથે જોડાઓ." },
+    { code:"PA", label:"ਪੰਜਾਬੀ (Punjabi)", hLogin:"ਜੀ ਆਇਆਂ ਨੂੰ <span>ਵਾਪਸ</span>", sLogin:"ਸਮਾਰਟ ਨਿਵੇਸ਼, ਗਲੋਬਲ ਤਰੱਕੀ.", hReg:"ਆਪਣਾ <span>ਖਾਤਾ ਬਣਾਓ</span>", sReg:"RealtyInvestPro ਨਾਲ ਜੁੜੋ." },
+    { code:"UR", label:"اردو (Urdu)", hLogin:"خوش <span>آمدید</span>", sLogin:"سمارٹ سرمایہ کاری، عالمی ترقی.", hReg:"اپنا <span>اکاؤنٹ بنائیں</span>", sReg:"RealtyInvestPro میں شامل ہوں." }
+  ];
+  let activeLang = localStorage.getItem("rip_lang") || "EN";
+  let currentAuthMode = localStorage.getItem("rip_registered_once") === "1" ? "login" : "register";
 
-  function toast(msg) {
-    const el = document.getElementById("toastBox");
-    el.textContent = msg;
-    el.classList.add("show");
-    clearTimeout(window._t);
-    window._t = setTimeout(() => el.classList.remove("show"), 3500);
+  function toast(m){const el=toastBox;el.textContent=m;el.classList.add("show");clearTimeout(window._t);window._t=setTimeout(()=>el.classList.remove("show"),3500)}
+  function toggleLangMenu(){langMenu.classList.toggle("open")}
+  function setLang(code){
+    activeLang = code;
+    localStorage.setItem("rip_lang", code);
+    langBtn.textContent = `🌐 ${code} ▾`;
+    langMenu.classList.remove("open");
+    renderLangMenu();
+    applyAuthCopy();
   }
-
-  function switchAuthTab(mode) {
+  function renderLangMenu(){
+    langMenu.innerHTML = LANGS.map(l=>`<button class="${l.code===activeLang?'active':''}" onclick="setLang('${l.code}')">${l.code} • ${l.label}</button>`).join("");
+  }
+  function applyAuthCopy(){
+    const l = LANGS.find(x=>x.code===activeLang) || LANGS[0];
+    const isLogin = currentAuthMode === "login";
+    authHeading.innerHTML = isLogin ? l.hLogin : l.hReg;
+    authSub.textContent = isLogin ? l.sLogin : l.sReg;
+  }
+  function switchAuthTab(mode){
+    currentAuthMode = mode;
     const isLogin = mode === "login";
-    document.getElementById("tabLogin").classList.toggle("active", isLogin);
-    document.getElementById("tabRegister").classList.toggle("active", !isLogin);
-    document.getElementById("loginForm").style.display = isLogin ? "block" : "none";
-    document.getElementById("registerForm").style.display = isLogin ? "none" : "block";
-    document.getElementById("authHeading").innerHTML = isLogin
-      ? "Welcome <span>Back</span>"
-      : "Create Your <span>Account</span>";
-    document.getElementById("authSub").textContent = isLogin
-      ? "Invest Smart. Grow Global."
-      : "Join RealtyInvestPro and start your wealth journey today.";
+    tabLogin.classList.toggle("active", isLogin);
+    tabRegister.classList.toggle("active", !isLogin);
+    loginForm.style.display = isLogin ? "block" : "none";
+    registerForm.style.display = isLogin ? "none" : "block";
+    applyAuthCopy();
   }
-
-  async function handleRegister() {
-    const full_name = document.getElementById("regName").value.trim();
-    const mobile = document.getElementById("regMobile").value.trim();
-    const email = document.getElementById("regEmail").value.trim().toLowerCase();
-    const password_plain = document.getElementById("regPass").value.trim();
-    const confirmPass = document.getElementById("regPass2").value.trim();
-    const referred_by = document.getElementById("regRef").value.trim() || null;
-
-    if (!full_name || !mobile || !email || !password_plain) return toast("All fields are required.");
-    if (confirmPass && password_plain !== confirmPass) return toast("Passwords do not match.");
-
-    const { data: ex } = await sb.from("members").select("id").or(`email.eq.${email},mobile.eq.${mobile}`).limit(1);
-    if (ex && ex.length) return toast("Email or mobile already registered.");
-
-    const { data, error } = await sb.from("members").insert([{
-      full_name, mobile, email, password_plain,
-      referral_code: "RIP" + Math.floor(100000 + Math.random() * 900000),
-      referred_by, recharge_balance: 0, earning_balance: 0,
-      total_invested: 0, total_recharge_approved: 0,
-      level: "None", account_status: "active"
-    }]).select().single();
-
-    if (error) return toast("Error: " + error.message);
-    localStorage.setItem("rip_member_id", data.id);
-    toast("Account created! Step 2 (Home) jodne ke baad yahan Home khulega.");
+  async function handleRegister(){
+    const full_name=regName.value.trim(),mobile=regMobile.value.trim(),email=regEmail.value.trim().toLowerCase(),password_plain=regPass.value.trim(),confirmPass=regPass2.value.trim(),referred_by=regRef.value.trim()||null;
+    if(!full_name||!mobile||!email||!password_plain)return toast("All fields are required.");
+    if(confirmPass&&password_plain!==confirmPass)return toast("Passwords do not match.");
+    const{data:ex}=await sb.from("members").select("id").or(`email.eq.${email},mobile.eq.${mobile}`).limit(1);
+    if(ex&&ex.length)return toast("Email or mobile already registered.");
+    const{data,error}=await sb.from("members").insert([{full_name,mobile,email,password_plain,referral_code:"RIP"+Math.floor(1e5+Math.random()*9e5),referred_by,recharge_balance:0,earning_balance:0,total_invested:0,total_recharge_approved:0,level:"None",account_status:"active"}]).select().single();
+    if(error)return toast("Error: "+error.message);
+    localStorage.setItem("rip_member_id",data.id);
+    localStorage.setItem("rip_registered_once","1");
+    toast("Account created! Next visit will open Login.");
+    switchAuthTab("login");
   }
-
-  async function handleLogin() {
-    const idVal = document.getElementById("loginId").value.trim().toLowerCase();
-    const passVal = document.getElementById("loginPass").value.trim();
-    if (!idVal || !passVal) return toast("Enter Mobile/Email and password.");
-
-    const { data, error } = await sb.from("members")
-      .select("*").or(`email.eq.${idVal},mobile.eq.${idVal}`)
-      .eq("password_plain", passVal).single();
-
-    if (error || !data) return toast("Invalid credentials.");
-    if (data.account_status === "banned") return toast("Account banned.");
-    localStorage.setItem("rip_member_id", data.id);
-    toast("Login successful! Step 2 (Home) jodne ke baad yahan Home khulega.");
+  async function handleLogin(){
+    const idVal=loginId.value.trim().toLowerCase(),passVal=loginPass.value.trim();
+    if(!idVal||!passVal)return toast("Enter Mobile/Email and password.");
+    const{data,error}=await sb.from("members").select("*").or(`email.eq.${idVal},mobile.eq.${idVal}`).eq("password_plain",passVal).single();
+    if(error||!data)return toast("Invalid credentials.");
+    if(data.account_status==="banned")return toast("Account banned.");
+    localStorage.setItem("rip_member_id",data.id);
+    localStorage.setItem("rip_registered_once","1");
+    toast("Login successful! Step 2 (Home) ready.");
   }
+  renderLangMenu();
+  setLang(activeLang);
+  switchAuthTab(currentAuthMode);
 </script>
 </body>
 </html>
