@@ -6,34 +6,154 @@
   <title>RealtyInvestPro — Real Estate Wealth</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-    :root{--gold:#f4cf6a;--gold2:#c79325;--green:#20e07d;--text:#f5fbf8;--muted:#b9d4c9;--bd:rgba(244,207,106,.58)}
+    :root{
+      --gold:#f4cf6a;
+      --gold2:#c79325;
+      --green:#20e07d;
+      --text:#f5fbf8;
+      --muted:#b9d4c9;
+      --bd:rgba(244,207,106,.58);
+    }
     *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-    html,body{margin:0;padding:0;width:100%;min-height:100dvh;background:#02120d;color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:hidden}
-    body{display:flex;justify-content:center}
-    .app{width:100%;max-width:440px;min-height:100dvh;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(circle at 50% 0%,#0b3d2c 0%,#031912 52%,#02110c 100%);position:relative}
-    .toast{position:fixed;top:12px;left:50%;transform:translateX(-50%);width:92%;max-width:408px;z-index:200;display:none;background:#052119;color:var(--text);border:1.5px solid var(--gold);border-radius:14px;padding:11px 14px;font-size:12px;font-weight:700;text-align:center;box-shadow:0 14px 32px rgba(0,0,0,.8)}.toast.show{display:block}
-    .auth-hero{position:relative;min-height:290px;padding:18px 16px 56px;background:radial-gradient(circle at 75% 22%,rgba(244,207,106,.22),transparent 46%),linear-gradient(180deg,rgba(2,18,13,.32) 0%,rgba(2,18,13,.16) 44%,rgba(2,18,13,.92) 86%,#031710 100%),url("https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1280&q=92") center 24%/cover;border-bottom:1px solid rgba(244,207,106,.25)}
-    .auth-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:46px;position:relative;z-index:30}
+    html,body{
+      margin:0;padding:0;width:100%;min-height:100dvh;
+      background:#02120d;color:var(--text);
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+      overflow-x:hidden;
+    }
+    body{display:flex;justify-content:center;align-items:stretch}
+    .app{
+      width:100%;max-width:440px;min-height:100dvh;
+      display:flex;flex-direction:column;justify-content:space-between;
+      background:radial-gradient(circle at 50% 0%,#0b3d2c 0%,#031912 52%,#02110c 100%);
+      position:relative;color:var(--text);
+    }
+    .toast{
+      position:fixed;top:12px;left:50%;transform:translateX(-50%);
+      width:92%;max-width:408px;z-index:200;display:none;
+      background:#052119;color:var(--text);border:1.5px solid var(--gold);
+      border-radius:14px;padding:11px 14px;font-size:12px;font-weight:700;
+      text-align:center;box-shadow:0 14px 32px rgba(0,0,0,.8);
+    }
+    .toast.show{display:block}
+    .auth-hero{
+      position:relative;min-height:295px;padding:18px 16px 56px;
+      background:
+        radial-gradient(circle at 76% 24%,rgba(244,207,106,.26),transparent 46%),
+        linear-gradient(180deg,rgba(2,18,13,.26) 0%,rgba(2,18,13,.14) 45%,rgba(2,18,13,.94) 88%,#042017 100%),
+        url("https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1280&q=92") center 22%/cover;
+      border-bottom:1px solid rgba(244,207,106,.32);
+    }
+    .auth-top{
+      display:flex;justify-content:space-between;align-items:center;
+      margin-bottom:46px;position:relative;z-index:30;
+    }
     .brand{display:flex;align-items:center;gap:9px}
-    .badge-rp{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#03150f;font-weight:900;font-size:16px;box-shadow:0 0 20px rgba(244,207,106,.45)}
-    .b-title{font-weight:800;font-size:16px;line-height:1.05;letter-spacing:-.2px}.b-title span{color:var(--green)}.b-sub{font-size:8.5px;letter-spacing:1.6px;color:var(--gold);font-weight:700}
+    .badge-rp{
+      width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--gold),var(--gold2));
+      color:#03150f;font-weight:900;font-size:16px;
+      box-shadow:0 0 20px rgba(244,207,106,.45);
+    }
+    .b-title{font-weight:800;font-size:16px;line-height:1.05;letter-spacing:-.2px;color:var(--text)}
+    .b-title span{color:var(--green)}
+    .b-sub{font-size:8.5px;letter-spacing:1.6px;color:var(--gold);font-weight:700}
     .lang-wrap{position:relative}
-    .lang-btn{border:1px solid var(--bd);background:rgba(4,24,18,.9);color:var(--text);border-radius:999px;padding:7px 12px;font-size:12px;font-weight:800;cursor:pointer;backdrop-filter:blur(8px)}
-    .lang-menu{position:absolute;right:0;top:40px;width:186px;max-height:280px;overflow-y:auto;display:none;flex-direction:column;gap:2px;background:#041f17;border:1.5px solid var(--gold);border-radius:14px;padding:6px;box-shadow:0 16px 36px rgba(0,0,0,.85)}.lang-menu.open{display:flex}
-    .lang-menu button{background:none;border:0;color:var(--text);text-align:left;padding:8px 10px;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer}.lang-menu button:hover,.lang-menu button.active{background:rgba(244,207,106,.18);color:var(--gold)}
-    .auth-hero h1{margin:0;font-size:33px;line-height:1.06;font-weight:900;letter-spacing:-.5px;text-shadow:0 6px 24px rgba(0,0,0,.9)}.auth-hero h1 span{color:var(--gold)}
-    .auth-hero p{margin:8px 0 0;font-size:13px;color:#e8f5ef;text-shadow:0 2px 12px rgba(0,0,0,.85)}
-    .auth-box{margin:-30px 12px 14px;padding:16px;border-radius:22px;background:rgba(4,24,17,.96);border:1.5px solid rgba(244,207,106,.85);box-shadow:0 18px 40px rgba(0,0,0,.62),0 0 0 1px rgba(244,207,106,.16) inset;position:relative;z-index:10}
+    .lang-btn{
+      border:1px solid var(--bd);background:rgba(4,24,18,.9);color:var(--text);
+      border-radius:999px;padding:7px 12px;font-size:12px;font-weight:800;
+      cursor:pointer;backdrop-filter:blur(8px);
+    }
+    .lang-menu{
+      position:absolute;right:0;top:40px;width:186px;max-height:280px;overflow-y:auto;
+      display:none;flex-direction:column;gap:2px;background:#041f17;
+      border:1.5px solid var(--gold);border-radius:14px;padding:6px;
+      box-shadow:0 16px 36px rgba(0,0,0,.85);
+    }
+    .lang-menu.open{display:flex}
+    .lang-menu button{
+      background:none;border:0;color:var(--text);text-align:left;
+      padding:8px 10px;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer;
+    }
+    .lang-menu button:hover,.lang-menu button.active{
+      background:rgba(244,207,106,.18);color:var(--gold);
+    }
+    .auth-hero h1{
+      margin:0;font-size:33px;line-height:1.06;font-weight:900;
+      letter-spacing:-.5px;text-shadow:0 6px 24px rgba(0,0,0,.9);color:var(--text);
+    }
+    .auth-hero h1 span{color:var(--gold)}
+    .auth-hero p{
+      margin:8px 0 0;font-size:13px;color:#e8f5ef;
+      text-shadow:0 2px 12px rgba(0,0,0,.85);
+    }
+    .auth-box{
+      margin:-28px 12px 14px;padding:18px 16px;border-radius:24px;
+      background:linear-gradient(180deg,rgba(5,30,22,.98) 0%,rgba(3,20,15,.98) 100%);
+      border:1.5px solid rgba(244,207,106,.88);
+      box-shadow:0 18px 42px rgba(0,0,0,.65),0 0 0 1px rgba(244,207,106,.18) inset;
+      position:relative;z-index:10;
+    }
     .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
-    .tab{padding:11px;border-radius:12px;border:1px solid var(--bd);background:rgba(2,18,13,.88);color:var(--text);font-weight:800;font-size:13px;cursor:pointer}.tab.active{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#03150f}
-    input{width:100%;padding:12px 13px;border-radius:12px;border:1px solid rgba(244,207,106,.42);background:#061f17;color:var(--text);font-size:13px;margin-bottom:10px;outline:none}
+    .tab{
+      padding:11px;border-radius:12px;border:1px solid var(--bd);
+      background:rgba(2,18,13,.88);color:var(--text);
+      font-weight:800;font-size:13px;cursor:pointer;
+    }
+    .tab.active{
+      background:linear-gradient(135deg,var(--gold),var(--gold2));
+      color:#03150f;
+    }
+    input{
+      width:100%;padding:12px 13px;border-radius:12px;
+      border:1px solid rgba(244,207,106,.42);
+      background:#061f17;color:var(--text);font-size:13px;
+      margin-bottom:10px;outline:none;
+    }
     input::placeholder{color:#9ab8ac;opacity:1}
-    input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus{-webkit-box-shadow:0 0 0 1000px #061f17 inset!important;-webkit-text-fill-color:var(--text)!important;caret-color:var(--text)!important}
-    .auth-row{display:flex;justify-content:space-between;align-items:center;margin:2px 0 12px;font-size:12px;color:var(--muted)}
-    .link-btn{background:none;border:0;color:var(--gold);font-size:12px;font-weight:700;cursor:pointer;padding:0}
-    .btn-gold{width:100%;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#03150f;border:0;border-radius:999px;padding:12px 16px;font-weight:900;font-size:14px;cursor:pointer;box-shadow:0 8px 24px rgba(244,207,106,.28)}
-    .auth-note{text-align:center;font-size:11px;color:var(--muted);margin-top:12px}
-    .auth-ft{margin-top:auto;padding:18px 16px calc(26px + env(safe-area-inset-bottom,0px));text-align:center;background:linear-gradient(180deg,#06291e 0%,#0b402f 100%);border-top:2px solid var(--gold);border-radius:26px 26px 0 0}.auth-ft b{color:var(--gold);font-size:18px;letter-spacing:.2px}.auth-ft div{font-size:11px;color:#d6eae2;margin-top:3px}
+    input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus{
+      -webkit-box-shadow:0 0 0 1000px #061f17 inset!important;
+      -webkit-text-fill-color:var(--text)!important;
+      caret-color:var(--text)!important;
+    }
+    .auth-row{
+      display:flex;justify-content:space-between;align-items:center;
+      margin:2px 0 12px;font-size:12px;color:var(--muted);
+    }
+    .link-btn{
+      background:none;border:0;color:var(--gold);
+      font-size:12px;font-weight:700;cursor:pointer;padding:0;
+    }
+    .btn-gold{
+      width:100%;background:linear-gradient(135deg,var(--gold),var(--gold2));
+      color:#03150f;border:0;border-radius:999px;padding:12px 16px;
+      font-weight:900;font-size:14px;cursor:pointer;
+      box-shadow:0 8px 24px rgba(244,207,106,.28);
+    }
+    .auth-perks{
+      display:grid;grid-template-columns:repeat(3,1fr);
+      gap:7px;margin-top:14px;
+    }
+    .auth-perk{
+      background:rgba(244,207,106,.08);
+      border:1px solid rgba(244,207,106,.28);
+      border-radius:12px;padding:8px 6px;text-align:center;
+      font-size:10.5px;font-weight:700;color:#e6f4ee;
+    }
+    .auth-perk span{display:block;color:var(--gold);font-size:13px;margin-bottom:2px}
+    .auth-note{
+      text-align:center;font-size:11px;color:var(--muted);margin-top:12px;
+    }
+    .auth-ft{
+      margin-top:auto;
+      padding:18px 16px calc(28px + env(safe-area-inset-bottom,0px));
+      text-align:center;
+      background:radial-gradient(circle at 50% 0%,rgba(244,207,106,.14),transparent 65%),linear-gradient(180deg,#062a1f 0%,#0b4230 100%);
+      border-top:2px solid var(--gold);
+      border-radius:26px 26px 0 0;
+    }
+    .auth-ft b{color:var(--gold);font-size:18px;letter-spacing:.2px}
+    .auth-ft div{font-size:11px;color:#d6eae2;margin-top:3px}
     #appShell{display:none}
   </style>
 </head>
@@ -67,10 +187,17 @@
           <input id="loginId" placeholder="Enter Mobile Number or Email" autocomplete="username" />
           <input id="loginPass" type="password" placeholder="Enter Password" autocomplete="current-password" />
           <div class="auth-row">
-            <label style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" checked style="width:auto;margin:0" /><span id="lblRemember">Remember Me</span></label>
-            <button type="button" class="link-btn" id="lblForgot" onclick="toast('Step 2 mein Forgot Password modal jud jayega.')">Forgot Password?</button>
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer">
+              <input type="checkbox" checked style="width:auto;margin:0" /><span>Remember Me</span>
+            </label>
+            <button type="button" class="link-btn" onclick="toast('Step 2 mein Forgot Password modal jud jayega.')">Forgot Password?</button>
           </div>
-          <button class="btn-gold" id="btnLogin" onclick="handleLogin()">Login →</button>
+          <button class="btn-gold" onclick="handleLogin()">Login →</button>
+          <div class="auth-perks">
+            <div class="auth-perk"><span>🏛️</span>UAE Assets</div>
+            <div class="auth-perk"><span>⚡</span>Live Sync</div>
+            <div class="auth-perk"><span>🔐</span>Vault Auth</div>
+          </div>
         </div>
 
         <div id="registerForm">
@@ -80,17 +207,17 @@
           <input id="regPass" type="password" placeholder="Create Password" />
           <input id="regPass2" type="password" placeholder="Confirm Password" />
           <input id="regRef" placeholder="Referral Code (Optional)" />
-          <div class="auth-row" style="margin-bottom:10px"><span id="lblBonus">Starting Bonus: ₹0 • Duplicate Email/Mobile Blocked</span></div>
-          <button class="btn-gold" id="btnRegister" onclick="handleRegister()">Register Now →</button>
+          <div class="auth-row" style="margin-bottom:10px"><span>Starting Bonus: ₹0 • Duplicate Email/Mobile Blocked</span></div>
+          <button class="btn-gold" onclick="handleRegister()">Register Now →</button>
         </div>
 
-        <div class="auth-note" id="lblSecure">🛡️ Your Data is 100% Secure & Encrypted</div>
+        <div class="auth-note">🛡️ Your Data is Secure & Encrypted</div>
       </div>
     </div>
 
     <div class="auth-ft">
       <b>RealtyInvestPro</b>
-      <div id="lblFooter">Building Wealth Together • Dubai & Global Real Estate</div>
+      <div>Building Wealth Together • Dubai & Global Real Estate</div>
     </div>
   </section>
   <div id="appShell"></div>
