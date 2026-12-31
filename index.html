@@ -1,514 +1,267 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RealtyInvestPro - Real Estate Wealth</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>RealtyInvestPro — Real Estate Wealth</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap');
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: #02110a;
-      color: #f3f4f6;
-      background-image: radial-gradient(circle at 50% 0%, #074428 0%, #02110a 58%);
-      min-height: 100vh;
+    :root {
+      --bg: #02120d;
+      --card: rgba(7, 36, 27, 0.94);
+      --gold: #f4cf6a;
+      --gold2: #c79325;
+      --green: #20e07d;
+      --text: #f5fbf8;
+      --muted: #b2cec3;
+      --bd: rgba(244, 207, 106, 0.45);
     }
-    .font-luxury { font-family: 'Cinzel', serif; }
-    .gold-btn {
-      background: linear-gradient(180deg, #ffe066 0%, #e6b800 55%, #b8860b 100%);
-      color: #02110a;
-      box-shadow: 0 4px 15px rgba(230, 184, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.7);
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      background: #010b08; color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      min-height: 100dvh; overflow-x: hidden;
     }
-    .emerald-glow {
-      background: linear-gradient(145deg, rgba(6, 52, 32, 0.94), rgba(2, 22, 13, 0.98));
-      border: 1px solid rgba(246, 211, 101, 0.35);
-      box-shadow: 0 10px 28px -8px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    body { display: flex; justify-content: center; }
+    input {
+      width: 100%; padding: 12px 13px; border-radius: 12px;
+      border: 1px solid rgba(244, 207, 106, 0.4);
+      background: #061f17; color: #f5fbf8; font-size: 13px;
+      margin-bottom: 10px; outline: none;
     }
-    .glass-white {
-      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-      color: #064e3b;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    input::placeholder { color: #9ab8ac; opacity: 1; }
+    input:-webkit-autofill, input:-webkit-autofill:focus {
+      -webkit-box-shadow: 0 0 0 1000px #061f17 inset !important;
+      -webkit-text-fill-color: #f5fbf8 !important;
     }
-    .plan-card-luxury {
-      background: linear-gradient(180deg, #062a19 0%, #02140c 100%);
-      border: 1px solid rgba(16, 185, 129, 0.4);
-      border-radius: 1.1rem;
-      overflow: hidden;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.75);
+    .app {
+      width: 100%; max-width: 440px; min-height: 100dvh;
+      background: radial-gradient(circle at top, #0a3628 0%, #02120d 55%, #010b08 100%);
+      position: relative; color: var(--text);
     }
-    .plan-card-vip {
-      border: 1.5px solid rgba(246, 211, 101, 0.7);
-      box-shadow: 0 8px 26px rgba(212, 175, 55, 0.18);
+    .toast {
+      position: fixed; top: 12px; left: 50%; transform: translateX(-50%);
+      width: 92%; max-width: 408px; z-index: 150; display: none;
+      background: #052119; color: #f5fbf8; border: 1.5px solid var(--gold);
+      border-radius: 14px; padding: 11px 14px; font-size: 12px;
+      font-weight: 700; text-align: center;
+      box-shadow: 0 12px 30px rgba(0,0,0,.75);
     }
-    .nav-pill {
-      background: rgba(3, 20, 13, 0.94);
-      border: 1px solid rgba(246, 211, 101, 0.25);
-      box-shadow: 0 -4px 25px rgba(0, 0, 0, 0.8);
-      backdrop-filter: blur(16px);
+    .toast.show { display: block; }
+    .screen { display: none; }
+    .screen.active { display: block; }
+
+    /* STEP 1: FULL-HEIGHT AUTH SCREEN */
+    .auth-wrap {
+      min-height: 100dvh; display: flex; flex-direction: column;
+      justify-content: space-between;
     }
-    .nav-active-btn {
-      background: radial-gradient(circle at 50% 0%, rgba(246, 211, 101, 0.28), rgba(212, 175, 55, 0.08));
-      border: 1px solid rgba(246, 211, 101, 0.55);
-      color: #ffe066 !important;
-      border-radius: 1.25rem;
+    .auth-hero {
+      padding: 20px 16px 40px;
+      background:
+        linear-gradient(180deg, rgba(2, 18, 13, 0.58) 0%, rgba(2, 18, 13, 0.96) 100%),
+        url("https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1080&q=85") center/cover;
     }
-    .fade-item { animation: fadeIn 0.35s ease-out; }
-    @keyframes fadeIn {
-      from { opacity: 0.35; transform: translateY(-4px); }
-      to { opacity: 1; transform: translateY(0); }
+    .auth-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 34px; }
+    .brand { display: flex; align-items: center; gap: 9px; }
+    .badge-rp {
+      width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      color: #03150f; font-weight: 900; font-size: 15px;
     }
-    ::-webkit-scrollbar { width: 3px; }
-    ::-webkit-scrollbar-thumb { background: #10b981; border-radius: 4px; }
+    .b-title { font-weight: 800; font-size: 16px; line-height: 1.05; color: #f5fbf8; }
+    .b-title span { color: var(--green); }
+    .b-sub { font-size: 8.5px; letter-spacing: 1.5px; color: var(--gold); font-weight: 700; }
+    .lang-pill {
+      border: 1px solid var(--bd); background: rgba(6, 31, 23, 0.9);
+      color: #f5fbf8; border-radius: 999px; padding: 6px 12px;
+      font-size: 12px; font-weight: 700;
+    }
+    .auth-hero h1 { margin: 0; font-size: 30px; font-weight: 900; color: #f5fbf8; }
+    .auth-hero h1 span { color: var(--gold); }
+    .auth-hero p { margin: 6px 0 0; font-size: 13px; color: #e3f0ea; }
+
+    .auth-box {
+      margin: -20px 12px 12px; padding: 16px; border-radius: 22px;
+      background: rgba(5, 28, 21, 0.96); border: 1.5px solid var(--gold);
+      box-shadow: 0 0 28px rgba(244, 207, 106, 0.18);
+      flex: 1; display: flex; flex-direction: column; justify-content: center;
+    }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+    .tab {
+      padding: 11px; border-radius: 12px; border: 1px solid var(--bd);
+      background: rgba(2, 18, 13, 0.85); color: #f5fbf8;
+      font-weight: 800; font-size: 13px; cursor: pointer;
+    }
+    .tab.active {
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      color: #03150f;
+    }
+    .btn-gold {
+      width: 100%; background: linear-gradient(135deg, var(--gold), var(--gold2));
+      color: #03150f; border: 0; border-radius: 999px; padding: 12px 16px;
+      font-weight: 900; font-size: 14px; cursor: pointer;
+    }
+    .auth-row {
+      display: flex; justify-content: space-between; align-items: center;
+      margin: 2px 0 12px; font-size: 12px; color: var(--muted);
+    }
+    .link-btn {
+      background: none; border: 0; color: var(--gold); font-size: 12px;
+      font-weight: 700; cursor: pointer; padding: 0;
+    }
+    .auth-ft {
+      padding: 16px 16px 24px; text-align: center;
+      background: linear-gradient(180deg, rgba(4, 28, 20, 0.3), rgba(10, 56, 40, 0.96));
+      border-top: 2px solid var(--gold); border-radius: 26px 26px 0 0;
+    }
+    .auth-ft b { color: var(--gold); font-size: 18px; }
+    .auth-ft div { font-size: 11px; color: #cfe2da; margin-top: 3px; }
   </style>
 </head>
-<body class="pb-24 selection:bg-[#ffe066] selection:text-black">
-  <div id="authScreen" class="min-h-screen max-w-md mx-auto p-5 flex flex-col justify-center relative">
-    <div class="text-center mb-6">
-      <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-gradient-to-br from-[#064e3b] to-[#022c22] border-2 border-[#ffe066] flex items-center justify-center shadow-[0_0_25px_rgba(255,224,102,0.3)]">
-        <i class="fa-solid fa-city text-2xl text-[#ffe066]"></i>
-      </div>
-      <h1 class="text-2xl font-black tracking-wide text-white font-luxury">Realty<span class="text-[#10b981]">Invest</span><span class="text-[#ffe066]">Pro</span></h1>
-      <p class="text-[11px] text-[#ffe066] tracking-[0.2em] font-bold uppercase mt-1">Building Wealth Together • Dubai Real Estate</p>
-    </div>
+<body>
+<div class="toast" id="toastBox"></div>
 
-    <div class="grid grid-cols-2 bg-[#041d12] p-1.5 rounded-2xl border border-[#10b981]/30 mb-5">
-      <button id="tabLogin" onclick="switchAuthMode('login')" class="py-2.5 text-xs font-black rounded-xl gold-btn transition">
-        <i class="fa-solid fa-user mr-1"></i> Login
-      </button>
-      <button id="tabRegister" onclick="switchAuthMode('register')" class="py-2.5 text-xs font-bold rounded-xl text-gray-300 hover:text-white transition">
-        <i class="fa-solid fa-user-plus mr-1"></i> Register
-      </button>
-    </div>
-
-    <div id="loginBox" class="emerald-glow rounded-3xl p-5 space-y-4">
-      <div>
-        <label class="text-[10px] uppercase font-bold text-[#ffe066] tracking-wider">Mobile Number</label>
-        <div class="flex gap-2 mt-1.5">
-          <span class="bg-[#02110a] border border-white/15 px-3 py-2.5 text-xs text-gray-300 rounded-xl font-mono">+91</span>
-          <input id="loginPhone" type="tel" maxlength="10" placeholder="Enter 10-digit mobile number" class="w-full bg-[#02110a] border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#ffe066]">
-        </div>
-      </div>
-      <div>
-        <label class="text-[10px] uppercase font-bold text-[#ffe066] tracking-wider">Password</label>
-        <input id="loginPass" type="password" placeholder="Enter Password" class="w-full mt-1.5 bg-[#02110a] border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#ffe066]">
-      </div>
-      <div class="flex justify-between items-center text-[11px]">
-        <label class="flex items-center gap-2 text-gray-300">
-          <input type="checkbox" checked class="accent-[#10b981]"> Remember Me
-        </label>
-        <button onclick="openModal('resetModal')" class="text-[#ffe066] font-bold">Forgot Password?</button>
-      </div>
-      <button onclick="handleLogin()" class="w-full gold-btn font-black py-3 rounded-xl text-xs uppercase tracking-wider active:scale-[0.98] transition">
-        Login <i class="fa-solid fa-arrow-right ml-1"></i>
-      </button>
-    </div>
-
-    <div id="registerBox" class="hidden emerald-glow rounded-3xl p-5 space-y-3">
-      <div>
-        <label class="text-[10px] uppercase font-bold text-[#ffe066] tracking-wider">Full Name</label>
-        <input id="regName" type="text" placeholder="Enter Full Name" class="w-full mt-1 bg-[#02110a] border border-white/15 rounded-xl px-3.5 py-2 text-xs text-white outline-none focus:border-[#10b981]">
-      </div>
-      <div>
-        <label class="text-[10px] uppercase font-bold text-[#ffe066] tracking-wider">Mobile Number</label>
-        <div class="flex gap-2 mt-1">
-          <span class="bg-[#02110a] border border-white/15 px-3 py-2 text-xs text-gray-300 rounded-xl font-mono">+91</span>
-          <input id="regPhone" type="tel" maxlength="10" placeholder="10-digit mobile number" class="w-full bg-[#02110a] border border-white/15 rounded-xl px-3.5 py-2 text-xs text-white outline-none focus:border-[#10b981]">
-        </div>
-      </div>
-      <div>
-        <label class="text-[10px] uppercase font-bold text-[#ffe066] tracking-wider">Email Address</label>
-        <input id="regEmail" type="email" placeholder="example@email.com" class="w-full mt-1 bg-[#02110a] border border-white/15 rounded-xl px-3.5 py-2 text-xs text-white outline-none focus:border-[#10b981]">
-      </div>
-      <div class="grid grid-cols-2 gap-2">
-        <div>
-          <label class="text-[10px] uppercase font-bold text-[#ffe066] tracking-wider">Password</label>
-          <input id="regPass" type="password" placeholder="Min 6 chars" class="w-full mt-1 bg-[#02110a] border border-white/15 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-[#10b981]">
-        </div>
-        <div>
-          <label class="text-[10px] uppercase font-bold text-[#ffe066] tracking-wider">Confirm</label>
-          <input id="regPassConfirm" type="password" placeholder="Repeat password" class="w-full mt-1 bg-[#02110a] border border-white/15 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-[#10b981]">
-        </div>
-      </div>
-      <div>
-        <label class="text-[10px] uppercase font-bold text-gray-300 tracking-wider">Referral Code (Optional)</label>
-        <input id="regRef" type="text" placeholder="Enter Referral Code" class="w-full mt-1 bg-[#02110a] border border-white/15 rounded-xl px-3.5 py-2 text-xs text-white outline-none focus:border-[#ffe066]">
-      </div>
-      <button onclick="handleRegister()" class="w-full gold-btn font-black py-3 rounded-xl text-xs uppercase tracking-wider active:scale-[0.98] transition mt-1">
-        Register Now <i class="fa-solid fa-arrow-right ml-1"></i>
-      </button>
-    </div>
-  </div>
-  <div id="resetModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="emerald-glow rounded-3xl p-5 w-full max-w-sm space-y-3">
-      <div class="flex justify-between items-center border-b border-white/10 pb-2">
-        <h3 class="text-xs font-black text-[#ffe066] uppercase tracking-wider">Reset Password</h3>
-        <button onclick="closeModal('resetModal')" class="text-gray-300">✕</button>
-      </div>
-      <input id="rstPhone" type="tel" maxlength="10" placeholder="Registered Mobile Number" class="w-full bg-[#02110a] border border-white/15 rounded-xl px-3 py-2 text-xs text-white">
-      <input id="rstNewPass" type="password" placeholder="New Password (min 6 chars)" class="w-full bg-[#02110a] border border-white/15 rounded-xl px-3 py-2 text-xs text-white">
-      <button onclick="handleResetPassword()" class="w-full gold-btn font-black py-2.5 rounded-xl text-xs uppercase">Update Password</button>
-    </div>
-  </div>
-
-  <div id="mainDashboard" class="hidden max-w-md mx-auto relative">
-    <header class="sticky top-0 z-40 bg-[#02110a]/95 backdrop-blur-md border-b border-[#ffe066]/25 px-4 py-2.5 flex justify-between items-center">
-      <div class="flex items-center gap-2">
-        <div class="w-9 h-9 rounded-xl bg-[#064e3b] border border-[#ffe066] flex items-center justify-center text-[#ffe066]">
-          <i class="fa-solid fa-building-columns text-sm"></i>
-        </div>
-        <div>
-          <h1 class="text-sm font-black text-white leading-none">Realty<span class="text-[#10b981]">Invest</span><span class="text-[#ffe066]">Pro</span></h1>
-          <span class="text-[8px] text-gray-300 tracking-widest uppercase">Real Estate Wealth</span>
-        </div>
-      </div>
-      <div class="flex items-center gap-2 relative">
-        <button onclick="toggleNotifMenu()" class="relative w-9 h-9 rounded-full bg-[#063d24] border border-[#10b981]/50 flex items-center justify-center text-[#ffe066]">
-          <i class="fa-solid fa-bell text-sm"></i>
-          <span id="notifBadge" class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-red-500 text-white text-[9px] font-black flex items-center justify-center">3</span>
-        </button>
-        <span id="topTierBadge" class="bg-[#063d24] border border-[#ffe066]/60 text-[#ffe066] text-[10px] font-black px-2.5 py-1.5 rounded-full flex items-center gap-1">
-          <i class="fa-solid fa-crown text-[9px]"></i> Standard
-        </span>
-        <div id="notifDropdown" class="hidden absolute right-0 top-12 w-64 emerald-glow rounded-2xl p-3 space-y-2 z-50">
-          <div class="flex justify-between items-center border-b border-white/10 pb-1.5">
-            <span class="text-[11px] font-black text-[#ffe066]"><i class="fa-solid fa-bell mr-1"></i> Notifications</span>
-            <button onclick="clearNotifs()" class="text-[9px] text-[#10b981] font-bold">Mark Read</button>
-          </div>
-          <div class="text-[10px] space-y-1.5">
-            <div class="bg-[#02110a] p-2 rounded-xl border-l-2 border-[#10b981]"><b>Dubai Premium Live</b><p class="text-gray-400">11 UAE plans active</p></div>
-            <div class="bg-[#02110a] p-2 rounded-xl border-l-2 border-[#ffe066]"><b>Account Verified</b><p class="text-gray-400">Local session ready</p></div>
-            <div class="bg-[#02110a] p-2 rounded-xl border-l-2 border-emerald-400"><b>Daily Check-In</b><p class="text-gray-400">Claim +₹10 on Home</p></div>
-          </div>
-        </div>
-      </div>
-    </header>
-    <main class="p-3.5 space-y-4">
-      <section id="sec-home" class="space-y-4">
-        <div class="relative rounded-3xl overflow-hidden border border-[#ffe066]/40 shadow-2xl">
-          <img src="https://sanimgcdn.com/u/5f86fe25e4db2869c46c5d49232a7b79.jpg" alt="Dubai Skyline" class="w-full h-44 object-cover brightness-50">
-          <div class="absolute inset-0 bg-gradient-to-t from-[#02110a] via-[#02110a]/45 to-transparent p-4 flex flex-col justify-end">
-            <span class="text-[9px] font-black uppercase tracking-widest text-[#ffe066]">UAE Real Estate Terminal</span>
-            <h2 class="text-xl font-black text-white leading-tight">Invest Smart. <span class="text-[#ffe066]">Grow Global.</span></h2>
-            <p class="text-[10px] text-gray-200 mt-0.5">Premium Dubai & UAE property plans with daily returns.</p>
-            <button onclick="switchTab('invest')" class="mt-2.5 w-fit gold-btn font-black px-4 py-1.5 rounded-full text-[11px]">
-              Explore Opportunities <i class="fa-solid fa-arrow-right ml-1"></i>
-            </button>
-          </div>
-        </div>
-
-        <div class="emerald-glow rounded-3xl p-4 flex items-center gap-3.5">
-          <div class="relative w-16 h-16 rounded-full bg-[#02110a] border-2 border-[#ffe066] flex items-center justify-center shrink-0">
-            <span id="avatarInitial" class="text-2xl font-black text-[#ffe066]">A</span>
-            <span class="absolute -bottom-0.5 -right-0.5 w-5 h-5 rounded-full bg-[#10b981] text-black text-[10px] flex items-center justify-center border-2 border-[#02110a]"><i class="fa-solid fa-check"></i></span>
-          </div>
-          <div class="flex-1 min-w-0">
-            <div class="flex justify-between items-center">
-              <span class="text-[10px] font-bold text-[#10b981] uppercase">Account Overview</span>
-              <span class="bg-[#ffe066] text-black text-[9px] font-black px-2 py-0.5 rounded-full"><i class="fa-solid fa-crown mr-0.5"></i> Active</span>
-            </div>
-            <h3 id="balanceDisplay" class="text-2xl font-black text-white font-mono mt-0.5">₹ 0.00</h3>
-            <p class="text-[10px] text-gray-300">Daily Yield: <b id="homeDailyDisplay" class="text-[#10b981] font-mono">₹ 0.00</b></p>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-4 gap-2 text-center">
-          <button onclick="switchTab('invest')" class="glass-white p-2.5 rounded-2xl active:scale-95 transition">
-            <i class="fa-solid fa-chart-line text-lg"></i>
-            <span class="text-[10px] font-black block mt-1 leading-tight">Invest Now</span>
-          </button>
-          <button onclick="openModal('withdrawModal')" class="glass-white p-2.5 rounded-2xl active:scale-95 transition">
-            <i class="fa-solid fa-wallet text-lg"></i>
-            <span class="text-[10px] font-black block mt-1 leading-tight">Withdraw</span>
-          </button>
-          <button onclick="switchTab('team')" class="glass-white p-2.5 rounded-2xl active:scale-95 transition">
-            <i class="fa-solid fa-users text-lg"></i>
-            <span class="text-[10px] font-black block mt-1 leading-tight">My Team</span>
-          </button>
-          <button onclick="dailyCheckIn()" class="glass-white p-2.5 rounded-2xl active:scale-95 transition border border-[#ffe066]">
-            <i class="fa-solid fa-gift text-lg text-amber-600"></i>
-            <span class="text-[10px] font-black block mt-1 leading-tight">+₹10 Claim</span>
-          </button>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2.5">
-          <button onclick="openModal('rechargeModal')" class="gold-btn font-black py-2.5 rounded-2xl text-xs uppercase"><i class="fa-solid fa-plus-circle mr-1"></i> Add Money</button>
-          <button onclick="openModal('withdrawModal')" class="emerald-glow text-white font-black py-2.5 rounded-2xl text-xs uppercase"><i class="fa-solid fa-arrow-down mr-1 text-[#ffe066]"></i> Withdraw</button>
-        </div>
-
-        <div class="emerald-glow rounded-2xl p-3">
-          <div class="flex justify-between items-center mb-2 px-1">
-            <span class="text-xs font-black text-white flex items-center gap-1.5"><i class="fa-solid fa-bolt text-[#ffe066]"></i> Live Member Withdrawals</span>
-            <span class="text-[9px] font-black text-[#10b981] bg-[#10b981]/15 px-2 py-0.5 rounded-full">5-Line Live</span>
-          </div>
-          <div id="liveWithdrawTicker" class="space-y-1.5 text-xs min-h-[156px]"></div>
-        </div>
-      </section>
-      <section id="sec-invest" class="hidden space-y-4">
-        <div class="relative rounded-3xl overflow-hidden border border-[#ffe066]/45 shadow-xl">
-          <img src="https://sanimgcdn.com/u/96e3d9321877ca9a69dac2057b277410.jpg" alt="Live Project" class="w-full h-40 object-cover brightness-50">
-          <div class="absolute inset-0 bg-gradient-to-t from-[#02110a] via-transparent to-black/40 p-4 flex flex-col justify-between">
-            <div class="flex justify-between items-center">
-              <span class="text-xs font-black text-white"><i class="fa-solid fa-location-dot text-[#ffe066] mr-1"></i> Dubai, UAE</span>
-              <span class="bg-[#ffe066] text-black text-[9px] font-black px-2.5 py-0.5 rounded-full"><i class="fa-solid fa-check mr-0.5"></i> Live Project</span>
-            </div>
+<div class="app">
+  <!-- AUTH SCREEN (REGISTER & LOGIN) -->
+  <section class="screen active auth-wrap" id="screen-auth">
+    <div style="flex:1; display:flex; flex-direction:column;">
+      <div class="auth-hero">
+        <div class="auth-top">
+          <div class="brand">
+            <div class="badge-rp">RP</div>
             <div>
-              <h2 class="text-lg font-black text-white leading-tight">Luxury Residences <span class="text-[#ffe066]">– Dubai</span></h2>
-              <div class="grid grid-cols-3 gap-1.5 mt-2 text-center bg-[#02110a]/85 border border-white/10 rounded-xl p-1.5 text-[9px]">
-                <div><span class="text-gray-400 block">Value</span><b class="text-[#ffe066]">$50M+</b></div>
-                <div><span class="text-gray-400 block">ROI</span><b class="text-[#10b981]">12.5–18%</b></div>
-                <div><span class="text-gray-400 block">Status</span><b class="text-emerald-300">On Track</b></div>
-              </div>
+              <div class="b-title">RealtyInvest<span>Pro</span>™</div>
+              <div class="b-sub">REAL ESTATE WEALTH</div>
             </div>
           </div>
+          <div class="lang-pill">🌐 EN ▾</div>
         </div>
-
-        <div class="emerald-glow rounded-2xl p-3.5 space-y-2">
-          <div class="flex justify-between items-center text-xs font-black">
-            <span class="text-white">Construction Progress</span>
-            <span class="text-[#10b981]">68%</span>
-          </div>
-          <div class="w-full h-2.5 bg-[#02110a] rounded-full overflow-hidden border border-white/10">
-            <div class="h-full w-[68%] bg-gradient-to-r from-[#10b981] to-[#ffe066] rounded-full"></div>
-          </div>
-          <p class="text-[10px] text-gray-300"><i class="fa-solid fa-circle text-[7px] text-[#10b981] mr-1"></i> Current Phase: Structural Work • 11 Active Plans</p>
-        </div>
-
-        <h3 class="text-xs font-black text-[#10b981] uppercase tracking-wider px-1">Standard Plans (5 Affordable UAE Projects)</h3>
-        <div id="standardPlansGrid" class="grid grid-cols-2 gap-3"></div>
-
-        <h3 class="text-xs font-black text-[#ffe066] uppercase tracking-wider px-1 pt-1"><i class="fa-solid fa-crown mr-1"></i> VIP Plans (Luxury UAE + Palm Beach Towers 3)</h3>
-        <div id="vipPlansGrid" class="grid grid-cols-2 gap-3"></div>
-      </section>
-      <section id="sec-team" class="hidden space-y-4">
-        <div class="emerald-glow rounded-3xl p-5 text-center space-y-3">
-          <span class="text-[10px] font-black text-[#ffe066] tracking-widest uppercase">Referral Program</span>
-          <h2 class="text-lg font-black text-white font-luxury">Invite & Earn</h2>
-          <div class="bg-[#02110a] p-3 rounded-2xl border border-white/15 flex items-center justify-between">
-            <span id="refLinkText" class="text-xs text-[#10b981] font-mono truncate mr-2">https://realtyinvestpro.app/?ref=RIP8842</span>
-            <button onclick="copyRefLink()" class="gold-btn font-black px-3.5 py-1.5 rounded-xl text-xs shrink-0">Copy</button>
-          </div>
-        </div>
-        <div class="emerald-glow rounded-2xl p-4 space-y-2.5 text-xs">
-          <h3 class="font-black text-[#ffe066] uppercase">3-Level Commission Structure</h3>
-          <div class="flex justify-between items-center bg-[#02110a] p-3 rounded-xl border border-[#10b981]/40"><span>Level 1 • Direct</span><b class="text-[#10b981] text-sm">10%</b></div>
-          <div class="flex justify-between items-center bg-[#02110a] p-3 rounded-xl border border-white/10"><span>Level 2 • Secondary</span><b class="text-[#ffe066] text-sm">5%</b></div>
-          <div class="flex justify-between items-center bg-[#02110a] p-3 rounded-xl border border-white/10"><span>Level 3 • Extended</span><b class="text-gray-200 text-sm">2%</b></div>
-        </div>
-      </section>
-
-      <section id="sec-wallet" class="hidden space-y-4">
-        <div class="emerald-glow rounded-3xl p-5">
-          <p class="text-[10px] font-black text-[#ffe066] uppercase tracking-widest">Wallet Account</p>
-          <h2 id="walletBalanceDisplay" class="text-3xl font-black text-white font-mono mt-1">₹ 0.00</h2>
-          <div class="grid grid-cols-2 gap-2 mt-3">
-            <button onclick="openModal('rechargeModal')" class="gold-btn font-black py-2.5 rounded-xl text-xs uppercase">Add Money</button>
-            <button onclick="openModal('withdrawModal')" class="bg-[#02110a] border border-white/20 text-white font-bold py-2.5 rounded-xl text-xs uppercase">Withdraw</button>
-          </div>
-          <div class="grid grid-cols-2 gap-2 mt-3 pt-3 border-t border-white/10 text-xs">
-            <div class="bg-[#02110a] p-2.5 rounded-xl"><span class="text-[9px] text-gray-400 block">Deposited</span><b id="walletDeposited" class="text-[#10b981] font-mono">₹ 0.00</b></div>
-            <div class="bg-[#02110a] p-2.5 rounded-xl"><span class="text-[9px] text-gray-400 block">Withdrawn</span><b id="walletWithdrawn" class="text-[#ffe066] font-mono">₹ 0.00</b></div>
-          </div>
-        </div>
-        <div class="emerald-glow rounded-2xl p-4 space-y-2 text-xs">
-          <div class="flex justify-between"><h3 class="font-black text-white uppercase">Active Plans</h3><span id="activePlanCount" class="text-[#10b981] font-bold">0 Active</span></div>
-          <div id="myPlansList" class="space-y-2"></div>
-        </div>
-        <div class="emerald-glow rounded-2xl p-4 space-y-2 text-xs">
-          <h3 class="font-black text-white uppercase">Transactions Ledger</h3>
-          <div id="txHistoryList" class="space-y-2"></div>
-        </div>
-      </section>
-
-      <section id="sec-account" class="hidden space-y-4">
-        <div class="emerald-glow rounded-3xl p-4 flex items-center justify-between">
-          <div class="flex items-center gap-3">
-            <div class="w-12 h-12 rounded-full bg-[#064e3b] border-2 border-[#ffe066] flex items-center justify-center text-[#ffe066] text-lg font-black"><i class="fa-solid fa-user"></i></div>
-            <div>
-              <h3 id="accName" class="text-sm font-black text-white">Investor</h3>
-              <p id="accPhone" class="text-xs text-gray-300 font-mono">+91 **********</p>
-              <span id="accTierPill" class="inline-block mt-1 text-[9px] font-black px-2 py-0.5 rounded bg-[#10b981]/20 text-[#10b981]">Standard</span>
-            </div>
-          </div>
-          <button onclick="handleLogout()" class="text-xs text-red-400 font-bold bg-red-500/10 border border-red-500/30 px-3 py-1.5 rounded-xl">Logout</button>
-        </div>
-        <div class="emerald-glow rounded-2xl p-4 space-y-2 text-xs">
-          <h4 class="font-black text-[#ffe066] uppercase">SSL & Tier Protection</h4>
-          <p class="text-gray-300">Silver (initial plan) → Gold (₹1,151 recharge) → Crown Unlock (Plans 7–11).</p>
-        </div>
-      </section>
-    </main>
-
-    <nav class="fixed bottom-3 left-3 right-3 z-40 nav-pill rounded-3xl max-w-md mx-auto px-2 py-1.5">
-      <div class="grid grid-cols-5 text-center gap-1">
-        <button onclick="switchTab('home')" id="nav-home" class="nav-active-btn flex flex-col items-center py-1.5 text-gray-300"><i class="fa-solid fa-house text-sm"></i><span class="text-[9px] font-bold mt-0.5">Home</span></button>
-        <button onclick="switchTab('invest')" id="nav-invest" class="flex flex-col items-center py-1.5 text-gray-400"><i class="fa-solid fa-chart-line text-sm"></i><span class="text-[9px] font-bold mt-0.5">Invest</span></button>
-        <button onclick="switchTab('team')" id="nav-team" class="flex flex-col items-center py-1.5 text-gray-400"><i class="fa-solid fa-users text-sm"></i><span class="text-[9px] font-bold mt-0.5">Team</span></button>
-        <button onclick="switchTab('wallet')" id="nav-wallet" class="flex flex-col items-center py-1.5 text-gray-400"><i class="fa-solid fa-wallet text-sm"></i><span class="text-[9px] font-bold mt-0.5">Wallet</span></button>
-        <button onclick="switchTab('account')" id="nav-account" class="flex flex-col items-center py-1.5 text-gray-400"><i class="fa-solid fa-circle-user text-sm"></i><span class="text-[9px] font-bold mt-0.5">Account</span></button>
+        <h1 id="authHeading">Welcome <span>Back</span></h1>
+        <p id="authSub">Invest Smart. Grow Global.</p>
       </div>
-    </nav>
-  </div>
-  <div id="rechargeModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="emerald-glow rounded-3xl p-5 w-full max-w-sm space-y-4">
-      <div class="flex justify-between items-center border-b border-white/10 pb-2">
-        <h3 class="text-sm font-black text-[#ffe066] uppercase">Add Money</h3>
-        <button onclick="closeModal('rechargeModal')" class="text-gray-300">✕</button>
+
+      <div class="auth-box">
+        <div class="tabs">
+          <button class="tab active" id="tabLogin" onclick="switchAuthTab('login')">Login</button>
+          <button class="tab" id="tabRegister" onclick="switchAuthTab('register')">Register</button>
+        </div>
+
+        <div id="loginForm">
+          <input id="loginId" placeholder="Enter Mobile Number or Email" autocomplete="username" />
+          <input id="loginPass" type="password" placeholder="Enter Password" autocomplete="current-password" />
+          <div class="auth-row">
+            <label style="display:flex;align-items:center;gap:5px;cursor:pointer;">
+              <input type="checkbox" checked style="width:auto;margin:0;" /> Remember Me
+            </label>
+            <button type="button" class="link-btn" onclick="openForgot()">Forgot Password?</button>
+          </div>
+          <button class="btn-gold" onclick="handleLogin()">Login →</button>
+        </div>
+
+        <div id="registerForm" style="display:none;">
+          <input id="regName" placeholder="Full Name" />
+          <input id="regMobile" placeholder="Mobile Number (Unique)" />
+          <input id="regEmail" type="email" placeholder="Email Address (Unique)" />
+          <input id="regPass" type="password" placeholder="Create Password" />
+          <input id="regPass2" type="password" placeholder="Confirm Password" />
+          <input id="regRef" placeholder="Referral Code (Optional)" />
+          <div style="font-size:11px;color:#b2cec3;margin-bottom:10px;">
+            Starting Bonus: ₹0 • Duplicate Email/Mobile Blocked
+          </div>
+          <button class="btn-gold" onclick="handleRegister()">Register Now →</button>
+        </div>
+
+        <div style="text-align:center;font-size:11px;color:#b2cec3;margin-top:12px;">
+          🛡️ Your Data is Secure & Encrypted
+        </div>
       </div>
-      <input id="depAmount" type="number" value="500" class="w-full bg-[#02110a] border border-white/15 rounded-xl px-3.5 py-2.5 text-base text-white font-bold">
-      <div class="grid grid-cols-4 gap-2 text-xs font-bold">
-        <button onclick="document.getElementById('depAmount').value=500" class="bg-[#02110a] border border-white/15 py-1.5 rounded-lg">₹500</button>
-        <button onclick="document.getElementById('depAmount').value=1151" class="bg-[#02110a] border border-white/15 py-1.5 rounded-lg">₹1,151</button>
-        <button onclick="document.getElementById('depAmount').value=2551" class="bg-[#02110a] border border-white/15 py-1.5 rounded-lg">₹2,551</button>
-        <button onclick="document.getElementById('depAmount').value=5100" class="bg-[#02110a] border border-white/15 py-1.5 rounded-lg">₹5,100</button>
-      </div>
-      <button onclick="handleRecharge()" class="w-full gold-btn font-black py-3 rounded-xl text-xs uppercase">Confirm Deposit</button>
     </div>
-  </div>
 
-  <div id="withdrawModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="emerald-glow rounded-3xl p-5 w-full max-w-sm space-y-3">
-      <div class="flex justify-between items-center border-b border-white/10 pb-2">
-        <h3 class="text-sm font-black text-[#ffe066] uppercase">Withdraw Funds</h3>
-        <button onclick="closeModal('withdrawModal')" class="text-gray-300">✕</button>
-      </div>
-      <input id="wdName" type="text" placeholder="Account Holder Name" class="w-full bg-[#02110a] border border-white/15 rounded-xl px-3 py-2 text-xs text-white">
-      <input id="wdAccount" type="text" placeholder="Bank Account / UPI ID" class="w-full bg-[#02110a] border border-white/15 rounded-xl px-3 py-2 text-xs text-white">
-      <input id="wdAmount" type="number" placeholder="Amount (₹)" class="w-full bg-[#02110a] border border-white/15 rounded-xl px-3 py-2 text-xs text-white">
-      <button onclick="handleWithdraw()" class="w-full gold-btn font-black py-3 rounded-xl text-xs uppercase">Submit Withdrawal</button>
+    <div class="auth-ft">
+      <b>RealtyInvestPro</b>
+      <div>Building Wealth Together • Dubai & Global Real Estate</div>
     </div>
-  </div>
+  </section>
 
-  <div id="alertModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="emerald-glow rounded-3xl p-6 w-full max-w-sm text-center space-y-3">
-      <div class="w-12 h-12 mx-auto rounded-full bg-[#10b981]/20 border border-[#10b981] flex items-center justify-center text-[#10b981] text-xl"><i id="alertIcon" class="fa-solid fa-circle-check"></i></div>
-      <h3 id="alertTitle" class="text-base font-black text-white font-luxury">Notice</h3>
-      <p id="alertDesc" class="text-xs text-gray-300"></p>
-      <button onclick="closeModal('alertModal')" class="w-full gold-btn font-black py-2.5 rounded-xl text-xs uppercase">OK</button>
-    </div>
-  </div>
-  <script>
-    const INVESTMENT_PLANS = [
-      { id: 1, tier: "Standard", planNo: "Plan 1", project: "Ajman One Phase 2", location: "Al Rashidiya, Ajman", launchPrice: "AED 316K", handover: "Q4 2026", price: 500, daily: 300, days: 7, total: 2100, crown: false, img: "https://sanimgcdn.com/u/1e361041a02d9bbe1d4cd38e99f3ec14.jpg" },
-      { id: 2, tier: "Standard", planNo: "Plan 2", project: "Verdana Residence", location: "Dubai Investments Park", launchPrice: "AED 379K", handover: "Q1 2026", price: 700, daily: 500, days: 7, total: 3500, crown: false, img: "https://sanimgcdn.com/u/f86ff8dc511dfef0db9a2c1940fd383e.jpg" },
-      { id: 3, tier: "Standard", planNo: "Plan 3", project: "Golf Views Seven City", location: "JLT, Dubai", launchPrice: "AED 460K", handover: "Q4 2026", price: 900, daily: 730, days: 7, total: 5110, crown: false, img: "https://sanimgcdn.com/u/7545f0332a662ab4f3ba6c69be56859c.jpg" },
-      { id: 4, tier: "Standard", planNo: "Plan 4", project: "Ghaff Land Residence", location: "Dubai Studio City", launchPrice: "AED 590K", handover: "Q2 2026", price: 1151, daily: 900, days: 10, total: 9000, crown: false, img: "https://sanimgcdn.com/u/7b51d43f1465c7f113ab9f0067b7ea65.jpg" },
-      { id: 5, tier: "Standard", planNo: "Plan 5", project: "Elitz by Danube 1", location: "JVC District 11, Dubai", launchPrice: "AED 650K", handover: "Q4 2026", price: 1551, daily: 1400, days: 10, total: 14000, crown: false, img: "https://sanimgcdn.com/u/1959a43dd84df1da5cddea0e0b125e8c.jpg" },
-      { id: 6, tier: "VIP", planNo: "Plan 6", project: "Binghatti Skyrise Tower A", location: "Business Bay, Dubai", launchPrice: "AED 1.25M", handover: "Q4 2026", price: 2100, daily: 1951, days: 10, total: 19510, crown: false, img: "https://sanimgcdn.com/u/96e3d9321877ca9a69dac2057b277410.jpg" },
-      { id: 7, tier: "VIP", planNo: "Plan 7", project: "Vista Del Mar", location: "Yas Island, Abu Dhabi", launchPrice: "AED 1.23M", handover: "Q4 2026", price: 2551, daily: 2151, days: 14, total: 30114, crown: true, img: "https://sanimgcdn.com/u/004c02086866877e32695e23a783fbd3.jpg" },
-      { id: 8, tier: "VIP", planNo: "Plan 8", project: "Al Habtoor Tower", location: "Business Bay, Dubai", launchPrice: "AED 1.84M", handover: "Q4 2026", price: 3100, daily: 2751, days: 15, total: 41265, crown: true, img: "https://sanimgcdn.com/u/fa8c0c6b011d91e738d74a4811be712c.jpg" },
-      { id: 9, tier: "VIP", planNo: "Plan 9", project: "Sharjah Garden City Villas", location: "Sharjah", launchPrice: "AED 2.0M", handover: "Q4 2026", price: 3551, daily: 3351, days: 15, total: 50265, crown: true, img: "https://sanimgcdn.com/u/92dba31bdb83cac48a78d8547af06117.jpg" },
-      { id: 10, tier: "VIP", planNo: "Plan 10", project: "Baccarat Hotel & Residences", location: "Downtown Dubai", launchPrice: "AED 18M", handover: "Q4 2026", price: 4100, daily: 4001, days: 15, total: 60015, crown: true, img: "https://sanimgcdn.com/u/5f86fe25e4db2869c46c5d49232a7b79.jpg" },
-      { id: 11, tier: "VIP", planNo: "Plan 11", project: "Palm Beach Towers 3", location: "Palm Beach Towers, Dubai", launchPrice: "Luxury Flagship", handover: "UAE Flagship", price: 5100, daily: 5151, days: 15, total: 77265, crown: true, img: "https://sanimgcdn.com/u/0943d2c39a919610f1368f248c2829e5.jpg" }
-    ];
-    const getUsers = () => JSON.parse(localStorage.getItem("rip_users") || "{}");
-    const saveUsers = (u) => localStorage.setItem("rip_users", JSON.stringify(u));
-    let currentPhone = localStorage.getItem("rip_current_phone") || "";
-    let state = null;
-    const defaultState = (user) => ({ user, rechargeBalance: 0, earningsBalance: 0, totalDeposited: 0, totalWithdrawn: 0, activePlans: [], transactions: [], lastCheckin: 0 });
-    const loadState = (p) => JSON.parse(localStorage.getItem("rip_state_" + p) || "null") || defaultState(getUsers()[p] || { name: "Investor", phone: p });
-    const saveState = () => { if (currentPhone && state) localStorage.setItem("rip_state_" + currentPhone, JSON.stringify(state)); };
-    const openModal = (id) => document.getElementById(id).classList.remove("hidden");
-    const closeModal = (id) => document.getElementById(id).classList.add("hidden");
-    const showAlert = (t, d, ic = "fa-circle-check") => { document.getElementById("alertTitle").innerText = t; document.getElementById("alertDesc").innerText = d; document.getElementById("alertIcon").className = "fa-solid " + ic; openModal("alertModal"); };
-    const toggleNotifMenu = () => document.getElementById("notifDropdown").classList.toggle("hidden");
-    const clearNotifs = () => { document.getElementById("notifBadge").classList.add("hidden"); document.getElementById("notifDropdown").classList.add("hidden"); };
+  <!-- PLACEHOLDER: STEP 2 (HOME) & STEP 3 (INVEST) WILL GO HERE -->
+  <section class="screen" id="screen-home"></section>
+</div>
 
-    function switchAuthMode(m) {
-      document.getElementById("loginBox").classList.toggle("hidden", m !== "login");
-      document.getElementById("registerBox").classList.toggle("hidden", m !== "register");
-      document.getElementById("tabLogin").className = m === "login" ? "py-2.5 text-xs font-black rounded-xl gold-btn transition" : "py-2.5 text-xs font-bold rounded-xl text-gray-300";
-      document.getElementById("tabRegister").className = m === "register" ? "py-2.5 text-xs font-black rounded-xl gold-btn transition" : "py-2.5 text-xs font-bold rounded-xl text-gray-300";
-    }
-    function handleRegister() {
-      const name = document.getElementById("regName").value.trim(), phone = document.getElementById("regPhone").value.replace(/\D/g, "").slice(-10), email = document.getElementById("regEmail").value.trim(), pass = document.getElementById("regPass").value, conf = document.getElementById("regPassConfirm").value;
-      if (!name || phone.length !== 10 || !email || pass.length < 6 || pass !== conf) return showAlert("Invalid", "Enter name, 10-digit mobile, email, and matching password.", "fa-triangle-exclamation");
-      const users = getUsers();
-      if (users[phone]) return showAlert("Exists", "Number already registered.", "fa-circle-info");
-      users[phone] = { name, phone, email, password: pass }; saveUsers(users);
-      currentPhone = phone; localStorage.setItem("rip_current_phone", phone); state = defaultState({ name, phone, email }); saveState(); startApp();
-    }
-    function handleLogin() {
-      const phone = document.getElementById("loginPhone").value.replace(/\D/g, "").slice(-10), pass = document.getElementById("loginPass").value, users = getUsers();
-      if (!users[phone] || users[phone].password !== pass) return showAlert("Failed", "Invalid mobile or password.", "fa-circle-xmark");
-      currentPhone = phone; localStorage.setItem("rip_current_phone", phone); state = loadState(phone); startApp();
-    }
-    function handleResetPassword() {
-      const phone = document.getElementById("rstPhone").value.replace(/\D/g, "").slice(-10), np = document.getElementById("rstNewPass").value, users = getUsers();
-      if (!users[phone] || np.length < 6) return showAlert("Error", "Check number and password length.", "fa-triangle-exclamation");
-      users[phone].password = np; saveUsers(users); closeModal("resetModal"); showAlert("Updated", "Password reset successful.");
-    }
-    function handleLogout() { saveState(); localStorage.removeItem("rip_current_phone"); document.getElementById("mainDashboard").classList.add("hidden"); document.getElementById("authScreen").classList.remove("hidden"); }
-    function switchTab(t) {
-      ["home", "invest", "team", "wallet", "account"].forEach(x => {
-        document.getElementById("sec-" + x).classList.toggle("hidden", x !== t);
-        document.getElementById("nav-" + x).className = x === t ? "nav-active-btn flex flex-col items-center py-1.5" : "flex flex-col items-center py-1.5 text-gray-400";
-      });
-    }
-    function buildPlanCard(p) {
-      return `<div class="plan-card-luxury ${p.tier === "VIP" ? "plan-card-vip" : ""} flex flex-col justify-between"><div><div class="relative h-24 bg-black"><img src="${p.img}" class="w-full h-full object-cover"><span class="absolute top-1.5 left-1.5 bg-black/75 text-white text-[8px] font-black px-1.5 py-0.5 rounded">${p.planNo}</span>${p.crown ? `<span class="absolute top-1.5 right-1.5 gold-btn text-[8px] font-black px-1.5 py-0.5 rounded"><i class="fa-solid fa-crown"></i> Crown</span>` : ""}</div><div class="p-2 space-y-1"><h4 class="text-[10px] font-black text-white truncate">${p.project}</h4><p class="text-[8px] text-gray-300 truncate">${p.location}</p><div class="flex justify-between text-[8px] text-[#ffe066]"><span>${p.launchPrice}</span><span>${p.handover}</span></div><div class="bg-[#02110a] rounded-lg p-1.5 text-[9px] space-y-0.5"><div class="flex justify-between"><span class="text-gray-400">Daily</span><b class="text-[#10b981] font-mono">₹${p.daily}</b></div><div class="flex justify-between"><span class="text-gray-400">Total</span><b class="text-[#ffe066] font-mono">₹${p.total}</b></div><div class="flex justify-between"><span class="text-gray-400">Days</span><b class="text-white font-mono">${p.days}d</b></div></div></div></div><div class="px-2 pb-2"><button onclick="buyPlan(${p.id})" class="w-full gold-btn font-black py-1.5 rounded-xl text-[10px] uppercase">Invest ₹${p.price}</button></div></div>`;
-    }
-    function renderPlans() {
-      document.getElementById("standardPlansGrid").innerHTML = INVESTMENT_PLANS.filter(p => p.tier === "Standard").map(buildPlanCard).join("");
-      document.getElementById("vipPlansGrid").innerHTML = INVESTMENT_PLANS.filter(p => p.tier === "VIP").map(buildPlanCard).join("");
-    }
-    function buyPlan(id) {
-      const p = INVESTMENT_PLANS.find(x => x.id === id);
-      if (state.rechargeBalance < p.price) { document.getElementById("depAmount").value = p.price; openModal("rechargeModal"); return showAlert("Recharge Needed", `Add ₹${p.price} to activate ${p.planNo}.`, "fa-wallet"); }
-      state.rechargeBalance -= p.price; state.activePlans.unshift(p);
-      state.transactions.unshift({ type: "Plan Buy", note: `${p.planNo} - ${p.project}`, amount: -p.price, time: "Now" });
-      saveState(); updateUI(); showAlert("Activated", `${p.planNo} is now active.`);
-    }
-    function handleRecharge() {
-      const amt = parseFloat(document.getElementById("depAmount").value);
-      if (isNaN(amt) || amt <= 0) return showAlert("Invalid", "Enter valid amount.", "fa-triangle-exclamation");
-      state.rechargeBalance += amt; state.totalDeposited += amt;
-      state.transactions.unshift({ type: "Deposit", note: "Local credit", amount: amt, time: "Now" });
-      saveState(); closeModal("rechargeModal"); updateUI(); showAlert("Credited", `₹${amt} added.`);
-    }
-    function handleWithdraw() {
-      const name = document.getElementById("wdName").value.trim(), acc = document.getElementById("wdAccount").value.trim(), amt = parseFloat(document.getElementById("wdAmount").value), total = state.rechargeBalance + state.earningsBalance;
-      if (!name || !acc || isNaN(amt) || amt <= 0 || amt > total) return showAlert("Check Details", "Enter valid bank/UPI and balance.", "fa-circle-xmark");
-      if (state.earningsBalance >= amt) state.earningsBalance -= amt; else { const r = amt - state.earningsBalance; state.earningsBalance = 0; state.rechargeBalance -= r; }
-      state.totalWithdrawn += amt; state.transactions.unshift({ type: "Withdraw", note: acc, amount: -amt, time: "Now" });
-      saveState(); closeModal("withdrawModal"); updateUI(); showAlert("Recorded", `₹${amt} withdrawal saved.`);
-    }
-    function dailyCheckIn() {
-      if (Date.now() - state.lastCheckin < 86400000) return showAlert("Cooldown", "Once per 24 hours.", "fa-clock");
-      state.earningsBalance += 10; state.lastCheckin = Date.now(); state.transactions.unshift({ type: "Check-In", note: "+₹10 reward", amount: 10, time: "Now" });
-      saveState(); updateUI(); showAlert("Claimed", "+₹10 added.");
-    }
-    function copyRefLink() { navigator.clipboard && navigator.clipboard.writeText(document.getElementById("refLinkText").innerText); showAlert("Copied", "Referral link copied."); }
-    function getTier() { return state.activePlans.some(p => p.crown) ? "Crown" : (state.totalDeposited >= 1151 ? "Gold" : (state.activePlans.length ? "Silver" : "Standard")); }
-    function updateUI() {
-      const total = state.rechargeBalance + state.earningsBalance, daily = state.activePlans.reduce((s, p) => s + p.daily, 0), tier = getTier();
-      document.getElementById("avatarInitial").innerText = (state.user.name || "A")[0].toUpperCase();
-      document.getElementById("balanceDisplay").innerText = "₹ " + total.toFixed(2);
-      document.getElementById("walletBalanceDisplay").innerText = "₹ " + total.toFixed(2);
-      document.getElementById("homeDailyDisplay").innerText = "₹ " + daily.toFixed(2);
-      document.getElementById("walletDeposited").innerText = "₹ " + state.totalDeposited.toFixed(2);
-      document.getElementById("walletWithdrawn").innerText = "₹ " + state.totalWithdrawn.toFixed(2);
-      document.getElementById("activePlanCount").innerText = state.activePlans.length + " Active";
-      document.getElementById("topTierBadge").innerHTML = `<i class="fa-solid fa-crown text-[9px]"></i> ${tier}`;
-      document.getElementById("accTierPill").innerText = tier;
-      document.getElementById("myPlansList").innerHTML = state.activePlans.length ? state.activePlans.map(p => `<div class="bg-[#02110a] p-2.5 rounded-xl border border-white/10 flex items-center gap-2.5"><img src="${p.img}" class="w-11 h-11 rounded-lg object-cover"><div class="flex-1 min-w-0"><p class="font-bold text-white truncate">${p.planNo} - ${p.project}</p><p class="text-[9px] text-[#10b981] font-mono">Daily ₹${p.daily} • ${p.days}d</p></div><b class="text-[#ffe066] font-mono">₹${p.price}</b></div>`).join("") : `<p class="text-gray-400 text-center py-2">No active plans.</p>`;
-      document.getElementById("txHistoryList").innerHTML = state.transactions.length ? state.transactions.map(t => `<div class="bg-[#02110a] p-2.5 rounded-xl border border-white/5 flex justify-between"><div><p class="font-bold text-white">${t.type}</p><p class="text-[9px] text-gray-400">${t.note} • ${t.time}</p></div><b class="font-mono ${t.amount >= 0 ? 'text-[#10b981]' : 'text-[#ffe066]'}">${t.amount >= 0 ? '+' : ''}₹${Math.abs(t.amount).toFixed(2)}</b></div>`).join("") : `<p class="text-gray-400 text-center py-2">No transactions.</p>`;
-    }
-    const tNames = ["R*****h", "V*****m", "A***y", "S*****a", "D****k", "M***j", "P***a", "R***t", "K***n", "N***a"];
-    const tAmts = [1000, 1850, 2400, 3500, 5200, 7500, 10500, 14200, 18000, 20000];
-    let tIdx = 0;
-    function updateLiveTicker() {
-      const el = document.getElementById("liveWithdrawTicker"); if (!el) return;
-      let h = "";
-      for (let i = 0; i < 5; i++) {
-        const n = tNames[(tIdx + i) % tNames.length], a = tAmts[(tIdx + i * 2) % tAmts.length], u = Math.floor(100000 + Math.random() * 900000);
-        h += `<div class="flex justify-between bg-[#02110a] px-2.5 py-1.5 rounded-lg border border-white/5 fade-item"><span class="text-gray-300 font-mono text-[11px]">${n}</span><span class="text-[#10b981] font-black font-mono text-[11px]">₹${a.toLocaleString("en-IN")}.00</span><span class="text-[9px] text-gray-500 font-mono">UTR: ${u}***</span></div>`;
-      }
-      el.innerHTML = h; tIdx = (tIdx + 1) % tNames.length;
-    }
-    function startApp() { document.getElementById("authScreen").classList.add("hidden"); document.getElementById("mainDashboard").classList.remove("hidden"); document.getElementById("accName").innerText = state.user.name; document.getElementById("accPhone").innerText = "+91 " + state.user.phone; renderPlans(); updateUI(); updateLiveTicker(); }
-    window.addEventListener("DOMContentLoaded", () => { if (currentPhone && getUsers()[currentPhone]) { state = loadState(currentPhone); startApp(); } setInterval(updateLiveTicker, 3500); });
-  </script>
+<script>
+  const sb = supabase.createClient(
+    "https://haukyymlcqtxtqolfbqx.supabase.co",
+    "sb_publishable_SdDT-x6qf95uof1XLPQqJg_hru4ulhD"
+  );
+
+  function toast(msg) {
+    const el = document.getElementById("toastBox");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(window._t);
+    window._t = setTimeout(() => el.classList.remove("show"), 3500);
+  }
+
+  function switchAuthTab(mode) {
+    const isLogin = mode === "login";
+    document.getElementById("tabLogin").classList.toggle("active", isLogin);
+    document.getElementById("tabRegister").classList.toggle("active", !isLogin);
+    document.getElementById("loginForm").style.display = isLogin ? "block" : "none";
+    document.getElementById("registerForm").style.display = isLogin ? "none" : "block";
+    document.getElementById("authHeading").innerHTML = isLogin
+      ? "Welcome <span>Back</span>"
+      : "Create Your <span>Account</span>";
+    document.getElementById("authSub").textContent = isLogin
+      ? "Invest Smart. Grow Global."
+      : "Join RealtyInvestPro and start your wealth journey today.";
+  }
+
+  function openForgot() {
+    toast("Step 2 mein Forgot Password modal jud jayega.");
+  }
+
+  async function handleRegister() {
+    const full_name = document.getElementById("regName").value.trim();
+    const mobile = document.getElementById("regMobile").value.trim();
+    const email = document.getElementById("regEmail").value.trim().toLowerCase();
+    const password_plain = document.getElementById("regPass").value.trim();
+    const confirmPass = document.getElementById("regPass2").value.trim();
+    const referred_by = document.getElementById("regRef").value.trim() || null;
+
+    if (!full_name || !mobile || !email || !password_plain) return toast("All fields are required.");
+    if (confirmPass && password_plain !== confirmPass) return toast("Passwords do not match.");
+
+    const { data: ex } = await sb.from("members").select("id").or(`email.eq.${email},mobile.eq.${mobile}`).limit(1);
+    if (ex && ex.length) return toast("Email or mobile already registered.");
+
+    const { data, error } = await sb.from("members").insert([{
+      full_name, mobile, email, password_plain,
+      referral_code: "RIP" + Math.floor(100000 + Math.random() * 900000),
+      referred_by, recharge_balance: 0, earning_balance: 0,
+      total_invested: 0, total_recharge_approved: 0,
+      level: "None", account_status: "active"
+    }]).select().single();
+
+    if (error) return toast("Error: " + error.message);
+    localStorage.setItem("rip_member_id", data.id);
+    toast("Registered! Step 2 (Home Page) jodne ke baad yahan Home khulega.");
+  }
+
+  async function handleLogin() {
+    const idVal = document.getElementById("loginId").value.trim().toLowerCase();
+    const passVal = document.getElementById("loginPass").value.trim();
+    if (!idVal || !passVal) return toast("Enter Mobile/Email and password.");
+
+    const { data, error } = await sb.from("members")
+      .select("*").or(`email.eq.${idVal},mobile.eq.${idVal}`)
+      .eq("password_plain", passVal).single();
+
+    if (error || !data) return toast("Invalid credentials.");
+    if (data.account_status === "banned") return toast("Account banned.");
+    localStorage.setItem("rip_member_id", data.id);
+    toast("Login Success! Step 2 (Home Page) jodne ke baad yahan Home khulega.");
+  }
+</script>
 </body>
 </html>
