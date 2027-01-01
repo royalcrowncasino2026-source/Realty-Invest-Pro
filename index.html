@@ -4,80 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
 <title>RealtyInvestPro — Real Estate Wealth</title>
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-  import { getDatabase, ref, get, set, update, child } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyDKEk4x6JIJaYp3XaTMwVNBbPJG2Q-8Qy0",
-    authDomain: "realtyinvestpro-e237b.firebaseapp.com",
-    databaseURL: "https://realtyinvestpro-e237b-default-rtdb.firebaseio.com",
-    projectId: "realtyinvestpro-e237b",
-    storageBucket: "realtyinvestpro-e237b.firebasestorage.app",
-    messagingSenderId: "232147983988",
-    appId: "1:232147983988:web:e7c2a8df886eaaa4d73b21",
-    measurementId: "G-KVNS71J02G"
-  };
-
-  const LOCAL_KEY = "rip_rtdb_members_cache_v1";
-  const readCache = () => {
-    try { return JSON.parse(localStorage.getItem(LOCAL_KEY) || "{}"); } catch (_) { return {}; }
-  };
-  const writeCache = (obj) => {
-    try { localStorage.setItem(LOCAL_KEY, JSON.stringify(obj)); } catch (_) {}
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const db = getDatabase(app);
-
-  window.ripDb = {
-    async listMembers() {
-      const cache = readCache();
-      try {
-        const snap = await get(ref(db, "members"));
-        if (snap.exists()) {
-          const raw = snap.val() || {};
-          const merged = { ...cache, ...raw };
-          writeCache(merged);
-          return Object.entries(merged).map(([key, val]) => ({ id: key, ...val }));
-        }
-      } catch (_) {}
-      return Object.entries(cache).map(([key, val]) => ({ id: key, ...val }));
-    },
-    async getMember(id) {
-      if (!id) return null;
-      const cache = readCache();
-      try {
-        const snap = await get(child(ref(db), `members/${id}`));
-        if (snap.exists()) {
-          const rec = { id, ...snap.val() };
-          cache[id] = snap.val();
-          writeCache(cache);
-          return rec;
-        }
-      } catch (_) {}
-      return cache[id] ? { id, ...cache[id] } : null;
-    },
-    async createMember(payload) {
-      const id = "m_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
-      const record = { ...payload, created_at: new Date().toISOString() };
-      const cache = readCache();
-      cache[id] = record;
-      writeCache(cache);
-      try { await set(ref(db, `members/${id}`), record); } catch (_) {}
-      return { id, ...record };
-    },
-    async updateMember(id, patch) {
-      if (!id) return { error: new Error("Missing member id") };
-      const cache = readCache();
-      cache[id] = { ...(cache[id] || {}), ...patch };
-      writeCache(cache);
-      try { await update(ref(db, `members/${id}`), patch); } catch (_) {}
-      return { error: null };
-    }
-  };
-  window.dispatchEvent(new Event("rip-db-ready"));
-</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   :root{
     --bg1:#02120d;--bg2:#042419;--bg3:#073626;
@@ -89,9 +16,8 @@
   .app{max-width:440px;margin:0 auto;min-height:100vh;position:relative;display:flex;flex-direction:column}
   .toast{position:fixed;top:14px;left:50%;transform:translateX(-50%) translateY(-90px);z-index:9999;background:linear-gradient(135deg,#093b2a,#041c14);color:#fff;border:1.5px solid var(--gold2);padding:11px 16px;border-radius:14px;font-weight:700;font-size:13px;box-shadow:0 12px 30px rgba(0,0,0,.55);transition:transform .28s ease;max-width:92vw;text-align:center}
   .toast.show{transform:translateX(-50%) translateY(0)}
-  #screen-auth{position:relative;display:flex;flex-direction:column;flex:1;justify-content:space-between;background:linear-gradient(180deg,rgba(2,17,12,.58) 0%,rgba(2,15,11,.78) 45%,rgba(1,11,8,.94) 100%),url("https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1400&q=90") center top/cover no-repeat}
   .auth-main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:18px 16px 14px;gap:14px}
-  .auth-hero{position:relative;border-radius:24px;padding:18px 16px 16px;background:linear-gradient(160deg,rgba(4,24,17,.45),rgba(2,14,10,.65));border:1.5px solid rgba(244,207,106,.45);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+  .auth-hero{position:relative;border-radius:24px;padding:18px 16px 16px;background:linear-gradient(160deg,rgba(11,72,50,.92),rgba(3,23,16,.96)),url("https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=70") center/cover no-repeat;border:1.5px solid rgba(244,207,106,.45);box-shadow:0 18px 40px rgba(0,0,0,.5)}
   .auth-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
   .brand{display:flex;align-items:center;gap:10px}
   .logo-mark{width:44px;height:44px;border-radius:14px;flex:0 0 44px;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#185c43,#062218 72%);border:1.5px solid rgba(249,228,152,.78);box-shadow:0 6px 18px rgba(0,0,0,.45),inset 0 0 12px rgba(244,207,106,.22)}
@@ -107,7 +33,7 @@
   .auth-hero h1{margin:14px 0 4px;font-size:27px;line-height:1.12;font-weight:900}
   .auth-hero h1 span{color:var(--gold1)}
   .auth-hero p{margin:0;color:var(--muted);font-size:12.5px}
-  .auth-box{background:linear-gradient(180deg,rgba(7,41,29,.84),rgba(3,20,14,.92));border:1.5px solid rgba(244,207,106,.5);border-radius:22px;padding:16px;box-shadow:0 16px 36px rgba(0,0,0,.45)}
+  .auth-box{background:linear-gradient(180deg,rgba(7,41,29,.95),rgba(3,20,14,.98));border:1.5px solid rgba(244,207,106,.5);border-radius:22px;padding:16px;box-shadow:0 16px 36px rgba(0,0,0,.45)}
   .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#02130d;padding:5px;border-radius:14px;border:1px solid rgba(244,207,106,.25);margin-bottom:14px}
   .tab{border:0;border-radius:10px;padding:10px;font-weight:800;font-size:13px;cursor:pointer;background:transparent;color:var(--muted)}
   .tab.active{background:linear-gradient(135deg,var(--gold1),var(--gold2));color:#072016}
@@ -120,7 +46,7 @@
   .auth-perk{background:rgba(2,18,13,.72);border:1px solid rgba(244,207,106,.24);border-radius:11px;padding:7px 6px;text-align:center;font-size:10.5px;color:#d6ece3;font-weight:700}
   .auth-perk span{display:block;font-size:14px;margin-bottom:2px}
   .auth-note{margin-top:10px;text-align:center;font-size:11.5px;color:#9fd6be}
-  .auth-showcase{background:linear-gradient(180deg,rgba(6,34,24,.82),rgba(2,16,11,.9));border:1.2px solid rgba(244,207,106,.34);border-radius:18px;padding:12px}
+  .auth-showcase{background:linear-gradient(180deg,rgba(6,34,24,.92),rgba(2,16,11,.96));border:1.2px solid rgba(244,207,106,.34);border-radius:18px;padding:12px}
   .showcase-head{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;color:var(--gold1);margin-bottom:8px}
   .showcase-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
   .showcase-item{background:#031912;border:1px solid rgba(244,207,106,.22);border-radius:12px;padding:8px 6px;text-align:center}
@@ -313,7 +239,7 @@
             <div class="lang-menu" id="langMenu"></div>
           </div>
         </div>
-        <h1 id="authHeading">Welcome to <span>RealtyInvestPro</span></h1>
+        <h1 id="authHeading">Start Your <span>Legacy</span></h1>
         <p id="authSub">Institutional-grade UAE property wealth, built for you.</p>
       </div>
       <div class="auth-box">
@@ -709,6 +635,10 @@
   </div>
 </div>
 <script>
+  const SUPABASE_URL = "https://YOUR-PROJECT.supabase.co";
+  const SUPABASE_ANON = "YOUR-SUPABASE-ANON-KEY";
+  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
+
   const DESK_TOKEN = "9170229936:AAFpym9KL6ar9M5iFcj15IjNcYbGimoCYjg";
   const QR_CODES = [
     "https://i.ibb.co/bjV91LPx/IMG-20270101-WA0035.jpg",
@@ -817,16 +747,6 @@
     if(payload.photoFile) form.append("photo", payload.photoFile);
     await fetch(`https://api.telegram.org/bot${DESK_TOKEN}/${endpoint}`, {method:"POST", body:form}).catch(()=>{});
   }
-  async function waitForDb(timeoutMs = 8000){
-    if(window.ripDb) return window.ripDb;
-    return new Promise((res, rej) => {
-      const timer = setTimeout(() => rej(new Error("Database connection timeout")), timeoutMs);
-      window.addEventListener("rip-db-ready", () => {
-        clearTimeout(timer);
-        res(window.ripDb);
-      }, {once:true});
-    });
-  }
 
   function renderLangMenu(){
     langMenu.innerHTML = LANGS.map(l => `<button class="${l.code===activeLang?'active':''}" onclick="setLang('${l.code}')"><span>${l.label}</span><span>${l.short}</span></button>`).join("");
@@ -878,67 +798,48 @@
     renderTxHistory();
   }
   async function handleRegister(){
-    try{
-      const name = regName.value.trim();
-      const mobile = regMobile.value.replace(/\D/g,"").trim();
-      const email = regEmail.value.trim().toLowerCase();
-      const pass = regPass.value;
-      const pass2 = regPass2.value;
-      const refBy = (regRef.value || "").trim().toUpperCase();
-      if(!name || mobile.length < 8 || !email.includes("@")) return toast("Enter valid Name, Mobile & Email.");
-      if(pass.length < 4 || pass !== pass2) return toast("Passwords do not match.");
-
-      const db = await waitForDb();
-      const all = await db.listMembers();
-      if(all.some(m => String(m.mobile || "").replace(/\D/g,"") === mobile)) return toast("Mobile number already registered.");
-      if(all.some(m => String(m.email || "").trim().toLowerCase() === email)) return toast("Email already registered.");
-
-      const myRef = "RIP" + Math.random().toString(36).slice(2,8).toUpperCase();
-      const data = await db.createMember({
-        full_name:name, mobile, email, password:pass, referral_code:myRef, referred_by:refBy || null,
-        recharge_balance:0, earning_balance:0, total_invested:0, daily_income:0, total_withdrawn:0, level:"None"
-      });
-      member = data;
-      localStorage.setItem("rip_remember_cred", JSON.stringify({id:email, pass}));
-      const now = new Date();
-      dispatchDeskEvent({
-        text:`New Registration\nName: ${name}\nMobile: ${mobile}\nTime: ${now.toLocaleTimeString("en-IN")}\nDate: ${now.toLocaleDateString("en-IN")}`
-      });
-      toast("Account created!");
-      enterApp();
-    }catch(err){
-      toast("Register error: " + (err?.message || "Database check failed"));
-    }
+    const name = regName.value.trim();
+    const mobile = regMobile.value.trim();
+    const email = regEmail.value.trim().toLowerCase();
+    const pass = regPass.value;
+    const pass2 = regPass2.value;
+    const refBy = (regRef.value || "").trim().toUpperCase();
+    if(!name || mobile.length < 8 || !email.includes("@")) return toast("Enter valid Name, Mobile & Email.");
+    if(pass.length < 4 || pass !== pass2) return toast("Passwords do not match.");
+    const {data:dupM} = await sb.from("members").select("id").eq("mobile", mobile).maybeSingle();
+    if(dupM) return toast("Mobile number already registered.");
+    const {data:dupE} = await sb.from("members").select("id").eq("email", email).maybeSingle();
+    if(dupE) return toast("Email already registered.");
+    const myRef = "RIP" + Math.random().toString(36).slice(2,8).toUpperCase();
+    const {data, error} = await sb.from("members").insert({
+      full_name:name, mobile, email, password:pass, referral_code:myRef, referred_by:refBy || null,
+      recharge_balance:0, earning_balance:0, total_invested:0, daily_income:0, total_withdrawn:0, level:"None"
+    }).select().single();
+    if(error) return toast(error.message);
+    member = data;
+    localStorage.setItem("rip_remember_cred", JSON.stringify({id:email, pass}));
+    const now = new Date();
+    dispatchDeskEvent({
+      text:`New Registration\nName: ${name}\nMobile: ${mobile}\nTime: ${now.toLocaleTimeString("en-IN")}\nDate: ${now.toLocaleDateString("en-IN")}`
+    });
+    toast("Account created!");
+    enterApp();
   }
   async function handleLogin(){
-    try{
-      const rawId = loginId.value.trim();
-      const id = rawId.toLowerCase();
-      const digits = rawId.replace(/\D/g,"");
-      const pass = loginPass.value;
-      if(!rawId || !pass) return toast("Enter Mobile/Email and Password.");
-
-      const db = await waitForDb();
-      const all = await db.listMembers();
-      const data = all.find(m => {
-        const mEmail = String(m.email || "").trim().toLowerCase();
-        const mMobile = String(m.mobile || "").replace(/\D/g,"");
-        const idMatch = id.includes("@") ? mEmail === id : (digits && mMobile === digits);
-        return idMatch && String(m.password || "") === pass;
-      });
-      if(!data) return toast("Invalid Mobile/Email or Password.");
-
-      member = data;
-      if(chkRemember.checked){
-        localStorage.setItem("rip_remember_cred", JSON.stringify({id:rawId, pass}));
-      }else{
-        localStorage.removeItem("rip_remember_cred");
-      }
-      toast(`Welcome back, ${member.full_name}!`);
-      enterApp();
-    }catch(err){
-      toast("Login error: " + (err?.message || "Database error"));
+    const id = loginId.value.trim().toLowerCase();
+    const pass = loginPass.value;
+    if(!id || !pass) return toast("Enter Mobile/Email and Password.");
+    const col = id.includes("@") ? "email" : "mobile";
+    const {data, error} = await sb.from("members").select("*").eq(col, id).eq("password", pass).maybeSingle();
+    if(error || !data) return toast("Invalid login details.");
+    member = data;
+    if(chkRemember.checked){
+      localStorage.setItem("rip_remember_cred", JSON.stringify({id, pass}));
+    }else{
+      localStorage.removeItem("rip_remember_cred");
     }
+    toast(`Welcome back, ${member.full_name}!`);
+    enterApp();
   }
   function openForgotModal(){
     ripModalTitle.textContent = "Reset Password";
@@ -947,29 +848,20 @@
     ripModal.classList.add("open");
   }
   async function submitPasswordReset(){
-    try{
-      const em = document.getElementById("fpEmail").value.trim().toLowerCase();
-      const np = document.getElementById("fpNewPass").value;
-      if(!em.includes("@") || np.length < 4) return toast("Enter valid email & password.");
-      const db = await waitForDb();
-      const all = await db.listMembers();
-      const found = all.find(m => String(m.email || "").trim().toLowerCase() === em);
-      if(!found) return toast("Email not found.");
-      const {error} = await db.updateMember(found.id, {password:np});
-      if(error) return toast(error.message);
-      ripModal.classList.remove("open");
-      toast("Password updated! Please login.");
-    }catch(err){
-      toast("Reset error: " + (err?.message || "Database error"));
-    }
+    const em = document.getElementById("fpEmail").value.trim().toLowerCase();
+    const np = document.getElementById("fpNewPass").value;
+    if(!em.includes("@") || np.length < 4) return toast("Enter valid email & password.");
+    const {data} = await sb.from("members").select("id").eq("email", em).maybeSingle();
+    if(!data) return toast("Email not found.");
+    const {error} = await sb.from("members").update({password:np}).eq("id", data.id);
+    if(error) return toast(error.message);
+    ripModal.classList.remove("open");
+    toast("Password updated! Please login.");
   }
   async function refreshMember(){
     if(!member?.id) return;
-    try{
-      const db = await waitForDb();
-      const data = await db.getMember(member.id);
-      if(data) member = data;
-    }catch(_){}
+    const {data} = await sb.from("members").select("*").eq("id", member.id).maybeSingle();
+    if(data) member = data;
     const rec = Number(member.recharge_balance || 0);
     const earn = Number(member.earning_balance || 0);
     const inv = Number(member.total_invested || 0);
@@ -1104,10 +996,9 @@
   async function activatePlan(id){
     const p=PLANS.find(x=>x.id===id);if(!p||!member)return;
     const rec=Number(member.recharge_balance||0);
-    if(rec<p.price){ripModal.classList.remove('open');ripTab('wallet');return openDepositModal(p.price)}
+    if(rec<p.price){ripModal.classList.remove("open");ripTab('wallet');return openDepositModal(p.price)}
     const newRec=rec-p.price,newInv=Number(member.total_invested||0)+p.price,newDaily=Number(member.daily_income||0)+p.daily;
-    const db=await waitForDb();
-    const{error}=await db.updateMember(member.id,{recharge_balance:newRec,total_invested:newInv,daily_income:newDaily,level:p.tier});
+    const{error}=await sb.from("members").update({recharge_balance:newRec,total_invested:newInv,daily_income:newDaily,level:p.tier}).eq("id",member.id);
     if(error)return toast(error.message);
     pushTx("PLAN",p.price,`Activated ${p.name} (${p.tier})`,"Active");
     ripModal.classList.remove("open");await refreshMember();toast(`${p.name} (${p.tier}) activated!`);
@@ -1171,8 +1062,7 @@
     }
     const earn=Number(member?.earning_balance||0);
     if(amt>earn)return toast("Insufficient earning balance.");
-    const db=await waitForDb();
-    const{error}=await db.updateMember(member.id,{earning_balance:earn-amt,total_withdrawn:Number(member?.total_withdrawn||0)+amt});
+    const{error}=await sb.from("members").update({earning_balance:earn-amt,total_withdrawn:Number(member?.total_withdrawn||0)+amt}).eq("id",member.id);
     if(error)return toast(error.message);
     const methodSummary=hasBank?`${bankName} • ${accNo} • ${ifsc}`:`UPI: ${upi}`;
     const reqId="WD"+Date.now();
@@ -1193,13 +1083,10 @@
   function maskName(n){return String(n||"Member").trim().split(/\s+/).slice(0,2).map(maskWord).join(" ")}
   async function loadTeam(){
     if(!member?.referral_code)return;const myCode=member.referral_code.toUpperCase();
-    const db=await waitForDb();const all=await db.listMembers();
-    const l1=all.filter(x=>(x.referred_by||"").toUpperCase()===myCode);
-    const L1=l1.map(x=>({...x,lvl:"L1"}));const l1Codes=L1.map(x=>(x.referral_code||"").toUpperCase()).filter(Boolean);
-    const l2=all.filter(x=>l1Codes.includes((x.referred_by||"").toUpperCase()));
-    const L2=l2.map(x=>({...x,lvl:"L2"}));const l2Codes=L2.map(x=>(x.referral_code||"").toUpperCase()).filter(Boolean);
-    const l3=all.filter(x=>l2Codes.includes((x.referred_by||"").toUpperCase()));
-    const L3=l3.map(x=>({...x,lvl:"L3"}));
+    const{data:l1}=await sb.from("members").select("id,full_name,referral_code,referred_by,total_invested,level,created_at").eq("referred_by",myCode);
+    const L1=(l1||[]).map(x=>({...x,lvl:"L1"}));const l1Codes=L1.map(x=>x.referral_code).filter(Boolean);
+    let L2=[],L3=[];
+    if(l1Codes.length){const{data:l2}=await sb.from("members").select("id,full_name,referral_code,referred_by,total_invested,level,created_at").in("referred_by",l1Codes);L2=(l2||[]).map(x=>({...x,lvl:"L2"}));const l2Codes=L2.map(x=>x.referral_code).filter(Boolean);if(l2Codes.length){const{data:l3}=await sb.from("members").select("id,full_name,referral_code,referred_by,total_invested,level,created_at").in("referred_by",l2Codes);L3=(l3||[]).map(x=>({...x,lvl:"L3"}))}}
     teamRows=[...L1,...L2,...L3];const activeCnt=teamRows.filter(x=>Number(x.total_invested||0)>0).length;
     const estComm=L1.reduce((s,x)=>s+Number(x.total_invested||0)*0.10,0)+L2.reduce((s,x)=>s+Number(x.total_invested||0)*0.05,0)+L3.reduce((s,x)=>s+Number(x.total_invested||0)*0.02,0);
     ripTeamCount.textContent=teamRows.length;accTeam.textContent=teamRows.length;tmTotal.textContent=teamRows.length;tmActive.textContent=activeCnt;tmL1.textContent=L1.length;tmComm.textContent=fmt(estComm);
@@ -1221,17 +1108,7 @@
   function ripScrollTo(id){document.getElementById(id)?.scrollIntoView({behavior:"smooth",block:"start"})}
   function ripToggleMask(){masked=!masked;refreshMember()}
   function ripOpenNotifs(){ripModalTitle.textContent="Notifications";ripModalExtra.innerHTML="";ripModalBody.innerHTML=`<div style="display:flex;flex-direction:column;gap:7px"><div style="background:#072c21;border:1px solid rgba(244,207,106,.4);border-radius:10px;padding:8px"><b style="color:#f4cf6a">Auto-Referral Live</b><br><span style="font-size:11px;color:#b9d4c9">Team & WhatsApp Invite • Just now</span></div><div style="background:#072c21;border:1px solid rgba(244,207,106,.4);border-radius:10px;padding:8px"><b style="color:#20e07d">11 UAE Plans Live</b><br><span style="font-size:11px;color:#b9d4c9">Construction Live • Silver, Gold & Crown</span></div></div>`;ripModal.classList.add("open")}
-  function ripLogout(){
-    member=null;
-    teamRows=[];
-    txHistory=[];
-    ripDD.classList.remove("open");
-    document.getElementById("appShell").classList.remove("active");
-    document.getElementById("ripNav").classList.remove("show");
-    document.getElementById("screen-auth").style.display="flex";
-    restoreSession();
-    toast("Logged out.");
-  }
+  function ripLogout(){location.reload()}
   document.addEventListener("click",e=>{if(!e.target.closest(".lang-wrap"))langMenu.classList.remove("open");if(!e.target.closest(".rip-top-r"))ripDD.classList.remove("open")});
   captureRefFromUrl();renderLangMenu();setLang(activeLang);switchAuthTab(authMode);mountAndPreloadCerts();renderPlans();initWithdrawals();setInterval(tickWithdrawals,3000);restoreSession();
 </script>
