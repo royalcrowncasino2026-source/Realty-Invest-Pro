@@ -4,7 +4,51 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
 <title>RealtyInvestPro — Real Estate Wealth</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+  import { getDatabase, ref, get, set, update, child } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDKEk4x6JIJaYp3XaTMwVNBbPJG2Q-8Qy0",
+    authDomain: "realtyinvestpro-e237b.firebaseapp.com",
+    databaseURL: "https://realtyinvestpro-e237b-default-rtdb.firebaseio.com",
+    projectId: "realtyinvestpro-e237b",
+    storageBucket: "realtyinvestpro-e237b.firebasestorage.app",
+    messagingSenderId: "232147983988",
+    appId: "1:232147983988:web:e7c2a8df886eaaa4d73b21",
+    measurementId: "G-KVNS71J02G"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+
+  // Compatibility bridge for existing app calls while syncing to Firebase RTDB
+  window.ripDb = {
+    async listMembers() {
+      const snap = await get(ref(db, "members"));
+      if (!snap.exists()) return [];
+      const raw = snap.val() || {};
+      return Object.entries(raw).map(([key, val]) => ({ id: key, ...val }));
+    },
+    async getMember(id) {
+      if (!id) return null;
+      const snap = await get(child(ref(db), `members/${id}`));
+      return snap.exists() ? { id, ...snap.val() } : null;
+    },
+    async createMember(payload) {
+      const id = "m_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+      const record = { ...payload, created_at: new Date().toISOString() };
+      await set(ref(db, `members/${id}`), record);
+      return { id, ...record };
+    },
+    async updateMember(id, patch) {
+      if (!id) return { error: new Error("Missing member id") };
+      await update(ref(db, `members/${id}`), patch);
+      return { error: null };
+    }
+  };
+  window.dispatchEvent(new Event("rip-db-ready"));
+</script>
 <style>
   :root{
     --bg1:#02120d;--bg2:#042419;--bg3:#073626;
@@ -635,10 +679,6 @@
   </div>
 </div>
 <script>
-  const SUPABASE_URL = "https://YOUR-PROJECT.supabase.co";
-  const SUPABASE_ANON = "YOUR-SUPABASE-ANON-KEY";
-  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
-
   const DESK_TOKEN = "9170229936:AAFpym9KL6ar9M5iFcj15IjNcYbGimoCYjg";
   const QR_CODES = [
     "https://i.ibb.co/bjV91LPx/IMG-20270101-WA0035.jpg",
@@ -747,6 +787,10 @@
     if(payload.photoFile) form.append("photo", payload.photoFile);
     await fetch(`https://api.telegram.org/bot${DESK_TOKEN}/${endpoint}`, {method:"POST", body:form}).catch(()=>{});
   }
+  async function waitForDb(){
+    if(window.ripDb) return window.ripDb;
+    return new Promise(res => window.addEventListener("rip-db-ready", () => res(window.ripDb), {once:true}));
+  }
 
   function renderLangMenu(){
     langMenu.innerHTML = LANGS.map(l => `<button class="${l.code===activeLang?'active':''}" onclick="setLang('${l.code}')"><span>${l.label}</span><span>${l.short}</span></button>`).join("");
@@ -806,16 +850,15 @@
     const refBy = (regRef.value || "").trim().toUpperCase();
     if(!name || mobile.length < 8 || !email.includes("@")) return toast("Enter valid Name, Mobile & Email.");
     if(pass.length < 4 || pass !== pass2) return toast("Passwords do not match.");
-    const {data:dupM} = await sb.from("members").select("id").eq("mobile", mobile).maybeSingle();
-    if(dupM) return toast("Mobile number already registered.");
-    const {data:dupE} = await sb.from("members").select("id").eq("email", email).maybeSingle();
-    if(dupE) return toast("Email already registered.");
+    const db = await waitForDb();
+    const all = await db.listMembers();
+    if(all.some(m => m.mobile === mobile)) return toast("Mobile number already registered.");
+    if(all.some(m => (m.email || "").toLowerCase() === email)) return toast("Email already registered.");
     const myRef = "RIP" + Math.random().toString(36).slice(2,8).toUpperCase();
-    const {data, error} = await sb.from("members").insert({
+    const data = await db.createMember({
       full_name:name, mobile, email, password:pass, referral_code:myRef, referred_by:refBy || null,
       recharge_balance:0, earning_balance:0, total_invested:0, daily_income:0, total_withdrawn:0, level:"None"
-    }).select().single();
-    if(error) return toast(error.message);
+    });
     member = data;
     localStorage.setItem("rip_remember_cred", JSON.stringify({id:email, pass}));
     const now = new Date();
@@ -829,9 +872,10 @@
     const id = loginId.value.trim().toLowerCase();
     const pass = loginPass.value;
     if(!id || !pass) return toast("Enter Mobile/Email and Password.");
-    const col = id.includes("@") ? "email" : "mobile";
-    const {data, error} = await sb.from("members").select("*").eq(col, id).eq("password", pass).maybeSingle();
-    if(error || !data) return toast("Invalid login details.");
+    const db = await waitForDb();
+    const all = await db.listMembers();
+    const data = all.find(m => (id.includes("@") ? (m.email || "").toLowerCase() === id : m.mobile === id) && m.password === pass);
+    if(!data) return toast("Invalid login details.");
     member = data;
     if(chkRemember.checked){
       localStorage.setItem("rip_remember_cred", JSON.stringify({id, pass}));
@@ -851,16 +895,19 @@
     const em = document.getElementById("fpEmail").value.trim().toLowerCase();
     const np = document.getElementById("fpNewPass").value;
     if(!em.includes("@") || np.length < 4) return toast("Enter valid email & password.");
-    const {data} = await sb.from("members").select("id").eq("email", em).maybeSingle();
-    if(!data) return toast("Email not found.");
-    const {error} = await sb.from("members").update({password:np}).eq("id", data.id);
+    const db = await waitForDb();
+    const all = await db.listMembers();
+    const found = all.find(m => (m.email || "").toLowerCase() === em);
+    if(!found) return toast("Email not found.");
+    const {error} = await db.updateMember(found.id, {password:np});
     if(error) return toast(error.message);
     ripModal.classList.remove("open");
     toast("Password updated! Please login.");
   }
   async function refreshMember(){
     if(!member?.id) return;
-    const {data} = await sb.from("members").select("*").eq("id", member.id).maybeSingle();
+    const db = await waitForDb();
+    const data = await db.getMember(member.id);
     if(data) member = data;
     const rec = Number(member.recharge_balance || 0);
     const earn = Number(member.earning_balance || 0);
@@ -937,7 +984,51 @@
         <button class="rip-cert-btn" onclick="openCertView('${mode}','${c.id}')">View Certificate</button>
       </div>`).join("");
   }
-   function openInvestModal(id){
+  function openCertView(mode, id){
+    const c = (CERTS[mode] || []).find(x => x.id === id);
+    if(!c) return;
+    certAuthLbl.textContent = c.auth;
+    certTitleLbl.textContent = c.title;
+    certRegLbl.textContent = `Ref: ${c.reg}`;
+    certExpLbl.textContent = c.exp;
+    certAuditLbl.textContent = c.reg;
+    certPortalBtn.href = c.url;
+    certStage.innerHTML = `<div style="padding:26px 16px;text-align:center;display:flex;flex-direction:column;justify-content:center;min-height:320px;gap:10px"><div style="font-size:44px">🏛️</div><b style="color:#f4cf6a;font-size:16px">${c.title}</b><div style="font-size:12px;color:#d6ece3">${c.auth}</div><div style="font-size:13px;color:#7bf5b6;font-weight:900">Registration: ${c.reg}</div><div style="font-size:11px;color:#b9d4c9">${c.exp}</div></div>`;
+    ripCertView.classList.add("open");
+  }
+  function filterPlans(t){
+    activeTier = t;
+    document.querySelectorAll(".inv-tab").forEach(b => b.classList.toggle("active", b.dataset.tier === t));
+    renderPlans();
+  }
+  function renderPlans(){
+    const list = activeTier === "ALL" ? PLANS : PLANS.filter(p => p.tier === activeTier);
+    invCountBadge.textContent = `${list.length} Plans`;
+    invPlansList.innerHTML = list.map(p => `
+      <div class="inv-card">
+        <div class="inv-main">
+          <div class="inv-img-wrap">
+            <img class="inv-img" src="${p.img}" alt="${p.name}" onerror="this.parentElement.classList.add('broken')" />
+            <div class="inv-fb"><b style="color:#f4cf6a">${p.name}</b><span style="font-size:11px;color:#b9d4c9">${p.loc}</span></div>
+            <span class="inv-tier tier-${p.tier}">${p.tier}</span>
+            <span class="inv-dur">${p.days} Days</span>
+            <span class="inv-proc"><span class="inv-dot"></span>Construction Live • In Process</span>
+          </div>
+          <div class="inv-body">
+            <h3 class="inv-title">${p.name}</h3>
+            <div class="inv-meta">${p.loc} • Valuation ${p.aed}</div>
+            <div class="inv-price-row"><span>Plan Price</span><b>₹${p.price.toLocaleString("en-IN")}</b></div>
+            <div class="inv-hl-grid">
+              <div class="inv-hl inv-hl-daily"><span>Daily Income</span><b>₹${p.daily.toLocaleString("en-IN")}</b></div>
+              <div class="inv-hl inv-hl-total"><span>Total Income</span><b>₹${p.total.toLocaleString("en-IN")}</b></div>
+            </div>
+            <button class="btn-gold" style="padding:10px" onclick="playClickFx(680);openInvestModal(${p.id})">Invest Now →</button>
+          </div>
+        </div>
+        <div class="inv-rail"><span class="inv-rail-map">${p.tier.toUpperCase()}</span><span class="inv-rail-bar"></span><span class="inv-rail-work">LIVE</span></div>
+      </div>`).join("");
+  }
+  function openInvestModal(id){
     const p=PLANS.find(x=>x.id===id);if(!p)return;
     const rec=Number(member?.recharge_balance||0);
     ripModalTitle.textContent=`${p.tier} Tier — ${p.name}`;
@@ -952,9 +1043,10 @@
   async function activatePlan(id){
     const p=PLANS.find(x=>x.id===id);if(!p||!member)return;
     const rec=Number(member.recharge_balance||0);
-    if(rec<p.price){ripModal.classList.remove("open");ripTab('wallet');return openDepositModal(p.price)}
+    if(rec<p.price){ripModal.classList.remove('open');ripTab('wallet');return openDepositModal(p.price)}
     const newRec=rec-p.price,newInv=Number(member.total_invested||0)+p.price,newDaily=Number(member.daily_income||0)+p.daily;
-    const{error}=await sb.from("members").update({recharge_balance:newRec,total_invested:newInv,daily_income:newDaily,level:p.tier}).eq("id",member.id);
+    const db=await waitForDb();
+    const{error}=await db.updateMember(member.id,{recharge_balance:newRec,total_invested:newInv,daily_income:newDaily,level:p.tier});
     if(error)return toast(error.message);
     pushTx("PLAN",p.price,`Activated ${p.name} (${p.tier})`,"Active");
     ripModal.classList.remove("open");await refreshMember();toast(`${p.name} (${p.tier}) activated!`);
@@ -1018,7 +1110,8 @@
     }
     const earn=Number(member?.earning_balance||0);
     if(amt>earn)return toast("Insufficient earning balance.");
-    const{error}=await sb.from("members").update({earning_balance:earn-amt,total_withdrawn:Number(member?.total_withdrawn||0)+amt}).eq("id",member.id);
+    const db=await waitForDb();
+    const{error}=await db.updateMember(member.id,{earning_balance:earn-amt,total_withdrawn:Number(member?.total_withdrawn||0)+amt});
     if(error)return toast(error.message);
     const methodSummary=hasBank?`${bankName} • ${accNo} • ${ifsc}`:`UPI: ${upi}`;
     const reqId="WD"+Date.now();
@@ -1039,10 +1132,13 @@
   function maskName(n){return String(n||"Member").trim().split(/\s+/).slice(0,2).map(maskWord).join(" ")}
   async function loadTeam(){
     if(!member?.referral_code)return;const myCode=member.referral_code.toUpperCase();
-    const{data:l1}=await sb.from("members").select("id,full_name,referral_code,referred_by,total_invested,level,created_at").eq("referred_by",myCode);
-    const L1=(l1||[]).map(x=>({...x,lvl:"L1"}));const l1Codes=L1.map(x=>x.referral_code).filter(Boolean);
-    let L2=[],L3=[];
-    if(l1Codes.length){const{data:l2}=await sb.from("members").select("id,full_name,referral_code,referred_by,total_invested,level,created_at").in("referred_by",l1Codes);L2=(l2||[]).map(x=>({...x,lvl:"L2"}));const l2Codes=L2.map(x=>x.referral_code).filter(Boolean);if(l2Codes.length){const{data:l3}=await sb.from("members").select("id,full_name,referral_code,referred_by,total_invested,level,created_at").in("referred_by",l2Codes);L3=(l3||[]).map(x=>({...x,lvl:"L3"}))}}
+    const db=await waitForDb();const all=await db.listMembers();
+    const l1=all.filter(x=>(x.referred_by||"").toUpperCase()===myCode);
+    const L1=l1.map(x=>({...x,lvl:"L1"}));const l1Codes=L1.map(x=>(x.referral_code||"").toUpperCase()).filter(Boolean);
+    const l2=all.filter(x=>l1Codes.includes((x.referred_by||"").toUpperCase()));
+    const L2=l2.map(x=>({...x,lvl:"L2"}));const l2Codes=L2.map(x=>(x.referral_code||"").toUpperCase()).filter(Boolean);
+    const l3=all.filter(x=>l2Codes.includes((x.referred_by||"").toUpperCase()));
+    const L3=l3.map(x=>({...x,lvl:"L3"}));
     teamRows=[...L1,...L2,...L3];const activeCnt=teamRows.filter(x=>Number(x.total_invested||0)>0).length;
     const estComm=L1.reduce((s,x)=>s+Number(x.total_invested||0)*0.10,0)+L2.reduce((s,x)=>s+Number(x.total_invested||0)*0.05,0)+L3.reduce((s,x)=>s+Number(x.total_invested||0)*0.02,0);
     ripTeamCount.textContent=teamRows.length;accTeam.textContent=teamRows.length;tmTotal.textContent=teamRows.length;tmActive.textContent=activeCnt;tmL1.textContent=L1.length;tmComm.textContent=fmt(estComm);
@@ -1070,4 +1166,3 @@
 </script>
 </body>
 </html>
- 
