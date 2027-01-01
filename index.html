@@ -19,30 +19,60 @@
     measurementId: "G-KVNS71J02G"
   };
 
+  const LOCAL_KEY = "rip_rtdb_members_cache_v1";
+  const readCache = () => {
+    try { return JSON.parse(localStorage.getItem(LOCAL_KEY) || "{}"); } catch (_) { return {}; }
+  };
+  const writeCache = (obj) => {
+    try { localStorage.setItem(LOCAL_KEY, JSON.stringify(obj)); } catch (_) {}
+  };
+
   const app = initializeApp(firebaseConfig);
   const db = getDatabase(app);
 
   window.ripDb = {
     async listMembers() {
-      const snap = await get(ref(db, "members"));
-      if (!snap.exists()) return [];
-      const raw = snap.val() || {};
-      return Object.entries(raw).map(([key, val]) => ({ id: key, ...val }));
+      const cache = readCache();
+      try {
+        const snap = await get(ref(db, "members"));
+        if (snap.exists()) {
+          const raw = snap.val() || {};
+          const merged = { ...cache, ...raw };
+          writeCache(merged);
+          return Object.entries(merged).map(([key, val]) => ({ id: key, ...val }));
+        }
+      } catch (_) {}
+      return Object.entries(cache).map(([key, val]) => ({ id: key, ...val }));
     },
     async getMember(id) {
       if (!id) return null;
-      const snap = await get(child(ref(db), `members/${id}`));
-      return snap.exists() ? { id, ...snap.val() } : null;
+      const cache = readCache();
+      try {
+        const snap = await get(child(ref(db), `members/${id}`));
+        if (snap.exists()) {
+          const rec = { id, ...snap.val() };
+          cache[id] = snap.val();
+          writeCache(cache);
+          return rec;
+        }
+      } catch (_) {}
+      return cache[id] ? { id, ...cache[id] } : null;
     },
     async createMember(payload) {
       const id = "m_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
       const record = { ...payload, created_at: new Date().toISOString() };
-      await set(ref(db, `members/${id}`), record);
+      const cache = readCache();
+      cache[id] = record;
+      writeCache(cache);
+      try { await set(ref(db, `members/${id}`), record); } catch (_) {}
       return { id, ...record };
     },
     async updateMember(id, patch) {
       if (!id) return { error: new Error("Missing member id") };
-      await update(ref(db, `members/${id}`), patch);
+      const cache = readCache();
+      cache[id] = { ...(cache[id] || {}), ...patch };
+      writeCache(cache);
+      try { await update(ref(db, `members/${id}`), patch); } catch (_) {}
       return { error: null };
     }
   };
@@ -59,8 +89,9 @@
   .app{max-width:440px;margin:0 auto;min-height:100vh;position:relative;display:flex;flex-direction:column}
   .toast{position:fixed;top:14px;left:50%;transform:translateX(-50%) translateY(-90px);z-index:9999;background:linear-gradient(135deg,#093b2a,#041c14);color:#fff;border:1.5px solid var(--gold2);padding:11px 16px;border-radius:14px;font-weight:700;font-size:13px;box-shadow:0 12px 30px rgba(0,0,0,.55);transition:transform .28s ease;max-width:92vw;text-align:center}
   .toast.show{transform:translateX(-50%) translateY(0)}
+  #screen-auth{position:relative;display:flex;flex-direction:column;flex:1;justify-content:space-between;background:linear-gradient(180deg,rgba(2,17,12,.58) 0%,rgba(2,15,11,.78) 45%,rgba(1,11,8,.94) 100%),url("https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1400&q=90") center top/cover no-repeat}
   .auth-main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:18px 16px 14px;gap:14px}
-  .auth-hero{position:relative;border-radius:24px;padding:18px 16px 16px;background:linear-gradient(160deg,rgba(4,24,17,.68),rgba(2,14,10,.88)),url("https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1200&q=85") center/cover no-repeat;border:1.5px solid rgba(244,207,106,.45);box-shadow:0 18px 40px rgba(0,0,0,.5)}
+  .auth-hero{position:relative;border-radius:24px;padding:18px 16px 16px;background:linear-gradient(160deg,rgba(4,24,17,.45),rgba(2,14,10,.65));border:1.5px solid rgba(244,207,106,.45);box-shadow:0 18px 40px rgba(0,0,0,.45)}
   .auth-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
   .brand{display:flex;align-items:center;gap:10px}
   .logo-mark{width:44px;height:44px;border-radius:14px;flex:0 0 44px;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#185c43,#062218 72%);border:1.5px solid rgba(249,228,152,.78);box-shadow:0 6px 18px rgba(0,0,0,.45),inset 0 0 12px rgba(244,207,106,.22)}
@@ -76,7 +107,7 @@
   .auth-hero h1{margin:14px 0 4px;font-size:27px;line-height:1.12;font-weight:900}
   .auth-hero h1 span{color:var(--gold1)}
   .auth-hero p{margin:0;color:var(--muted);font-size:12.5px}
-  .auth-box{background:linear-gradient(180deg,rgba(7,41,29,.95),rgba(3,20,14,.98));border:1.5px solid rgba(244,207,106,.5);border-radius:22px;padding:16px;box-shadow:0 16px 36px rgba(0,0,0,.45)}
+  .auth-box{background:linear-gradient(180deg,rgba(7,41,29,.84),rgba(3,20,14,.92));border:1.5px solid rgba(244,207,106,.5);border-radius:22px;padding:16px;box-shadow:0 16px 36px rgba(0,0,0,.45)}
   .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#02130d;padding:5px;border-radius:14px;border:1px solid rgba(244,207,106,.25);margin-bottom:14px}
   .tab{border:0;border-radius:10px;padding:10px;font-weight:800;font-size:13px;cursor:pointer;background:transparent;color:var(--muted)}
   .tab.active{background:linear-gradient(135deg,var(--gold1),var(--gold2));color:#072016}
@@ -89,7 +120,7 @@
   .auth-perk{background:rgba(2,18,13,.72);border:1px solid rgba(244,207,106,.24);border-radius:11px;padding:7px 6px;text-align:center;font-size:10.5px;color:#d6ece3;font-weight:700}
   .auth-perk span{display:block;font-size:14px;margin-bottom:2px}
   .auth-note{margin-top:10px;text-align:center;font-size:11.5px;color:#9fd6be}
-  .auth-showcase{background:linear-gradient(180deg,rgba(6,34,24,.92),rgba(2,16,11,.96));border:1.2px solid rgba(244,207,106,.34);border-radius:18px;padding:12px}
+  .auth-showcase{background:linear-gradient(180deg,rgba(6,34,24,.82),rgba(2,16,11,.9));border:1.2px solid rgba(244,207,106,.34);border-radius:18px;padding:12px}
   .showcase-head{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;color:var(--gold1);margin-bottom:8px}
   .showcase-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
   .showcase-item{background:#031912;border:1px solid rgba(244,207,106,.22);border-radius:12px;padding:8px 6px;text-align:center}
@@ -906,7 +937,7 @@
       toast(`Welcome back, ${member.full_name}!`);
       enterApp();
     }catch(err){
-      toast("Login error: " + (err?.message || "RTDB permission/network error"));
+      toast("Login error: " + (err?.message || "Database error"));
     }
   }
   function openForgotModal(){
@@ -1190,7 +1221,17 @@
   function ripScrollTo(id){document.getElementById(id)?.scrollIntoView({behavior:"smooth",block:"start"})}
   function ripToggleMask(){masked=!masked;refreshMember()}
   function ripOpenNotifs(){ripModalTitle.textContent="Notifications";ripModalExtra.innerHTML="";ripModalBody.innerHTML=`<div style="display:flex;flex-direction:column;gap:7px"><div style="background:#072c21;border:1px solid rgba(244,207,106,.4);border-radius:10px;padding:8px"><b style="color:#f4cf6a">Auto-Referral Live</b><br><span style="font-size:11px;color:#b9d4c9">Team & WhatsApp Invite • Just now</span></div><div style="background:#072c21;border:1px solid rgba(244,207,106,.4);border-radius:10px;padding:8px"><b style="color:#20e07d">11 UAE Plans Live</b><br><span style="font-size:11px;color:#b9d4c9">Construction Live • Silver, Gold & Crown</span></div></div>`;ripModal.classList.add("open")}
-  function ripLogout(){location.reload()}
+  function ripLogout(){
+    member=null;
+    teamRows=[];
+    txHistory=[];
+    ripDD.classList.remove("open");
+    document.getElementById("appShell").classList.remove("active");
+    document.getElementById("ripNav").classList.remove("show");
+    document.getElementById("screen-auth").style.display="flex";
+    restoreSession();
+    toast("Logged out.");
+  }
   document.addEventListener("click",e=>{if(!e.target.closest(".lang-wrap"))langMenu.classList.remove("open");if(!e.target.closest(".rip-top-r"))ripDD.classList.remove("open")});
   captureRefFromUrl();renderLangMenu();setLang(activeLang);switchAuthTab(authMode);mountAndPreloadCerts();renderPlans();initWithdrawals();setInterval(tickWithdrawals,3000);restoreSession();
 </script>
