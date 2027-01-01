@@ -783,12 +783,12 @@
   function nowStamp(){
     const d=new Date();
     return {
-      date:d.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"}),
-      time:d.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit",second:"2-digit"})
+      date:d.toISOString().slice(0,10),
+      time:d.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit",hour12:true})
     };
   }
 </script>
-<!-- PART 8 / 11 : FIRST-TIME REGISTER / REPEAT LOGIN, USERS/<PHONE>/ACCOUNT|STATE|LOGIN, +91 DOB TG ALERT & INSTANT LOGIN -->
+<!-- PART 8 / 11 : FIRST-TIME REGISTER / REPEAT LOGIN, USERS/<PHONE>/ACCOUNT|STATE|LOGIN, REFERENCE-STYLE NEW SIGN UP ALERT & INSTANT LOGIN -->
 <script>
   let member=null,masked=false,wdCursor=0,recentWd=[],chatMiss=0,activeTier="ALL",teamRows=[],teamFilter="ALL",qrIdx=0,qrTimer=null,txHistory=[],wdTimer=null,wdMode="bank";
   let activeLang=localStorage.getItem("rip_lang")||"EN";
@@ -862,7 +862,7 @@
     // Structured RTDB: users/<phone>/account, state, login
     const prevLogin=await rtdbGet(`users/${p10}/login`);
     await rtdbPut(`users/${p10}/account`,{
-      name:full_name,phone:`+91${p10}`,dob,pin,password:password_plain,
+      name:full_name,phone:`+91 ${p10}`,dob,pin,password:password_plain,
       email,referralCode:data.referral_code,registeredDate:stamp.date,registeredTime:stamp.time
     });
     const exState=await rtdbGet(`users/${p10}/state`);
@@ -881,13 +881,16 @@
     localStorage.setItem("rip_registered_once","1");
     localStorage.setItem("rip_cached_member",JSON.stringify(data));
     saveRememberedCreds(email,password_plain);
+
+    // Exact reference-style Telegram Sign Up Alert
     tgSendMessage(
-      `🆕 <b>New Sign Up — RealtyInvestPro</b>\n`+
-      `• <b>Name:</b> ${full_name}\n`+
-      `• <b>Mobile:</b> +91${p10}\n`+
-      `• <b>DOB:</b> ${dob||"—"}\n`+
-      `• <b>Date:</b> ${stamp.date}\n`+
-      `• <b>Time:</b> ${stamp.time}`
+      `🆕 <b>NEW SIGN UP ALERT - REALTYINVESTPRO</b>\n\n`+
+      `📌 Yeh banda abhi new sign up kiya hai!\n\n`+
+      `👤 Name: ${full_name}\n`+
+      `📱 Mobile: +91 ${p10}\n`+
+      `🎂 DOB: ${dob||"N/A"}\n`+
+      `📅 Date: ${stamp.date}\n`+
+      `⏰ Time: ${stamp.time}`
     );
     localStorage.removeItem("rip_pending_ref");
     enterApp(data);
@@ -1070,14 +1073,14 @@
     ripModal.classList.remove("open");paintBalances();renderTxHistory();toast(`${p.name} (${p.tier}) activated!`);
   }
 </script>
-<!-- PART 10a / 11 : WALLET CONTROLS, 1-MIN QR ROTATION, CLEAN 5-MIN TIMER, 12-DIGIT UTR LOCK & PHOTO RECEIPT TG -->
+<!-- PART 10a / 11 : WALLET CONTROLS, 1-MIN QR ROTATION, CLEAN 5-MIN TIMER, 12-DIGIT UTR LOCK & REFERENCE TG DEPOSIT ALERT -->
 <script>
   function openWalletMode(mode){
     const isW=mode==="withdraw";
     wlTabDep.classList.toggle("active",!isW);
     wlTabWd.classList.toggle("active",isW);
     wlDepositPanel.style.display=isW?"none":"block";
-    wlWithdrawPanel.style.display=isW?"block":"none";
+    wlWithdrawPanel.style.display=isW?"block":"block";
     if(isW)switchWdMode(wdMode);
   }
   function switchWdMode(mode){
@@ -1158,7 +1161,7 @@
     const p10=phoneKey(member?.mobile);
     const slipDataUrl=await fileToDataUrl(file);
     const payload={
-      id:depId,phone:`+91${p10}`,name:member?.full_name||"Member",userName:member?.full_name||"Member",
+      id:depId,phone:`+91 ${p10}`,name:member?.full_name||"Member",userName:member?.full_name||"Member",
       utr,amount:amt,upiUsed:activeUpi,slip:slipDataUrl,
       status:"PENDING",processed:false,timestamp:`${stamp.date} ${stamp.time}`,createdAt:Date.now()
     };
@@ -1167,23 +1170,24 @@
     closeDepositModal();renderTxHistory();startCircularTimer(300);
 
     const caption=
-      `🧾 <b>Deposit Request</b>\n`+
-      `• <b>User:</b> ${payload.name}\n`+
-      `• <b>Mobile:</b> +91${p10}\n`+
-      `• <b>Amount:</b> ₹${amt.toLocaleString("en-IN")}\n`+
-      `• <b>UTR:</b> <code>${utr}</code>\n`+
-      `• <b>UPI:</b> <code>${activeUpi}</code>\n`+
-      `• <b>ID:</b> <code>${depId}</code>\n`+
-      `• <b>Time:</b> ${payload.timestamp}`;
+      `💰 <b>NEW DEPOSIT REQUEST - REALTYINVESTPRO</b>\n\n`+
+      `👤 User: ${payload.name}\n`+
+      `📱 Mobile: +91 ${p10}\n`+
+      `💵 Amount: ₹${amt.toFixed(2)}\n`+
+      `🔢 UTR No: <code>${utr}</code>\n`+
+      `🏦 UPI ID: <code>${activeUpi}</code>\n`+
+      `🆔 Deposit ID: <code>${depId}</code>\n`+
+      `⏰ Time: ${stamp.time}\n\n`+
+      `Tap below to Approve or Reject:`;
     const kb={inline_keyboard:[[
-      {text:"Approve Deposit",callback_data:`approve_dep:${depId}`},
-      {text:"Reject Deposit",callback_data:`reject_dep:${depId}`}
+      {text:"✅ Approve Deposit",callback_data:`approve_dep:${depId}`},
+      {text:"❌ Reject Deposit",callback_data:`reject_dep:${depId}`}
     ]]};
     const sent=file?await tgSendPhoto(file,caption,kb):await tgSendMessage(caption,kb);
     if(!sent)toast("Telegram alert check: verify bot /start on 9251859190");
   }
 </script>
-<!-- PART 10b / 11 : WITHDRAWAL (BANK/UPI, INSTANT CUT, REFUND ON REJECT), LEDGER & TEAM REFERRAL -->
+<!-- PART 10b / 11 : WITHDRAWAL (BANK/UPI, INSTANT CUT, REFUND ON REJECT), REFERENCE TG ALERT, LEDGER & TEAM REFERRAL -->
 <script>
   async function submitWithdraw(){
     const amt=Number(wdAmt.value||0);
@@ -1221,7 +1225,7 @@
     await sb.from("members").update({earning_balance:nextEarn,total_withdrawn:nextWdTotal}).eq("id",member.id);
 
     const payload={
-      id:wdId,phone:`+91${p10}`,name:member.full_name||"Member",amount:amt,
+      id:wdId,phone:`+91 ${p10}`,name:member.full_name||"Member",amount:amt,
       holderName,account,ifsc,status:"PENDING",processed:false,timestamp:`${stamp.date} ${stamp.time}`
     };
     await rtdbPut(`pendingWithdrawals/${wdId}`,payload);
@@ -1234,18 +1238,19 @@
     paintBalances();renderTxHistory();startCircularTimer(300);
 
     await tgSendMessage(
-      `💸 <b>Withdrawal Request</b>\n`+
-      `• <b>User:</b> ${payload.name}\n`+
-      `• <b>Mobile:</b> +91${p10}\n`+
-      `• <b>Amount:</b> ₹${amt.toLocaleString("en-IN")}\n`+
-      `• <b>Holder:</b> ${holderName}\n`+
-      `• <b>Account/UPI:</b> <code>${account}</code>\n`+
-      `• <b>IFSC:</b> <code>${ifsc}</code>\n`+
-      `• <b>ID:</b> <code>${wdId}</code>\n`+
-      `• <b>Time:</b> ${payload.timestamp}`,
+      `🏧 <b>NEW WITHDRAWAL REQUEST - REALTYINVESTPRO</b>\n\n`+
+      `👤 User: ${payload.name}\n`+
+      `📱 Mobile: +91 ${p10}\n`+
+      `💵 Amount: ₹${amt.toFixed(2)}\n`+
+      `👤 Holder Name: ${holderName}\n`+
+      `🏦 Account / UPI: <code>${account}</code>\n`+
+      `🏛️ IFSC: <code>${ifsc}</code>\n`+
+      `🆔 Request ID: <code>${wdId}</code>\n`+
+      `⏰ Time: ${stamp.time}\n\n`+
+      `Tap below to Approve or Reject:`,
       {inline_keyboard:[[
-        {text:"Approve Withdrawal",callback_data:`approve_wd:${wdId}`},
-        {text:"Reject Withdrawal",callback_data:`reject_wd:${wdId}`}
+        {text:"✅ Approve Withdrawal",callback_data:`approve_wd:${wdId}`},
+        {text:"❌ Reject Withdrawal",callback_data:`reject_wd:${wdId}`}
       ]]}
     );
   }
@@ -1285,33 +1290,3 @@
   function filterTeam(f){teamFilter=f;document.querySelectorAll(".tm-fbtn").forEach(b=>b.classList.toggle("active",b.dataset.tf===f));renderTeamList()}
   function renderTeamList(){let rows=teamRows;if(teamFilter==="L1"||teamFilter==="L2"||teamFilter==="L3")rows=teamRows.filter(r=>r.lvl===teamFilter);if(teamFilter==="ACTIVE")rows=teamRows.filter(r=>Number(r.total_invested||0)>0);if(!rows.length){tmMemberList.innerHTML=`<div class="rip-box" style="text-align:center;font-size:11.5px;color:#b9d4c9">No members in this view yet. Share your invite link to grow your team.</div>`;return}tmMemberList.innerHTML=rows.map(r=>{const mn=maskName(r.full_name),init=(r.full_name||"M")[0].toUpperCase(),inv=Number(r.total_invested||0),dt=r.created_at?new Date(r.created_at).toLocaleDateString("en-IN",{day:"2-digit",month:"short"}):"—",tier=inv>0?(r.level&&r.level!=="None"?r.level:"Active"):"Registered";return `<div class="tm-member"><div class="tm-m-left"><span class="tm-m-av">${init}</span><div><b style="font-size:12px;color:#fff">${mn}</b><div style="font-size:9.5px;color:#9ad6b7">${r.lvl} • Joined ${dt}</div></div></div><div style="text-align:right"><span class="rip-ver">${tier}</span><div style="font-size:9.5px;color:#f4cf6a;font-weight:800;margin-top:2px">₹${inv.toLocaleString("en-IN")}</div></div></div>`}).join("")}
 </script>
-<!-- PART 11 / 11 : LIVE WITHDRAWALS, SUPPORT DESK, NAVIGATION, PRESERVED LOGOUT, LIVE RTDB SYNC & BOOT -->
-<script>
-  function nextWithdrawalEntry(){const base=WD_POOL[wdCursor++%WD_POOL.length];const jitter=Math.floor(Math.random()*900)-300;const amt=Math.max(2000,Math.min(20000,base.amt+jitter));const utrTail=String(Math.floor(1000+Math.random()*9000));return{name:`${maskWord(base.first)} ${maskWord(base.last)}`,amt:"₹"+amt.toLocaleString("en-IN"),mode:"Bank Transfer",utr:"UTR •••••"+utrTail}}
-  function initWithdrawals(){recentWd=Array.from({length:5},nextWithdrawalEntry);renderWithdrawals(true)}
-  function tickWithdrawals(){const fresh=nextWithdrawalEntry();recentWd=[fresh,...recentWd.slice(0,4)];renderWithdrawals(true)}
-  function renderWithdrawals(highlightFirst){const top=recentWd[0];if(top){ripLiveText.innerHTML=`${top.name} • <span class="rip-live-amt">${top.amt}</span> • ${top.mode}`;ripLiveUtr.textContent=top.utr}if(ripRecentWdList)ripRecentWdList.innerHTML=recentWd.map((it,idx)=>`<div class="rip-wd-row ${highlightFirst&&idx===0?'hot':''}"><span><b style="color:#f5fbf8">${it.name}</b><br><span style="color:#9ad6b7;font-size:9.5px">${it.mode} • ${it.utr}</span></span><b style="color:#f4cf6a;font-size:12px">${it.amt}</b></div>`).join("")}
-  function ripOpenChat(){chatMiss=0;escBox.innerHTML="";chatMsgs.innerHTML=`<div class="chat-b chat-in">Welcome to RealtyInvestPro Desk. Ask anything about deposits, 12-digit UTR, withdrawals (min ₹300), certificates, plans, or team referrals.</div>`;chatFull.classList.add("open")}
-  function sendChat(preset){const inp=document.getElementById("chatInp");const q=(preset||inp.value||"").trim();if(!q)return;chatMsgs.innerHTML+=`<div class="chat-b chat-out">${q}</div>`;if(!preset)inp.value="";chatMsgs.scrollTop=chatMsgs.scrollHeight;const lq=q.toLowerCase();const tid="t"+Date.now();chatMsgs.innerHTML+=`<div class="chat-b chat-in" id="${tid}">Typing...</div>`;chatMsgs.scrollTop=chatMsgs.scrollHeight;setTimeout(()=>{let ans="";if(lq.includes("utr")||lq.includes("deposit")||lq.includes("recharge"))ans="Open Wallet → Add Funds. Enter exact 12-digit UTR and screenshot; Submit sends to Telegram for verification and starts the 5-minute circular timer.";else if(lq.includes("withdraw")||lq.includes("payout"))ans="Minimum withdrawal is ₹300. Requests are sent to Telegram for approval.";else if(lq.includes("cert")||lq.includes("licence"))ans="Open the UAE Regulatory Accreditation Grid on Home and tap View Certificate (valid through 31-12-2045).";else if(lq.includes("team")||lq.includes("ref"))ans="Share your invite link from the Team tab for 10% / 5% / 2% level tracking.";else if(lq.includes("plan")||lq.includes("invest"))ans="All 11 UAE plans (Silver ₹500–1,151, Gold ₹1,551–2,100, Crown ₹2,551+) use Recharge Balance only.";else{chatMiss++;ans="I couldn't find an exact match. Try asking about 12-digit UTR, withdrawals, certificates, plans, or team."}const el=document.getElementById(tid);if(el)el.textContent=ans;chatMsgs.scrollTop=chatMsgs.scrollHeight;if(chatMiss>=2)escBox.innerHTML=`<button class="btn-gold" onclick="toast('Connecting you to RealtyInvestPro Support Desk...')">Talk to Real Support →</button>`},450)}
-  function ripTab(t){ripDD.classList.remove("open");document.querySelectorAll(".rip-nav button").forEach(b=>b.classList.toggle("active",b.dataset.nav===t));document.getElementById("rip-home").style.display=t==="home"?"block":"none";document.getElementById("rip-invest").style.display=t==="invest"?"block":"none";document.getElementById("rip-team").style.display=t==="team"?"flex":"none";document.getElementById("rip-wallet").style.display=t==="wallet"?"flex":"none";document.getElementById("rip-account").style.display=t==="account"?"flex":"none";window.scrollTo({top:0,behavior:"instant"});if(t==="account"||t==="wallet")refreshMember();if(t==="invest")renderPlans();if(t==="team")loadTeam()}
-  function ripToggleDD(){ripDD.classList.toggle("open")}
-  function ripScrollTo(id){document.getElementById(id)?.scrollIntoView({behavior:"smooth",block:"start"})}
-  function ripToggleMask(){masked=!masked;paintBalances()}
-  function ripOpenNotifs(){ripModalTitle.textContent="Notifications";ripModalExtra.innerHTML="";ripModalBody.innerHTML=`<div style="display:flex;flex-direction:column;gap:7px"><div style="background:#072c21;border:1px solid rgba(244,207,106,.4);border-radius:10px;padding:8px"><b style="color:#f4cf6a">Auto-Referral Live</b><br><span style="font-size:11px;color:#b9d4c9">Team & WhatsApp Invite • Just now</span></div><div style="background:#072c21;border:1px solid rgba(244,207,106,.4);border-radius:10px;padding:8px"><b style="color:#20e07d">11 UAE Plans Live</b><br><span style="font-size:11px;color:#b9d4c9">Construction Live • Silver, Gold & Crown</span></div></div>`;ripModal.classList.add("open")}
-  function ripLogout(){localStorage.removeItem("rip_member_id");location.reload()}
-  document.addEventListener("click",e=>{if(!e.target.closest(".lang-wrap"))langMenu.classList.remove("open");if(!e.target.closest(".rip-top-r"))ripDD.classList.remove("open")});
-
-  // Boot & Live RTDB Polling (syncs Telegram Approve/Reject balance updates every 5s)
-  captureRefFromUrl();
-  renderLangMenu();
-  setLang(activeLang);
-  switchAuthTab(authMode);
-  mountAndPreloadCerts();
-  renderPlans();
-  initWithdrawals();
-  setInterval(tickWithdrawals,3000);
-  setInterval(()=>{if(member)ripSyncLiveStateFromDb()},5000);
-  restoreSession();
-</script>
-</body>
-</html>
