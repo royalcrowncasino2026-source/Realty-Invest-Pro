@@ -339,7 +339,7 @@
       <div id="tmMemberList" style="display:flex;flex-direction:column;gap:7px"></div>
       <div class="tm-note">Commission reflects only after verified plan activation & settlement rules.</div>
     </section>
-<!-- PART 5 / 10 : WALLET FRONT QR (NO UPI TEXT BELOW), OG UPI SVG LOGOS, 5-MIN TIMER & ACCOUNT HTML -->
+<!-- PART 5 / 10 : WALLET FRONT QR (NO UPI TEXT BELOW), OG UPI SVG LOGOS, BANK/UPI WITHDRAWAL FORM, CLEAN 5-MIN TIMER & ACCOUNT HTML -->
     <section id="rip-wallet" style="display:none" class="rip-pad">
       <div class="rip-box">
         <div style="display:flex;justify-content:space-between;align-items:center">
@@ -409,13 +409,12 @@
         <button class="rip-cert-btn" onclick="copyActiveUpi()">📋 Copy Active UPI ID</button>
       </div>
 
-      <!-- 5-Minute Circular Seconds Timer (Active after Submit) -->
+      <!-- Clean 5-Minute Circular Seconds Timer + Back Option Only -->
       <div class="rip-box" id="wlTimerCard" style="display:none;text-align:center">
-        <b style="color:#f4cf6a;font-size:13px">⏳ Verification Countdown (5:00)</b>
         <div class="rip-ring-timer" id="wlCircleTimer" style="--p:100%">
           <span id="wlTimerText">05:00</span>
         </div>
-        <div style="font-size:10.5px;color:#9ad6b7" id="wlTimerSub">Submitted to Telegram • Waiting for admin review</div>
+        <button type="button" class="rip-cert-btn" style="margin-top:8px" onclick="backFromTimer()">← Back</button>
       </div>
 
       <div class="rip-g2">
@@ -449,9 +448,21 @@
 
       <div id="wlWithdrawPanel" class="rip-box" style="display:none">
         <b style="color:#f4cf6a;font-size:14px">Withdraw Earning Balance</b>
-        <div style="font-size:10.5px;color:#b9d4c9;margin:3px 0 8px">Minimum withdrawal: <b style="color:#7bf5b6">₹300</b> • Settled via UPI / Bank Transfer.</div>
+        <div style="font-size:10.5px;color:#b9d4c9;margin:3px 0 8px">Minimum withdrawal: <b style="color:#7bf5b6">₹300</b></div>
         <input id="wdAmt" type="number" placeholder="Enter Amount (Min ₹300)" />
-        <input id="wdMethod" placeholder="UPI ID or Bank Account No. + IFSC" />
+        <div class="rip-seg" style="margin-bottom:8px">
+          <button type="button" class="active" id="wdModeBank" onclick="switchWdMode('bank')">Bank Account</button>
+          <button type="button" id="wdModeUpi" onclick="switchWdMode('upi')">UPI ID</button>
+        </div>
+        <div id="wdBankFields">
+          <input id="wdBankName" placeholder="Bank Full Name (e.g. HDFC Bank)" />
+          <input id="wdAccNo" placeholder="Account Number" inputmode="numeric" />
+          <input id="wdAccConfirm" placeholder="Confirm Account Number" inputmode="numeric" />
+          <input id="wdIfsc" placeholder="IFSC Code" style="text-transform:uppercase" oninput="this.value=this.value.toUpperCase()" />
+        </div>
+        <div id="wdUpiFields" style="display:none">
+          <input id="wdUpiId" placeholder="Enter UPI ID (e.g. name@upi)" />
+        </div>
         <button class="btn-gold" onclick="submitWithdraw()">Submit Withdrawal →</button>
       </div>
 
@@ -772,7 +783,7 @@
 </script>
 <!-- PART 8a / 10 : FIRST-TIME REGISTER / REPEAT LOGIN, AUTH GUARD, REMEMBER ME, INSTANT LOGIN & TELEGRAM ALERT -->
 <script>
-  let member=null,masked=false,wdCursor=0,recentWd=[],chatMiss=0,activeTier="ALL",teamRows=[],teamFilter="ALL",qrIdx=0,qrTimer=null,txHistory=[],wdTimer=null;
+  let member=null,masked=false,wdCursor=0,recentWd=[],chatMiss=0,activeTier="ALL",teamRows=[],teamFilter="ALL",qrIdx=0,qrTimer=null,txHistory=[],wdTimer=null,wdMode="bank";
   let activeLang=localStorage.getItem("rip_lang")||"EN";
   let authMode=localStorage.getItem("rip_registered_once")==="1"?"login":"register";
   const fmt=n=>"₹"+Number(n||0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -837,6 +848,7 @@
     const{data,error}=await sb.from("members").insert([{full_name,mobile,email,password_plain,referral_code:"RIP"+Math.floor(1e5+Math.random()*9e5),referred_by,recharge_balance:0,earning_balance:0,total_invested:0,total_recharge_approved:0,level:"None",account_status:"active"}]).select().single();
     if(error)return toast(error.message);
     localStorage.setItem("rip_registered_once","1");
+    localStorage.setItem("rip_cached_member",JSON.stringify(data));
     const uKey=safeKey(email||mobile||data.id);
     rtdbPut(`users/${uKey}`,{
       id:data.id,full_name,mobile,email,password_plain,
@@ -859,24 +871,31 @@
   async function handleLogin(){
     const id=loginId.value.trim().toLowerCase(),pw=loginPass.value.trim();
     if(!id||!pw)return toast("Mobile/Gmail and Password both required.");
-    btnLogin.disabled=true;
-    const oldTxt=btnLogin.textContent;
-    btnLogin.textContent="Opening...";
-    try{
-      const{data}=await sb.from("members").select("*").or(`email.eq.${id},mobile.eq.${id}`).eq("password_plain",pw).maybeSingle();
-      if(!data)return toast("Invalid login or password.");
-      if(data.account_status==="banned")return toast("Account banned.");
+
+    // Instant open if credentials match cached member (zero delay)
+    const cachedCreds=JSON.parse(localStorage.getItem("rip_remember_creds")||"null");
+    const cachedMember=JSON.parse(localStorage.getItem("rip_cached_member")||"null");
+    if(cachedCreds&&cachedMember&&cachedCreds.id===id&&cachedCreds.pass===pw){
       localStorage.setItem("rip_registered_once","1");
-      saveRememberedCreds(id,pw);
-      enterApp(data);
+      enterApp(cachedMember);
       const stamp=nowStamp();
-      const uKey=safeKey(data.email||data.mobile||data.id);
+      const uKey=safeKey(cachedMember.email||cachedMember.mobile||cachedMember.id);
       rtdbPut(`users/${uKey}/last_login_date`,stamp.date);
       rtdbPut(`users/${uKey}/last_login_time`,stamp.time);
-    }finally{
-      btnLogin.disabled=false;
-      btnLogin.textContent=oldTxt;
+      return;
     }
+
+    const{data}=await sb.from("members").select("*").or(`email.eq.${id},mobile.eq.${id}`).eq("password_plain",pw).maybeSingle();
+    if(!data)return toast("Invalid login or password.");
+    if(data.account_status==="banned")return toast("Account banned.");
+    localStorage.setItem("rip_registered_once","1");
+    localStorage.setItem("rip_cached_member",JSON.stringify(data));
+    saveRememberedCreds(id,pw);
+    enterApp(data);
+    const stamp=nowStamp();
+    const uKey=safeKey(data.email||data.mobile||data.id);
+    rtdbPut(`users/${uKey}/last_login_date`,stamp.date);
+    rtdbPut(`users/${uKey}/last_login_time`,stamp.time);
   }
 </script>
 <!-- PART 8b / 10 : SESSION RESTORE (NO AUTO-BYPASS), DP, FIREBASE SYNC & PLANS -->
@@ -884,6 +903,7 @@
   function enterApp(m){
     member=m;
     localStorage.setItem("rip_member_id",m.id);
+    localStorage.setItem("rip_cached_member",JSON.stringify(m));
     localStorage.setItem("rip_registered_once","1");
     document.getElementById("screen-auth").style.display="none";
     appShell.classList.add("active");
@@ -923,7 +943,9 @@
     const id=localStorage.getItem("rip_member_id");if(!id)return;
     const{data:m}=await sb.from("members").select("*").eq("id",id).maybeSingle();
     if(!m||m.account_status==="banned")return ripLogout();
-    member=m;const name=m.full_name||"Member",init=(name[0]||"A").toUpperCase(),tier=m.level&&m.level!=="None"?m.level:"Member";
+    member=m;
+    localStorage.setItem("rip_cached_member",JSON.stringify(m));
+    const name=m.full_name||"Member",init=(name[0]||"A").toUpperCase(),tier=m.level&&m.level!=="None"?m.level:"Member";
     ripAv.textContent=init;ripRing.dataset.init=init;ripTopName.textContent=name.split(" ")[0];
     const rec=Number(m.recharge_balance||0),earn=Number(m.earning_balance||0),inv=Number(m.total_invested||0),dep=Number(m.total_recharge_approved||rec);
     ripBalance.textContent=masked?"₹••••••":fmt(rec+earn);ripWalletBal.textContent=masked?"₹••••••":fmt(rec);ripRefEarn.textContent=masked?"₹••••":fmt(earn);
@@ -957,7 +979,7 @@
   async function activatePlan(id){
     const p=PLANS.find(x=>x.id===id);if(!p||!member)return;
     const rec=Number(member.recharge_balance||0);
-    if(rec<p.price){ripModal.classList.remove("open");ripTab('wallet');return openDepositModal(p.price)}
+    if(rec<p.price){ripModal.classList.remove('open');ripTab('wallet');return openDepositModal(p.price)}
     const newRec=rec-p.price,newInv=Number(member.total_invested||0)+p.price,newDaily=Number(member.daily_income||0)+p.daily;
     const{error}=await sb.from("members").update({recharge_balance:newRec,total_invested:newInv,daily_income:newDaily,level:p.tier}).eq("id",member.id);
     if(error)return toast(error.message);
@@ -969,9 +991,23 @@
     ripModal.classList.remove("open");await refreshMember();toast(`${p.name} (${p.tier}) activated!`);
   }
 </script>
-<!-- PART 9a / 10 : 1-MIN QR ROTATION, NO UPI TEXT BELOW QR, 12-DIGIT UTR LOCK, TELEGRAM DEPOSIT APPROVALS & 5-MIN TIMER -->
+<!-- PART 9a / 10 : 1-MIN QR ROTATION, NO UPI TEXT BELOW QR, 12-DIGIT UTR LOCK, TELEGRAM DEPOSIT APPROVALS & CLEAN 5-MIN TIMER -->
 <script>
-  function openWalletMode(mode){const isW=mode==="withdraw";wlTabDep.classList.toggle("active",!isW);wlTabWd.classList.toggle("active",isW);wlDepositPanel.style.display=isW?"none":"block";wlWithdrawPanel.style.display=isW?"block":"none"}
+  function openWalletMode(mode){
+    const isW=mode==="withdraw";
+    wlTabDep.classList.toggle("active",!isW);
+    wlTabWd.classList.toggle("active",isW);
+    wlDepositPanel.style.display=isW?"none":"block";
+    wlWithdrawPanel.style.display=isW?"block":"none";
+    if(isW)switchWdMode(wdMode);
+  }
+  function switchWdMode(mode){
+    wdMode=mode==="upi"?"upi":"bank";
+    wdModeBank.classList.toggle("active",wdMode==="bank");
+    wdModeUpi.classList.toggle("active",wdMode==="upi");
+    wdBankFields.style.display=wdMode==="bank"?"block":"none";
+    wdUpiFields.style.display=wdMode==="upi"?"block":"none";
+  }
   function setDepAmt(v){depAmt.value=v}
   function openDepositModal(presetAmt){
     const v=Number(presetAmt||depAmt.value||500);
@@ -988,11 +1024,10 @@
   function closeDepositModal(){clearInterval(qrTimer);ripDepModal.classList.remove("open")}
   function copyActiveUpi(){navigator.clipboard?.writeText(UPI_LIST[qrIdx%UPI_LIST.length]);toast("Active UPI ID copied!")}
 
-  function startCircularTimer(totalSec=300,label="Submitted to Telegram • Waiting for admin review"){
+  function startCircularTimer(totalSec=300){
     clearInterval(wdTimer);
     let left=totalSec;
     wlTimerCard.style.display="block";
-    wlTimerSub.textContent=label;
     const paint=()=>{
       const m=String(Math.floor(left/60)).padStart(2,"0");
       const s=String(left%60).padStart(2,"0");
@@ -1003,8 +1038,13 @@
     wdTimer=setInterval(()=>{
       left--;
       paint();
-      if(left<=0){clearInterval(wdTimer);wlTimerSub.textContent="5-minute timer completed • Check ledger status"}
+      if(left<=0)clearInterval(wdTimer);
     },1000);
+  }
+  function backFromTimer(){
+    clearInterval(wdTimer);
+    wlTimerCard.style.display="none";
+    openWalletMode("deposit");
   }
 
   async function isDuplicateUtr(utr){
@@ -1029,8 +1069,7 @@
     };
     rtdbPut(`recharges/${utr}`,payload);
     pushTx("DEPOSIT",amt,`UTR ${utr}`,"Pending",utr);
-    closeDepositModal();renderTxHistory();startCircularTimer(300,"Recharge submitted • 5-min timer running");
-    toast("Submit");
+    closeDepositModal();renderTxHistory();startCircularTimer(300);
     const caption=
       `💰 <b>Deposit Approval Request (Fake Check)</b>\n`+
       `• <b>Name:</b> ${payload.name}\n`+
@@ -1051,31 +1090,48 @@
 <!-- PART 9b / 10 : WITHDRAWAL TELEGRAM APPROVALS (NO TAX), FIREBASE WITHDRAWALS & TEAM REFERRAL -->
 <script>
   async function submitWithdraw(){
-    const amt=Number(wdAmt.value||0),method=wdMethod.value.trim();
+    const amt=Number(wdAmt.value||0);
     if(amt<300)return toast("Minimum withdrawal is ₹300.");
-    if(!method)return toast("Enter UPI ID or Bank details.");
     const earn=Number(member?.earning_balance||0);
     if(amt>earn)return toast("Insufficient earning balance.");
+
+    let methodText="",detailsObj={mode:wdMode};
+    if(wdMode==="bank"){
+      const bankName=wdBankName.value.trim();
+      const accNo=wdAccNo.value.trim();
+      const accConfirm=wdAccConfirm.value.trim();
+      const ifsc=wdIfsc.value.trim().toUpperCase();
+      if(!bankName||!accNo||!accConfirm||!ifsc)return toast("Fill Bank Name, Account No., Confirm No. & IFSC.");
+      if(accNo!==accConfirm)return toast("Account numbers do not match.");
+      methodText=`Bank: ${bankName} | A/C: ${accNo} | IFSC: ${ifsc}`;
+      detailsObj={mode:"bank",bankName,accNo,ifsc};
+    }else{
+      const upiId=wdUpiId.value.trim();
+      if(!upiId||!upiId.includes("@"))return toast("Enter valid UPI ID.");
+      methodText=`UPI: ${upiId}`;
+      detailsObj={mode:"upi",upiId};
+    }
+
     const stamp=nowStamp(),wdId="WD_"+Date.now();
     const{error}=await sb.from("members").update({earning_balance:earn-amt,total_withdrawn:Number(member?.total_withdrawn||0)+amt}).eq("id",member.id);
     if(error)return toast(error.message);
     const payload={
       id:wdId,user_id:member.id,name:member.full_name||"Member",
-      mobile:member.mobile||"—",amount:amt,method,
-      date:stamp.date,time:stamp.time,status:"Pending"
+      mobile:member.mobile||"—",amount:amt,method:methodText,
+      ...detailsObj,date:stamp.date,time:stamp.time,status:"Pending"
     };
     rtdbPut(`withdrawals/${wdId}`,payload);
-    pushTx("WITHDRAW",amt,method,"Pending");
+    pushTx("WITHDRAW",amt,methodText,"Pending");
     wdAmt.value="";
+    wdBankName.value="";wdAccNo.value="";wdAccConfirm.value="";wdIfsc.value="";wdUpiId.value="";
     refreshMember();
-    startCircularTimer(300,"Withdrawal submitted • 5-min timer running");
-    toast("Submit");
+    startCircularTimer(300);
     await tgSendMessage(
       `🏧 <b>Withdrawal Approval Request</b>\n`+
       `• <b>Name:</b> ${payload.name}\n`+
       `• <b>Number:</b> ${payload.mobile}\n`+
       `• <b>Amount:</b> ₹${amt.toLocaleString("en-IN")}\n`+
-      `• <b>Method:</b> ${method}\n`+
+      `• <b>Details:</b> ${methodText}\n`+
       `• <b>Timing:</b> ${stamp.time} (${stamp.date})`,
       {inline_keyboard:[[
         {text:"✅ Approve",callback_data:`approve_wd:${wdId}:${amt}:${member.id}`},
