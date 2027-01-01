@@ -131,6 +131,25 @@
     .inv-hl span{display:block;font-size:9.5px;font-weight:800;color:#e5f3ec;text-transform:uppercase}
     .inv-hl-daily b{display:block;font-size:16px;font-weight:900;color:#7bf5b6;margin-top:2px}
     .inv-hl-total b{display:block;font-size:16px;font-weight:900;color:#f4cf6a;margin-top:2px}
+    .tm-kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+    .tm-kpi{background:rgba(2,18,13,.82);border:1px solid rgba(244,207,106,.38);border-radius:14px;padding:10px;text-align:center}
+    .tm-kpi span{display:block;font-size:10px;color:#b9d4c9;font-weight:700}.tm-kpi b{display:block;font-size:18px;color:#f4cf6a;font-weight:900;margin-top:2px}
+    .tm-link-box{display:flex;align-items:center;gap:6px;background:#02140e;border:1px dashed rgba(244,207,106,.65);border-radius:12px;padding:8px 10px;margin:8px 0;font-size:11px;color:#e8f5ef;overflow:hidden}
+    .tm-link-txt{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700;color:#f4cf6a}
+    .tm-btn-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .tm-wa{background:linear-gradient(135deg,#25d366,#128c7e);color:#fff;border:0;border-radius:999px;padding:10px 12px;font-weight:900;font-size:12px;cursor:pointer}
+    .tm-lvl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+    .tm-lvl{background:linear-gradient(160deg,#083626,#031912);border:1.5px solid rgba(244,207,106,.55);border-radius:14px;padding:9px 6px;text-align:center}
+    .tm-lvl b{display:block;font-size:17px;color:#7bf5b6;font-weight:900}.tm-lvl span{display:block;font-size:9.5px;color:#f4cf6a;font-weight:800;margin-top:2px}.tm-lvl small{display:block;font-size:9px;color:#b9d4c9;margin-top:2px}
+    .tm-prog-wrap{height:9px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;margin:7px 0 4px}
+    .tm-prog-bar{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#20e07d,#f4cf6a);transition:width .4s ease}
+    .tm-filters{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+    .tm-fbtn{border:1px solid rgba(244,207,106,.45);background:#041e15;color:#d6eae2;border-radius:999px;padding:6px 11px;font-size:10.5px;font-weight:800;white-space:nowrap;cursor:pointer}
+    .tm-fbtn.active{background:linear-gradient(135deg,#f4cf6a,#c79325);color:#03150f}
+    .tm-member{display:flex;justify-content:space-between;align-items:center;gap:8px;background:rgba(2,18,13,.82);border:1px solid rgba(244,207,106,.28);border-radius:13px;padding:9px 10px}
+    .tm-m-left{display:flex;align-items:center;gap:8px;min-width:0}
+    .tm-m-av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#20e07d,#0c8f4f);color:#02140e;display:grid;place-items:center;font-weight:900;font-size:12px;flex-shrink:0}
+    .tm-note{font-size:10.5px;color:#b9d4c9;line-height:1.45;text-align:center;padding:4px 8px}
   </style>
 </head>
 <body>
@@ -221,6 +240,7 @@
         <button class="rip-pill" onclick="ripToggleDD()"><span class="rip-av" id="ripAv">A</span><span id="ripTopName">Member</span> ▾</button>
         <div class="rip-dd" id="ripDD">
           <button onclick="ripTab('invest');ripToggleDD()">📈 Investment Plans</button>
+          <button onclick="ripTab('team');ripToggleDD()">👥 My Team & Referral</button>
           <button onclick="ripTab('account');ripToggleDD()">👤 Account & About</button>
           <button onclick="ripScrollTo('ripCertSection');ripToggleDD()">📜 Certificates</button>
           <button onclick="ripOpenChat();ripToggleDD()">💬 Support Desk</button>
@@ -245,12 +265,12 @@
         <div class="rip-qgrid">
           <button class="rip-qbtn" onclick="ripTab('invest')"><span style="font-size:17px">📈</span>Invest Now<span class="rip-qarr">→</span></button>
           <button class="rip-qbtn" onclick="toast('Withdraw module next step mein judega.')"><span style="font-size:17px">👛</span>Withdraw<span class="rip-qarr">→</span></button>
-          <button class="rip-qbtn" onclick="toast('Team module next step mein judega.')"><span style="font-size:17px">👥</span>My Team<span class="rip-qarr">→</span></button>
+          <button class="rip-qbtn" onclick="ripTab('team')"><span style="font-size:17px">👥</span>My Team<span class="rip-qarr">→</span></button>
           <button class="rip-qbtn" onclick="ripOpenChat()"><span style="font-size:17px">💬</span>Support<span class="rip-qarr">→</span></button>
         </div>
         <div class="rip-g2">
           <div class="rip-box">
-            <div style="display:flex;justify-content:space-between;font-size:11px;color:#f4cf6a;font-weight:800"><span>👥 Invest Team</span><span style="cursor:pointer" onclick="toast('Team details soon.')">View →</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:#f4cf6a;font-weight:800"><span>👥 Invest Team</span><span style="cursor:pointer" onclick="ripTab('team')">View →</span></div>
             <div style="font-size:22px;font-weight:900;margin-top:4px" id="ripTeamCount">0</div><div style="font-size:10.5px;color:#b2cec3">Total Members</div>
             <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><b style="color:#f4cf6a;font-size:13px" id="ripRefEarn">₹0.00</b><button class="rip-cta" style="padding:4px 8px;font-size:9.5px" onclick="ripCopyRef()">Copy</button></div>
           </div>
@@ -297,6 +317,44 @@
       </div>
       <div class="inv-list" id="invPlansList"></div>
     </section>
+    <section id="rip-team" style="display:none" class="rip-pad">
+      <div class="rip-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <div><b style="color:#f4cf6a;font-size:15px">Team & Referral Desk</b><div style="font-size:10.5px;color:#b9d4c9">Auto-tracked via your unique invite link</div></div>
+          <span class="rip-ver" id="tmRankBadge">Partner</span>
+        </div>
+        <div class="tm-link-box"><span class="tm-link-txt" id="tmInviteUrl">https://.../?ref=RIP000000</span><button class="rip-cta" style="padding:5px 10px;font-size:10.5px" onclick="ripCopyRef()">Copy</button></div>
+        <div class="tm-btn-row">
+          <button class="btn-gold" style="padding:10px;font-size:12px" onclick="ripCopyRef()">📋 Copy Invite Link</button>
+          <button class="tm-wa" onclick="ripShareWA()">📲 WhatsApp Share</button>
+        </div>
+      </div>
+      <div class="tm-kpi-grid">
+        <div class="tm-kpi"><span>Total Team</span><b id="tmTotal">0</b></div>
+        <div class="tm-kpi"><span>Active Investors</span><b id="tmActive" style="color:#7bf5b6">0</b></div>
+        <div class="tm-kpi"><span>Commission Earned</span><b id="tmComm">₹0.00</b></div>
+        <div class="tm-kpi"><span>Direct (Level 1)</span><b id="tmL1">0</b></div>
+      </div>
+      <div class="tm-lvl-grid">
+        <div class="tm-lvl"><b>10%</b><span>Level 1</span><small id="tmL1Sub">0 Members</small></div>
+        <div class="tm-lvl"><b>5%</b><span>Level 2</span><small id="tmL2Sub">0 Members</small></div>
+        <div class="tm-lvl"><b>2%</b><span>Level 3</span><small id="tmL3Sub">0 Members</small></div>
+      </div>
+      <div class="rip-box">
+        <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:800"><span style="color:#f4cf6a">Milestone Progress</span><span id="tmProgLbl" style="color:#7bf5b6">0 / 10 Active</span></div>
+        <div class="tm-prog-wrap"><div class="tm-prog-bar" id="tmProgBar"></div></div>
+        <div style="font-size:10px;color:#b9d4c9" id="tmNextRank">Reach 10 total members to unlock Senior Desk.</div>
+      </div>
+      <div class="tm-filters">
+        <button class="tm-fbtn active" data-tf="ALL" onclick="filterTeam('ALL')">All</button>
+        <button class="tm-fbtn" data-tf="L1" onclick="filterTeam('L1')">Level 1</button>
+        <button class="tm-fbtn" data-tf="L2" onclick="filterTeam('L2')">Level 2</button>
+        <button class="tm-fbtn" data-tf="L3" onclick="filterTeam('L3')">Level 3</button>
+        <button class="tm-fbtn" data-tf="ACTIVE" onclick="filterTeam('ACTIVE')">Active</button>
+      </div>
+      <div id="tmMemberList" style="display:flex;flex-direction:column;gap:7px"></div>
+      <div class="tm-note">Commission reflects only after verified plan activation & settlement rules.</div>
+    </section>
     <section id="rip-account" style="display:none" class="rip-pad">
       <div class="rip-info-card"><h3>Account & Profile</h3><p id="ripAccSummary">—</p></div>
       <div class="rip-info-card"><h3>About RealtyInvestPro</h3><p>Premier Dubai & global real estate portfolio interface.</p></div>
@@ -305,7 +363,7 @@
   <nav class="rip-nav" id="ripNav">
     <button class="active" data-nav="home" onclick="ripTab('home')">🏠<span>Home</span></button>
     <button data-nav="invest" onclick="ripTab('invest')">📈<span>Invest</span></button>
-    <button data-nav="team" onclick="toast('Team page next step mein judega.')">👥<span>Team</span></button>
+    <button data-nav="team" onclick="ripTab('team')">👥<span>Team</span></button>
     <button data-nav="wallet" onclick="toast('Wallet page next step mein judega.')">💳<span>Wallet</span></button>
     <button data-nav="account" onclick="ripTab('account')">👤<span>Account</span></button>
   </nav>
@@ -359,7 +417,7 @@
     <button class="chat-chip" onclick="sendChat('Withdrawal time')">Withdrawal Time</button>
     <button class="chat-chip" onclick="sendChat('Certificates')">Certificates</button>
     <button class="chat-chip" onclick="sendChat('Plans & income')">Plans</button>
-    <button class="chat-chip" onclick="sendChat('Password reset')">Password Reset</button>
+    <button class="chat-chip" onclick="sendChat('Team referral')">Team</button>
   </div>
   <div class="chat-body" id="chatMsgs"></div>
   <div class="chat-ft">
@@ -380,7 +438,7 @@
     {code:"BN",label:"বাংলা",hL:"স্বাগতম",sL:"স্মার্ট বিনিয়োগ পোর্টফোলিও।",hR:"আপনার <span>যাত্রা শুরু</span>",sR:"দুবাই প্রপার্টি ওয়েলথ।",lB:"লগইন →",rB:"রেজিস্টার →",rem:"মনে রাখুন",fg:"পাসওয়ার্ড ভুলে গেছেন?",sec:"🛡️ ১০০% সুরক্ষিত",ft:"দুবাই রিয়েল এস্টেট"},
     {code:"MR",label:"मराठी",hL:"स्वागत आहे",sL:"जागतिक रिअल इस्टेट पोर्टफोलिओ.",hR:"तुमचा <span>प्रवास सुरू</span>",sR:"प्रीमियम युएई प्रॉपर्टी वेल्थ.",lB:"लॉगिन →",rB:"नोंदणी →",rem:"लक्षात ठेवा",fg:"पासवर्ड विसरलात?",sec:"🛡️ १००% सुरक्षित",ft:"दुबई रिअल इस्टेट"},
     {code:"TA",label:"தமிழ்",hL:"வருக",sL:"துபாய் சொத்து போர்ட்ஃபோலியோ.",hR:"பயணத்தை <span>தொடங்கவும்</span>",sR:"சிறந்த UAE சொத்து வளர்ச்சி.",lB:"உள்நுழை →",rB:"பதிவு →",rem:"நினைவில் கொள்க",fg:"மறந்துவிட்டதா?",sec:"🛡️ பாதுகாப்பானது",ft:"துபாய் ரியல் எஸ்டேட்"},
-    {code:"KN",label:"ಕನ್ನಡ",hL:"ಸ್ವಾಗತ",sL:"ದುಬೈ ಆಸ್ತಿ ಪೋರ್ಟ್‌ಫೋಲಿಯೋ.",hR:"ಪಯಣ <span>ಪ್ರಾರಂಭಿಸಿ</span>",sR:"ಪ್ರೀಮಿಯಂ UAE ಆಸ್ತಿ.",lB:"ಲಾಗಿನ್ →",rB:"ನೋಂದಾಯಿಸಿ →",rem:"ನೆನಪಿಡಿ",fg:"ಮರೆತಿರಾ?",sec:"🛡️ ಸುರಕ್ಷಿತ",ft:"ದುಬೈ ರಿಯಲ್ ಎಸ್ಟேಟ್"},
+    {code:"KN",label:"ಕನ್ನಡ",hL:"ಸ್ವಾಗತ",sL:"ದುಬೈ ಆಸ್ತಿ ಪೋರ್ಟ್‌ಫೋಲಿಯೋ.",hR:"ಪಯಣ <span>ಪ್ರಾರಂಭಿಸಿ</span>",sR:"ಪ್ರೀಮಿಯಂ UAE ಆಸ್ತಿ.",lB:"ಲಾಗಿನ್ →",rB:"ನೋಂದಾಯಿಸಿ →",rem:"ನೆನಪಿಡಿ",fg:"ಮರೆತಿರಾ?",sec:"🛡️ ಸುರಕ್ಷಿತ",ft:"ದುಬೈ ರಿಯಲ್ ಎಸ್ಟೇಟ್"},
     {code:"TE",label:"తెలుగు",hL:"స్వాగతం",sL:"దుబాయ్ రియల్ ఎస్టేట్ పోర్ట్‌ఫోలియో.",hR:"ప్రయాణం <span>ప్రారంభించండి</span>",sR:"ప్రీమియం UAE సంపద.",lB:"లాగిన్ →",rB:"నమోదు →",rem:"గుర్తుంచుకోండి",fg:"మర్చిపోయారా?",sec:"🛡️ సురక్షితం",ft:"దుబాయ్ రియల్ ఎస్టేట్"},
     {code:"GU",label:"ગુજરાતી",hL:"સ્વાગત છે",sL:"દુબઈ રિયલ એસ્ટેટ પોર્ટફોલિયો.",hR:"શરૂઆત <span>કરો</span>",sR:"પ્રીમિયમ UAE સંપત્તિ.",lB:"લોગિન →",rB:"રજિસ્ટર →",rem:"યાદ રાખો",fg:"ભૂલી ગયા?",sec:"🛡️ સુરક્ષિત",ft:"દુબઈ રિયલ એસ્ટેટ"},
     {code:"PA",label:"ਪੰਜਾਬੀ",hL:"ਸੁਆਗਤ ਹੈ",sL:"ਦੁਬਈ ਰੀਅਲ ਅਸਟੇਟ ਪੋਰਟਫੋਲੀਓ.",hR:"ਸ਼ੁਰੂਆਤ <span>ਕਰੋ</span>",sR:"ਪ੍ਰੀਮੀਅਮ UAE ਵੈਲਥ.",lB:"ਲੌਗਇਨ →",rB:"ਰਜਿਸਟਰ →",rem:"ਯਾਦ ਰੱਖੋ",fg:"ਭੁੱਲ ਗਏ?",sec:"🛡️ ਸੁਰੱਖਿਅਤ",ft:"ਦੁਬਈ ਰੀਅਲ ਅਸਟੇਟ"},
@@ -420,9 +478,15 @@
     {first:"Neha",last:"Singh",amt:3280},{first:"Rohan",last:"Patel",amt:17650},
     {first:"Anjali",last:"Gupta",amt:5490},{first:"Mohit",last:"Khan",amt:12900}
   ];
-  let activeLang=localStorage.getItem("rip_lang")||"EN",authMode=localStorage.getItem("rip_registered_once")==="1"?"login":"register",member=null,masked=false,wdCursor=0,recentWd=[],chatMiss=0,activeTier="ALL";
+  let activeLang=localStorage.getItem("rip_lang")||"EN",authMode=localStorage.getItem("rip_registered_once")==="1"?"login":"register",member=null,masked=false,wdCursor=0,recentWd=[],chatMiss=0,activeTier="ALL",teamRows=[],teamFilter="ALL";
   const fmt=n=>"₹"+Number(n||0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
   function toast(m){toastBox.textContent=m;toastBox.classList.add("show");clearTimeout(window._t);window._t=setTimeout(()=>toastBox.classList.remove("show"),3500)}
+  function captureRefFromUrl(){
+    const qRef=new URLSearchParams(location.search).get("ref");
+    if(qRef&&qRef.trim()){localStorage.setItem("rip_pending_ref",qRef.trim().toUpperCase());authMode="register"}
+    const saved=localStorage.getItem("rip_pending_ref")||"";
+    if(saved&&document.getElementById("regRef"))regRef.value=saved;
+  }
   function mountAndPreloadCerts(){
     const all=[...CERTS.UAE,...CERTS.GLOBAL];
     certStage.innerHTML=all.map(c=>`<img id="img_${c.key}" src="${c.certUrl}" alt="${c.title}" class="cert-full-img" fetchpriority="high" decoding="sync" referrerpolicy="no-referrer" />`).join("");
@@ -435,31 +499,85 @@
   function switchAuthTab(m){authMode=m;const isL=m==="login";tabLogin.classList.toggle("active",isL);tabRegister.classList.toggle("active",!isL);loginForm.style.display=isL?"block":"none";registerForm.style.display=isL?"none":"block";applyAuthCopy()}
   function openForgotModal(){ripModalTitle.textContent="Forgot Password";ripModalBody.textContent="Enter registered email & new password.";ripModalExtra.innerHTML=`<input id="fpEmail" placeholder="Registered Email" /><input id="fpPass" type="password" placeholder="New Password" /><button class="btn-gold" onclick="resetPass()">Update Password</button>`;ripModal.classList.add("open")}
   async function resetPass(){const{data}=await sb.from("members").update({password_plain:fpPass.value.trim()}).eq("email",fpEmail.value.trim().toLowerCase()).select().single();if(!data)return toast("Email not found.");ripModal.classList.remove("open");toast("Password updated.")}
-  async function handleRegister(){const full_name=regName.value.trim(),mobile=regMobile.value.trim(),email=regEmail.value.trim().toLowerCase(),password_plain=regPass.value.trim(),cPass=regPass2.value.trim(),referred_by=regRef.value.trim()||null;if(!full_name||!mobile||!email||!password_plain)return toast("All fields required.");if(cPass&&password_plain!==cPass)return toast("Passwords do not match.");const{data:ex}=await sb.from("members").select("id").or(`email.eq.${email},mobile.eq.${mobile}`).limit(1);if(ex?.length)return toast("Email or mobile already registered.");const{data,error}=await sb.from("members").insert([{full_name,mobile,email,password_plain,referral_code:"RIP"+Math.floor(1e5+Math.random()*9e5),referred_by,recharge_balance:0,earning_balance:0,total_invested:0,total_recharge_approved:0,level:"None",account_status:"active"}]).select().single();if(error)return toast(error.message);enterApp(data)}
+  async function handleRegister(){
+    const full_name=regName.value.trim(),mobile=regMobile.value.trim(),email=regEmail.value.trim().toLowerCase(),password_plain=regPass.value.trim(),cPass=regPass2.value.trim();
+    const referred_by=(regRef.value.trim()||localStorage.getItem("rip_pending_ref")||"").toUpperCase()||null;
+    if(!full_name||!mobile||!email||!password_plain)return toast("All fields required.");
+    if(cPass&&password_plain!==cPass)return toast("Passwords do not match.");
+    const{data:ex}=await sb.from("members").select("id").or(`email.eq.${email},mobile.eq.${mobile}`).limit(1);
+    if(ex?.length)return toast("Email or mobile already registered.");
+    const{data,error}=await sb.from("members").insert([{full_name,mobile,email,password_plain,referral_code:"RIP"+Math.floor(1e5+Math.random()*9e5),referred_by,recharge_balance:0,earning_balance:0,total_invested:0,total_recharge_approved:0,level:"None",account_status:"active"}]).select().single();
+    if(error)return toast(error.message);
+    localStorage.removeItem("rip_pending_ref");enterApp(data);
+  }
   async function handleLogin(){const id=loginId.value.trim().toLowerCase(),pw=loginPass.value.trim();if(!id||!pw)return toast("Enter credentials.");const{data}=await sb.from("members").select("*").or(`email.eq.${id},mobile.eq.${id}`).eq("password_plain",pw).single();if(!data)return toast("Invalid login.");if(data.account_status==="banned")return toast("Account banned.");enterApp(data)}
-  async function enterApp(m){member=m;localStorage.setItem("rip_member_id",m.id);localStorage.setItem("rip_registered_once","1");document.getElementById("screen-auth").style.display="none";appShell.classList.add("active");ripNav.classList.add("show");ripSwitchCert("UAE");mountAndPreloadCerts();renderPlans();initWithdrawals();await refreshMember()}
-  async function refreshMember(){const id=localStorage.getItem("rip_member_id");if(!id)return;const{data:m}=await sb.from("members").select("*").eq("id",id).maybeSingle();if(!m||m.account_status==="banned")return ripLogout();member=m;const name=m.full_name||"Member",init=(name[0]||"A").toUpperCase();ripAv.textContent=init;ripRing.dataset.init=init;ripTopName.textContent=name.split(" ")[0];const rec=Number(m.recharge_balance||0),earn=Number(m.earning_balance||0),inv=Number(m.total_invested||0);ripBalance.textContent=masked?"₹••••••":fmt(rec+earn);ripWalletBal.textContent=masked?"₹••••••":fmt(rec);ripRefEarn.textContent=masked?"₹••••":fmt(earn);ripReturns.textContent=`Total Returns: +${fmt(earn)} (${inv>0?((earn/inv)*100).toFixed(1):"0.0"}%) ↑`;ripTierBadge.textContent="👑 "+(m.level&&m.level!=="None"?m.level:"Member");ripPlanName.textContent=(m.level&&m.level!=="None"?m.level:"Starter")+" Tier";ripPlanDaily.textContent="₹"+Number(m.daily_income||0).toLocaleString("en-IN");ripInvested.textContent="₹"+inv.toLocaleString("en-IN");ripPhone.textContent=m.mobile||"—";ripRefCode.textContent=m.referral_code||"—";ripAccSummary.textContent=`${name} • ${m.email} • ${m.mobile} • Tier: ${m.level||"None"}`}
+  async function enterApp(m){member=m;localStorage.setItem("rip_member_id",m.id);localStorage.setItem("rip_registered_once","1");document.getElementById("screen-auth").style.display="none";appShell.classList.add("active");ripNav.classList.add("show");ripSwitchCert("UAE");mountAndPreloadCerts();renderPlans();initWithdrawals();await refreshMember();await loadTeam()}
+  async function refreshMember(){const id=localStorage.getItem("rip_member_id");if(!id)return;const{data:m}=await sb.from("members").select("*").eq("id",id).maybeSingle();if(!m||m.account_status==="banned")return ripLogout();member=m;const name=m.full_name||"Member",init=(name[0]||"A").toUpperCase();ripAv.textContent=init;ripRing.dataset.init=init;ripTopName.textContent=name.split(" ")[0];const rec=Number(m.recharge_balance||0),earn=Number(m.earning_balance||0),inv=Number(m.total_invested||0);ripBalance.textContent=masked?"₹••••••":fmt(rec+earn);ripWalletBal.textContent=masked?"₹••••••":fmt(rec);ripRefEarn.textContent=masked?"₹••••":fmt(earn);ripReturns.textContent=`Total Returns: +${fmt(earn)} (${inv>0?((earn/inv)*100).toFixed(1):"0.0"}%) ↑`;ripTierBadge.textContent="👑 "+(m.level&&m.level!=="None"?m.level:"Member");ripPlanName.textContent=(m.level&&m.level!=="None"?m.level:"Starter")+" Tier";ripPlanDaily.textContent="₹"+Number(m.daily_income||0).toLocaleString("en-IN");ripInvested.textContent="₹"+inv.toLocaleString("en-IN");ripPhone.textContent=m.mobile||"—";ripRefCode.textContent=m.referral_code||"—";tmInviteUrl.textContent=inviteUrl();ripAccSummary.textContent=`${name} • ${m.email} • ${m.mobile} • Tier: ${m.level||"None"}`}
   function certImgTag(c,cls){if(!c.logoUrl)return `<span class="rip-emblem-pill">${c.label||c.code}</span>`;return `<img src="${c.logoUrl}" alt="${c.title}" class="${cls}" referrerpolicy="no-referrer" onerror="this.outerHTML='<span class=\\'rip-emblem-pill\\'>${c.label||c.code}</span>'" />`}
   function ripSwitchCert(m){segUAE.classList.toggle("active",m==="UAE");segGlobal.classList.toggle("active",m==="GLOBAL");ripCertHeading.textContent=m==="UAE"?"🛡 UAE Regulatory Accreditation Grid":"🌐 Global Custody & Compliance Grid";ripCertGrid.innerHTML=(CERTS[m]||CERTS.UAE).map((c,i)=>`<div class="rip-cert"><div class="rip-cert-top">${certImgTag(c,"rip-cert-logo-img")}<span class="rip-ver">✓ Verified</span></div><b style="font-size:12px">${c.title}</b><div style="font-size:10px;color:#b9d4c9">${c.reg}<br>Expiry: ${c.exp}</div><button class="rip-cert-btn" onclick="ripOpenCert('${m}',${i})">View Certificate ↗</button></div>`).join("")}
   function ripOpenCert(m,i){const c=(CERTS[m]||CERTS.UAE)[i];if(!c)return;if(!certStage.children.length)mountAndPreloadCerts();certAuthLbl.textContent=c.auth;certTitleLbl.textContent=c.title;certRegLbl.textContent=c.reg;certExpLbl.textContent=`Validity: Active • Exp ${c.exp}`;certAuditLbl.textContent=c.auditId;certPortalBtn.href=c.url;certStage.querySelectorAll(".cert-full-img").forEach(img=>img.classList.remove("active"));const target=document.getElementById("img_"+c.key);if(target){if(target.src!==c.certUrl)target.src=c.certUrl;target.classList.add("active")}ripCertView.scrollTop=0;ripCertView.classList.add("open")}
   function filterPlans(tier){activeTier=tier;document.querySelectorAll(".inv-tab").forEach(b=>b.classList.toggle("active",b.dataset.tier===tier));renderPlans()}
   function renderPlans(){const list=activeTier==="ALL"?PLANS:PLANS.filter(p=>p.tier===activeTier);invCountBadge.textContent=list.length+" Plans";invPlansList.innerHTML=list.map(p=>`<div class="inv-card"><div class="inv-main"><div class="inv-img-wrap"><img class="inv-img" src="${p.img}" alt="${p.name}" decoding="sync" referrerpolicy="no-referrer" onerror="this.closest('.inv-img-wrap').classList.add('broken')" /><div class="inv-fb"><div style="display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#f4cf6a;font-weight:800"><span>${p.aed}</span><span>Handover ${p.handover}</span></div><div><div style="font-size:16px;font-weight:900;color:#fff">${p.name}</div><div style="font-size:11px;color:#b9d4c9">${p.loc}</div></div><div style="font-size:10px;color:#84f7bc;font-weight:800">● Site Mapping & Engineering Link Active</div></div><span class="inv-tier tier-${p.tier}">${p.tier==="Crown"?"👑 ":p.tier==="Gold"?"★ ":"◆ "}${p.tier}</span><span class="inv-dur">${p.days} Days</span><span class="inv-proc"><span class="inv-dot"></span>${p.crown?"Crown Unlock • Crew Active":"Connection Live • In Process"}</span></div><div class="inv-body"><h3 class="inv-title">${p.id}. ${p.name}</h3><div class="inv-meta">${p.loc} • ${p.aed} • Handover ${p.handover}</div><div class="inv-price-row"><span>Invest Amount</span><b>₹${p.price.toLocaleString("en-IN")}</b></div><div class="inv-hl-grid"><div class="inv-hl inv-hl-daily"><span>Daily Income</span><b>₹${p.daily.toLocaleString("en-IN")}</b></div><div class="inv-hl inv-hl-total"><span>Total Income</span><b>₹${p.total.toLocaleString("en-IN")}</b></div></div><button class="btn-gold" onclick="openInvestModal(${p.id})">Invest Now →</button></div></div><aside class="inv-rail" aria-hidden="true"><span class="inv-rail-map">${p.map}</span><span class="inv-rail-bar"></span><span class="inv-rail-work">LIVE WORK</span></aside></div>`).join("")}
   function openInvestModal(id){const p=PLANS.find(x=>x.id===id);if(!p)return;ripModalTitle.textContent=`Confirm ${p.tier} Plan`;ripModalBody.innerHTML=`<b>${p.name}</b><br>${p.loc} • ${p.aed}<br>Invest: <b style="color:#f4cf6a">₹${p.price.toLocaleString("en-IN")}</b><br>Daily Income: <b style="color:#7bf5b6">₹${p.daily.toLocaleString("en-IN")}</b> × ${p.days} Days<br>Total Income: <b style="color:#f4cf6a">₹${p.total.toLocaleString("en-IN")}</b>`;ripModalExtra.innerHTML=`<button class="btn-gold" onclick="toast('Add ₹${p.price.toLocaleString('en-IN')} in Wallet to activate ${p.name}.');ripModal.classList.remove('open')">Proceed to Wallet →</button>`;ripModal.classList.add("open")}
-  function maskWord(w){const s=String(w||"");if(s.length<=2)return s[0]+"*";return s[0]+"*".repeat(Math.min(4,s.length-2))+s[s.length-1]}
+  function inviteUrl(){return `${location.origin}${location.pathname}?ref=${encodeURIComponent(member?.referral_code||"")}`}
+  function ripCopyRef(){navigator.clipboard?.writeText(inviteUrl());toast("Invite link copied!")}
+  function ripShareWA(){const msg=`Join RealtyInvestPro for Dubai & UAE property plans using my invite link:\n${inviteUrl()}`;window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`,"_blank","noopener")}
+  function maskWord(w){const s=String(w||"");if(s.length<=2)return (s[0]||"*")+"*";return s[0]+"*".repeat(Math.min(4,s.length-2))+s[s.length-1]}
+  function maskName(n){return String(n||"Member").trim().split(/\s+/).slice(0,2).map(maskWord).join(" ")}
+  async function loadTeam(){
+    if(!member?.referral_code)return;
+    const myCode=member.referral_code.toUpperCase();
+    const{data:l1}=await sb.from("members").select("id,full_name,referral_code,referred_by,total_invested,level,created_at").eq("referred_by",myCode);
+    const L1=(l1||[]).map(x=>({...x,lvl:"L1"}));
+    const l1Codes=L1.map(x=>x.referral_code).filter(Boolean);
+    let L2=[],L3=[];
+    if(l1Codes.length){
+      const{data:l2}=await sb.from("members").select("id,full_name,referral_code,referred_by,total_invested,level,created_at").in("referred_by",l1Codes);
+      L2=(l2||[]).map(x=>({...x,lvl:"L2"}));
+      const l2Codes=L2.map(x=>x.referral_code).filter(Boolean);
+      if(l2Codes.length){
+        const{data:l3}=await sb.from("members").select("id,full_name,referral_code,referred_by,total_invested,level,created_at").in("referred_by",l2Codes);
+        L3=(l3||[]).map(x=>({...x,lvl:"L3"}));
+      }
+    }
+    teamRows=[...L1,...L2,...L3];
+    const activeCnt=teamRows.filter(x=>Number(x.total_invested||0)>0).length;
+    const estComm=L1.reduce((s,x)=>s+Number(x.total_invested||0)*0.10,0)+L2.reduce((s,x)=>s+Number(x.total_invested||0)*0.05,0)+L3.reduce((s,x)=>s+Number(x.total_invested||0)*0.02,0);
+    ripTeamCount.textContent=teamRows.length;
+    tmTotal.textContent=teamRows.length;tmActive.textContent=activeCnt;tmL1.textContent=L1.length;tmComm.textContent=fmt(estComm);
+    tmL1Sub.textContent=`${L1.length} Members`;tmL2Sub.textContent=`${L2.length} Members`;tmL3Sub.textContent=`${L3.length} Members`;
+    const target=teamRows.length>=25?50:teamRows.length>=10?25:10;
+    const rank=teamRows.length>=25?"Crown Syndicate":teamRows.length>=10?"Senior Desk":"Partner";
+    tmRankBadge.textContent=rank;tmProgLbl.textContent=`${teamRows.length} / ${target}`;tmProgBar.style.width=Math.min(100,(teamRows.length/target)*100)+"%";
+    tmNextRank.textContent=teamRows.length>=25?"Crown Syndicate tier active across your desk.":`Add ${target-teamRows.length} more member(s) to unlock the next desk rank.`;
+    renderTeamList();
+  }
+  function filterTeam(f){teamFilter=f;document.querySelectorAll(".tm-fbtn").forEach(b=>b.classList.toggle("active",b.dataset.tf===f));renderTeamList()}
+  function renderTeamList(){
+    let rows=teamRows;
+    if(teamFilter==="L1"||teamFilter==="L2"||teamFilter==="L3")rows=teamRows.filter(r=>r.lvl===teamFilter);
+    if(teamFilter==="ACTIVE")rows=teamRows.filter(r=>Number(r.total_invested||0)>0);
+    if(!rows.length){tmMemberList.innerHTML=`<div class="rip-box" style="text-align:center;font-size:11.5px;color:#b9d4c9">No members in this view yet. Share your invite link to grow your team.</div>`;return}
+    tmMemberList.innerHTML=rows.map(r=>{
+      const mn=maskName(r.full_name),init=(r.full_name||"M")[0].toUpperCase(),inv=Number(r.total_invested||0);
+      const dt=r.created_at?new Date(r.created_at).toLocaleDateString("en-IN",{day:"2-digit",month:"short"}):"—";
+      const tier=inv>0?(r.level&&r.level!=="None"?r.level:"Active"):"Registered";
+      return `<div class="tm-member"><div class="tm-m-left"><span class="tm-m-av">${init}</span><div><b style="font-size:12px;color:#fff">${mn}</b><div style="font-size:9.5px;color:#9ad6b7">${r.lvl} • Joined ${dt}</div></div></div><div style="text-align:right"><span class="rip-ver">${tier}</span><div style="font-size:9.5px;color:#f4cf6a;font-weight:800;margin-top:2px">₹${inv.toLocaleString("en-IN")}</div></div></div>`;
+    }).join("");
+  }
   function nextWithdrawalEntry(){const base=WD_POOL[wdCursor++%WD_POOL.length];const jitter=Math.floor(Math.random()*900)-300;const amt=Math.max(2000,Math.min(20000,base.amt+jitter));const utrTail=String(Math.floor(1000+Math.random()*9000));return{name:`${maskWord(base.first)} ${maskWord(base.last)}`,amt:"₹"+amt.toLocaleString("en-IN"),mode:"Bank Transfer",utr:"UTR •••••"+utrTail}}
   function initWithdrawals(){recentWd=Array.from({length:5},nextWithdrawalEntry);renderWithdrawals(true)}
   function tickWithdrawals(){const fresh=nextWithdrawalEntry();recentWd=[fresh,...recentWd.slice(0,4)];renderWithdrawals(true)}
   function renderWithdrawals(highlightFirst){const top=recentWd[0];if(top){ripLiveText.innerHTML=`${top.name} • <span class="rip-live-amt">${top.amt}</span> • ${top.mode}`;ripLiveUtr.textContent=top.utr}if(ripRecentWdList)ripRecentWdList.innerHTML=recentWd.map((it,idx)=>`<div class="rip-wd-row ${highlightFirst&&idx===0?'hot':''}"><span><b style="color:#f5fbf8">${it.name}</b><br><span style="color:#9ad6b7;font-size:9.5px">${it.mode} • ${it.utr}</span></span><b style="color:#f4cf6a;font-size:12px">${it.amt}</b></div>`).join("")}
-  function ripOpenChat(){chatMiss=0;escBox.innerHTML="";chatMsgs.innerHTML=`<div class="chat-b chat-in">Welcome to RealtyInvestPro Desk. Ask anything about deposits, UTR, withdrawals, certificates, plans, or account access.</div>`;chatFull.classList.add("open")}
-  function sendChat(preset){const inp=document.getElementById("chatInp");const q=(preset||inp.value||"").trim();if(!q)return;chatMsgs.innerHTML+=`<div class="chat-b chat-out">${q}</div>`;if(!preset)inp.value="";chatMsgs.scrollTop=chatMsgs.scrollHeight;const lq=q.toLowerCase();const tid="t"+Date.now();chatMsgs.innerHTML+=`<div class="chat-b chat-in" id="${tid}">Typing...</div>`;chatMsgs.scrollTop=chatMsgs.scrollHeight;setTimeout(()=>{let ans="";if(lq.includes("utr")||lq.includes("deposit")||lq.includes("recharge"))ans="Submit your deposit amount and UTR reference inside Wallet. Verification updates automatically once confirmed.";else if(lq.includes("withdraw")||lq.includes("payout"))ans="Withdrawals settle via Bank Transfer within 2–4 hours after tier verification.";else if(lq.includes("cert")||lq.includes("licence"))ans="Open the UAE Regulatory Accreditation Grid on Home and tap View Certificate to inspect the official certificate (valid through 31-12-2045).";else if(lq.includes("pass")||lq.includes("forgot"))ans="Tap 'Forgot Password?' on the Login tab and verify with your registered email to reset it.";else if(lq.includes("plan")||lq.includes("invest"))ans="All 11 UAE plans (Silver, Gold, Crown) are live in Invest with corridor mapping and highlighted Daily & Total Income.";else{chatMiss++;ans="I couldn't find an exact match for that message. Try asking about UTR, withdrawals, certificates, or plans."}const el=document.getElementById(tid);if(el)el.textContent=ans;chatMsgs.scrollTop=chatMsgs.scrollHeight;if(chatMiss>=2)escBox.innerHTML=`<button class="btn-gold" onclick="toast('Connecting you to RealtyInvestPro Support Desk...')">Talk to Real Support →</button>`},450)}
-  function ripTab(t){ripDD.classList.remove("open");document.querySelectorAll(".rip-nav button").forEach(b=>b.classList.toggle("active",b.dataset.nav===t));document.getElementById("rip-home").style.display=t==="home"?"block":"none";document.getElementById("rip-invest").style.display=t==="invest"?"block":"none";document.getElementById("rip-account").style.display=t==="account"?"flex":"none";window.scrollTo({top:0,behavior:"instant"});if(t==="account")refreshMember();if(t==="invest")renderPlans()}
+  function ripOpenChat(){chatMiss=0;escBox.innerHTML="";chatMsgs.innerHTML=`<div class="chat-b chat-in">Welcome to RealtyInvestPro Desk. Ask anything about deposits, UTR, withdrawals, certificates, plans, or team referrals.</div>`;chatFull.classList.add("open")}
+  function sendChat(preset){const inp=document.getElementById("chatInp");const q=(preset||inp.value||"").trim();if(!q)return;chatMsgs.innerHTML+=`<div class="chat-b chat-out">${q}</div>`;if(!preset)inp.value="";chatMsgs.scrollTop=chatMsgs.scrollHeight;const lq=q.toLowerCase();const tid="t"+Date.now();chatMsgs.innerHTML+=`<div class="chat-b chat-in" id="${tid}">Typing...</div>`;chatMsgs.scrollTop=chatMsgs.scrollHeight;setTimeout(()=>{let ans="";if(lq.includes("utr")||lq.includes("deposit")||lq.includes("recharge"))ans="Submit your deposit amount and UTR reference inside Wallet. Verification updates automatically once confirmed.";else if(lq.includes("withdraw")||lq.includes("payout"))ans="Withdrawals settle via Bank Transfer within 2–4 hours after tier verification.";else if(lq.includes("cert")||lq.includes("licence"))ans="Open the UAE Regulatory Accreditation Grid on Home and tap View Certificate to inspect the official certificate (valid through 31-12-2045).";else if(lq.includes("team")||lq.includes("ref"))ans="Share your invite link from the Team tab. Anyone registering through your link is automatically added to your Level 1 team.";else if(lq.includes("plan")||lq.includes("invest"))ans="All 11 UAE plans (Silver, Gold, Crown) are live in Invest with corridor mapping and highlighted Daily & Total Income.";else{chatMiss++;ans="I couldn't find an exact match for that message. Try asking about UTR, withdrawals, certificates, plans, or team."}const el=document.getElementById(tid);if(el)el.textContent=ans;chatMsgs.scrollTop=chatMsgs.scrollHeight;if(chatMiss>=2)escBox.innerHTML=`<button class="btn-gold" onclick="toast('Connecting you to RealtyInvestPro Support Desk...')">Talk to Real Support →</button>`},450)}
+  function ripTab(t){ripDD.classList.remove("open");document.querySelectorAll(".rip-nav button").forEach(b=>b.classList.toggle("active",b.dataset.nav===t));document.getElementById("rip-home").style.display=t==="home"?"block":"none";document.getElementById("rip-invest").style.display=t==="invest"?"block":"none";document.getElementById("rip-team").style.display=t==="team"?"flex":"none";document.getElementById("rip-account").style.display=t==="account"?"flex":"none";window.scrollTo({top:0,behavior:"instant"});if(t==="account")refreshMember();if(t==="invest")renderPlans();if(t==="team")loadTeam()}
   function ripToggleDD(){ripDD.classList.toggle("open")}
   function ripScrollTo(id){document.getElementById(id)?.scrollIntoView({behavior:"smooth",block:"start"})}
   function ripToggleMask(){masked=!masked;refreshMember()}
-  function ripOpenNotifs(){ripModalTitle.textContent="Notifications";ripModalExtra.innerHTML="";ripModalBody.innerHTML=`<div style="display:flex;flex-direction:column;gap:7px"><div style="background:#072c21;border:1px solid rgba(244,207,106,.4);border-radius:10px;padding:8px"><b style="color:#f4cf6a">11 UAE Plans Live</b><br><span style="font-size:11px;color:#b9d4c9">Silver, Gold & Crown • Just now</span></div><div style="background:#072c21;border:1px solid rgba(244,207,106,.4);border-radius:10px;padding:8px"><b style="color:#20e07d">Account Verified</b><br><span style="font-size:11px;color:#b9d4c9">Successfully • 3h ago</span></div><div style="background:#072c21;border:1px solid rgba(244,207,106,.4);border-radius:10px;padding:8px"><b style="color:#f4cf6a">Special Bonus</b><br><span style="font-size:11px;color:#b9d4c9">For Investors • 1d ago</span></div></div>`;ripModal.classList.add("open")}
-  function ripCopyRef(){navigator.clipboard?.writeText(location.origin+"?ref="+(member?.referral_code||""));toast("Referral code copied!")}
+  function ripOpenNotifs(){ripModalTitle.textContent="Notifications";ripModalExtra.innerHTML="";ripModalBody.innerHTML=`<div style="display:flex;flex-direction:column;gap:7px"><div style="background:#072c21;border:1px solid rgba(244,207,106,.4);border-radius:10px;padding:8px"><b style="color:#f4cf6a">Auto-Referral Live</b><br><span style="font-size:11px;color:#b9d4c9">Team & WhatsApp Invite • Just now</span></div><div style="background:#072c21;border:1px solid rgba(244,207,106,.4);border-radius:10px;padding:8px"><b style="color:#20e07d">11 UAE Plans Live</b><br><span style="font-size:11px;color:#b9d4c9">Silver, Gold & Crown • Active</span></div><div style="background:#072c21;border:1px solid rgba(244,207,106,.4);border-radius:10px;padding:8px"><b style="color:#f4cf6a">Account Verified</b><br><span style="font-size:11px;color:#b9d4c9">Ready • 3h ago</span></div></div>`;ripModal.classList.add("open")}
   function ripLogout(){localStorage.removeItem("rip_member_id");location.reload()}
-  renderLangMenu();setLang(activeLang);switchAuthTab(authMode);mountAndPreloadCerts();renderPlans();initWithdrawals();setInterval(tickWithdrawals,3000);
+  captureRefFromUrl();renderLangMenu();setLang(activeLang);switchAuthTab(authMode);mountAndPreloadCerts();renderPlans();initWithdrawals();setInterval(tickWithdrawals,3000);
 </script>
 </body>
 </html>
