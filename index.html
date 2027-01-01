@@ -3,336 +3,1038 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>RealtyInvestPro — Real Estate Wealth</title>
+  <title>RealtyInvestPro — Login & Register</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-    :root { --gold:#f4cf6a; --gold2:#c79325; --green:#20e07d; --text:#f5fbf8; --muted:#b9d4c9; --bd:rgba(244,207,106,.58); --bg:#02120d; }
-    *, *::before, *::after { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-    html, body { margin:0; padding:0; width:100%; min-height:100dvh; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; overflow-x:hidden; }
-    .app { width:100%; max-width:440px; min-height:100dvh; margin:0 auto; background:radial-gradient(circle at 50% 0%,#0b3d2c 0%,#031912 52%,#02110c 100%); position:relative; }
-    .toast { position:fixed; top:14px; left:50%; transform:translateX(-50%); width:92%; max-width:408px; z-index:280; display:none; background:#052119; color:var(--text); border:1.5px solid var(--gold); border-radius:14px; padding:11px 14px; font-size:12px; font-weight:700; text-align:center; }
-    .toast.show { display:block; }
-    .logo-mark { width:46px; height:46px; border-radius:50%; display:grid; place-items:center; flex-shrink:0; background:radial-gradient(circle at 35% 25%,#0b3f2d,#031912 72%); border:2px solid var(--gold); }
-    .b-title { font-weight:800; font-size:16px; line-height:1.05; }
-    .b-title span { color:var(--green); }
-    .b-sub { font-size:8.5px; letter-spacing:1.6px; color:var(--gold); font-weight:700; margin-top:2px; }
-    .brand, .rip-brand { display:flex; align-items:center; gap:10px; cursor:pointer; }
-    .auth-hero { position:relative; min-height:245px; padding:calc(14px + env(safe-area-inset-top,0px)) 16px 48px; background:linear-gradient(180deg,rgba(2,18,13,.25),rgba(2,18,13,.96) 92%),url("https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1280&q=90") center 18%/cover; }
-    .auth-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:28px; position:relative; z-index:30; }
-    .lang-wrap { position:relative; }
-    .lang-btn { border:1px solid var(--bd); background:rgba(4,24,18,.92); color:var(--text); border-radius:999px; padding:7px 12px; font-size:12px; font-weight:800; cursor:pointer; }
-    .lang-menu { position:absolute; right:0; top:40px; width:196px; max-height:280px; overflow-y:auto; display:none; flex-direction:column; gap:2px; background:#041f17; border:1.5px solid var(--gold); border-radius:14px; padding:6px; }
-    .lang-menu.open { display:flex; }
-    .lang-menu button { background:none; border:0; color:var(--text); text-align:left; padding:8px 10px; border-radius:9px; font-size:12px; font-weight:700; cursor:pointer; }
-    .lang-menu button.active { background:rgba(244,207,106,.18); color:var(--gold); }
-    .auth-hero h1 { margin:0; font-size:32px; line-height:1.06; font-weight:900; }
-    .auth-hero h1 span { color:var(--gold); }
-    .auth-hero p { margin:8px 0 0; font-size:12.5px; color:#e8f5ef; }
-    .auth-box { margin:-42px 12px 12px; padding:16px; border-radius:24px; position:relative; z-index:10; background:#041d15; border:1.5px solid rgba(244,207,106,.88); }
-    .tabs { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px; }
-    .tab { padding:11px; border-radius:12px; border:1px solid var(--bd); background:#02120d; color:var(--text); font-weight:800; font-size:13px; cursor:pointer; }
-    .tab.active { background:linear-gradient(135deg,var(--gold),var(--gold2)); color:#03150f; }
-    input { width:100%; padding:12px 13px; border-radius:12px; border:1px solid rgba(244,207,106,.42); background:#061f17; color:var(--text); font-size:13px; margin-bottom:10px; outline:none; }
-    input::placeholder { color:#9ab8ac; opacity:1; }
-    .auth-row { display:flex; justify-content:space-between; align-items:center; margin:2px 0 12px; font-size:12px; color:var(--muted); }
-    .link-btn { background:none; border:0; color:var(--gold); font-size:12px; font-weight:700; cursor:pointer; padding:0; }
-    .btn-gold { width:100%; background:linear-gradient(135deg,var(--gold),var(--gold2)); color:#03150f; border:0; border-radius:999px; padding:12px 16px; font-weight:900; font-size:14px; cursor:pointer; }
-    .auth-perks, .showcase-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin-top:10px; }
-    .auth-perk, .showcase-item { background:rgba(244,207,106,.08); border:1px solid rgba(244,207,106,.28); border-radius:12px; padding:8px 6px; text-align:center; font-size:10.5px; font-weight:700; }
-    .auth-note { text-align:center; font-size:11px; color:var(--muted); margin-top:12px; }
-    .auth-showcase { margin:0 12px 14px; padding:12px 14px; border-radius:20px; background:rgba(4,24,18,.92); border:1px solid rgba(244,207,106,.34); }
-    .auth-ft { padding:18px 16px calc(28px + env(safe-area-inset-bottom,0px)); text-align:center; border-top:2px solid var(--gold); border-radius:26px 26px 0 0; background:linear-gradient(180deg,#062a1f,#0b4230); }
-    .rip-shell { display:none; min-height:100dvh; padding-bottom:84px; }
-    .rip-shell.active { display:block; }
-    .rip-live-top { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 12px; background:#05261b; border-bottom:1px solid rgba(244,207,106,.45); font-size:10.5px; font-weight:700; }
-    .rip-live-left { display:flex; align-items:center; gap:6px; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-    .rip-live-dot { width:7px; height:7px; border-radius:50%; background:#20e07d; flex-shrink:0; }
-    .rip-live-amt { color:#f4cf6a; font-weight:900; }
-    .rip-live-utr { color:#9ad6b7; font-size:9.5px; font-weight:800; white-space:nowrap; }
-    .rip-top { position:sticky; top:0; z-index:50; display:flex; align-items:center; justify-content:space-between; padding:10px 12px; background:rgba(2,18,13,.95); border-bottom:1px solid rgba(244,207,106,.35); }
-    .rip-top-r { display:flex; align-items:center; gap:7px; position:relative; }
-    .rip-pill { position:relative; border:1px solid rgba(244,207,106,.55); background:#051d15; color:#f5fbf8; border-radius:999px; height:34px; padding:0 11px; font-size:12px; font-weight:800; display:inline-flex; align-items:center; gap:5px; cursor:pointer; }
-    .rip-badge { position:absolute; top:-5px; right:-4px; min-width:16px; height:16px; padding:0 4px; border-radius:999px; background:#ff4d5e; color:#fff; font-size:10px; font-weight:900; display:grid; place-items:center; }
-    .rip-av { width:22px; height:22px; border-radius:50%; background:#20e07d; color:#02140e; display:grid; place-items:center; font-weight:900; font-size:11px; }
-    .rip-dd { position:absolute; right:0; top:42px; width:210px; display:none; flex-direction:column; gap:3px; background:#052219; border:1.5px solid #f4cf6a; border-radius:14px; padding:6px; z-index:70; }
-    .rip-dd.open { display:flex; }
-    .rip-dd button { background:none; border:0; color:#f5fbf8; text-align:left; padding:9px 10px; border-radius:9px; font-size:12px; font-weight:700; cursor:pointer; }
-    .rip-hero { padding:20px 14px 24px; border-bottom:1.5px solid rgba(244,207,106,.45); background:linear-gradient(90deg,rgba(2,18,13,.93),rgba(2,18,13,.55)),url("https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1280&q=90") center/cover; }
-    .rip-hero h1 { margin:0; font-size:29px; line-height:1.08; font-weight:900; }
-    .rip-hero h1 span { color:#f4cf6a; }
-    .rip-hero p { margin:8px 0 13px; font-size:12.5px; color:#e5f3ec; max-width:270px; }
-    .rip-cta { display:inline-flex; align-items:center; justify-content:center; gap:6px; background:linear-gradient(135deg,#f4cf6a,#c79325); color:#03150f; border:0; border-radius:999px; padding:10px 16px; font-weight:900; font-size:12.5px; cursor:pointer; }
-    .rip-pad { padding:10px 12px 18px; }
-    .rip-pad > * + * { margin-top:10px; }
-    .rip-g2 { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
-    .rip-overview { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:12px; border-radius:18px; background:#062b1f; border:1.5px solid #f4cf6a; }
-    .rip-ring { position:relative; width:62px; height:62px; border-radius:50%; background:conic-gradient(#20e07d 0 300deg,rgba(244,207,106,.25) 300deg 360deg); display:grid; place-items:center; flex-shrink:0; }
-    .rip-ring::after { content:attr(data-init); width:50px; height:50px; border-radius:50%; background:#041e15; border:2px solid #f4cf6a; display:grid; place-items:center; font-weight:900; font-size:20px; color:#fff; }
-    .rip-chk { position:absolute; right:-1px; bottom:-1px; width:19px; height:19px; border-radius:50%; background:#20e07d; color:#03150f; font-size:11px; font-weight:900; display:grid; place-items:center; }
-    .rip-bal { font-size:24px; font-weight:900; margin:2px 0; }
-    .rip-ret { display:inline-block; background:rgba(32,224,125,.18); border:1px solid rgba(32,224,125,.5); color:#7bf5b6; border-radius:999px; padding:3px 9px; font-size:10.5px; font-weight:800; }
-    .rip-qgrid { display:grid; grid-template-columns:repeat(4,1fr); gap:7px; }
-    .rip-qbtn { background:#eef6f2; color:#06231a; border:1.5px solid #f4cf6a; border-radius:14px; padding:9px 4px; text-align:center; font-size:10.5px; font-weight:800; cursor:pointer; }
-    .rip-box { border-radius:16px; padding:11px; border:1.5px solid #f4cf6a; background:#052219; }
-    .rip-box-w { background:#eef6f2; color:#072219; }
-    .rip-btn-g { flex:1; background:#20e07d; color:#02130d; border:0; border-radius:10px; padding:8px 6px; font-size:11px; font-weight:900; cursor:pointer; }
-    .rip-btn-o { flex:1; background:#fff; color:#072219; border:1.5px solid #16a35a; border-radius:10px; padding:8px 6px; font-size:11px; font-weight:800; cursor:pointer; }
-    .rip-sec-bar, .rip-banner { display:flex; align-items:center; justify-content:space-between; gap:8px; border-radius:15px; padding:9px 11px; font-size:10.5px; font-weight:800; border:1.5px solid #f4cf6a; }
-    .rip-sec-bar { background:#eef6f2; color:#072219; }
-    .rip-banner { background:#073323; }
-    .rip-seg { display:grid; grid-template-columns:1fr 1fr; border-radius:999px; overflow:hidden; border:1.5px solid #f4cf6a; background:#041c14; }
-    .rip-seg button { padding:11px; border:0; background:transparent; color:#f5fbf8; font-weight:900; font-size:13px; cursor:pointer; }
-    .rip-seg button.active { background:linear-gradient(135deg,#f4cf6a,#c79325); color:#03150f; }
-    .rip-cert-grid { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
-    .rip-cert { background:#052219; border:1.5px solid #f4cf6a; border-radius:16px; padding:10px; }
-    .rip-cert-top { display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px; }
-    .rip-cert-logo-img { height:34px; max-width:110px; object-fit:contain; background:#fff; border-radius:9px; padding:3px 6px; display:block; }
-    .rip-ver { background:rgba(32,224,125,.2); border:1px solid #20e07d; color:#84f7bc; border-radius:999px; padding:2px 7px; font-size:9.5px; font-weight:800; white-space:nowrap; }
-    .rip-cert-btn { margin-top:8px; width:100%; background:#041812; color:#f4cf6a; border:1.5px solid #f4cf6a; border-radius:10px; padding:7px 6px; font-size:10.5px; font-weight:800; cursor:pointer; }
-    .rip-wd-list > * + * { margin-top:6px; }
-    .rip-wd-row { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 10px; border-radius:12px; background:#031912; border:1px solid rgba(244,207,106,.28); font-size:11px; }
-    .rip-wd-row.hot { border-color:#20e07d; }
-    .rip-info-card { background:#eef6f2; color:#072219; border:1.5px solid #f4cf6a; border-radius:16px; padding:13px; }
-    .rip-info-card h3 { margin:0 0 6px; font-size:15px; font-weight:900; }
-    .rip-info-card p { margin:0; font-size:12px; line-height:1.55; color:#234136; }
-    .inv-head { padding:14px 12px 8px; display:flex; justify-content:space-between; align-items:center; }
-    .inv-head h2 { margin:0; font-size:19px; font-weight:900; color:#f4cf6a; }
-    .inv-tabs { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; padding:0 12px 10px; }
-    .inv-tab { border:1px solid rgba(244,207,106,.45); background:#041e15; color:#d6eae2; border-radius:999px; padding:8px 4px; font-size:11.5px; font-weight:800; cursor:pointer; }
-    .inv-tab.active { background:linear-gradient(135deg,#f4cf6a,#c79325); color:#03150f; }
-    .inv-list { padding:0 12px 24px; }
-    .inv-list > * + * { margin-top:12px; }
-    .inv-card { width:100%; display:grid; grid-template-columns:minmax(0,1fr) 28px; background:#052219; border:1.5px solid #f4cf6a; border-radius:18px; overflow:hidden; }
-    .inv-img-wrap { position:relative; height:184px; background:linear-gradient(135deg,#093b29,#02140e); overflow:hidden; }
-    .inv-img { width:100%; height:100%; object-fit:cover; display:block; }
-    .inv-tier { position:absolute; top:10px; left:10px; padding:4px 10px; border-radius:999px; font-size:10px; font-weight:900; background:#f4cf6a; color:#03150f; }
-    .inv-dur { position:absolute; top:10px; right:10px; background:#02120d; border:1px solid #f4cf6a; color:#f4cf6a; padding:4px 9px; border-radius:999px; font-size:10px; font-weight:800; }
-    .inv-proc { position:absolute; bottom:8px; left:10px; background:#02120d; border:1px solid #20e07d; color:#84f7bc; padding:4px 9px; border-radius:999px; font-size:9.5px; font-weight:800; }
-    .inv-rail { display:flex; flex-direction:column; align-items:center; justify-content:space-between; padding:10px 4px; background:#03160f; border-left:1px solid rgba(244,207,106,.45); }
-    .inv-rail-map, .inv-rail-work { writing-mode:vertical-rl; transform:rotate(180deg); font-size:8px; font-weight:900; color:#f4cf6a; white-space:nowrap; }
-    .inv-rail-bar { width:3px; flex:1; margin:8px 0; background:#20e07d; border-radius:999px; }
-    .inv-body { padding:12px; }
-    .inv-title { font-size:15px; font-weight:900; margin:0; }
-    .inv-meta { font-size:10.5px; color:#b9d4c9; margin:3px 0 10px; }
-    .inv-price-row, .inv-net-box { display:flex; justify-content:space-between; align-items:center; padding:8px 10px; background:rgba(255,255,255,.06); border-radius:12px; margin-bottom:8px; }
-    .inv-hl-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px; }
-    .inv-hl { border-radius:12px; padding:9px 8px; text-align:center; border:1.5px solid #f4cf6a; background:rgba(244,207,106,.14); }
-    .inv-hl b { display:block; font-size:16px; color:#7bf5b6; margin-top:2px; }
-    .tm-kpi-grid, .wl-bal-row, .wl-tabs, .tm-btn-row { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-    .tm-kpi, .wl-bal-box { background:#031912; border:1px solid rgba(244,207,106,.38); border-radius:14px; padding:10px; text-align:center; }
-    .tm-link-box { display:flex; align-items:center; gap:6px; background:#02140e; border:1px dashed #f4cf6a; border-radius:12px; padding:8px 10px; margin:8px 0; font-size:11px; }
-    .tm-link-txt { flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#f4cf6a; font-weight:700; }
-    .tm-wa { background:#16a35a; color:#fff; border:0; border-radius:999px; padding:10px 12px; font-weight:900; font-size:12px; cursor:pointer; }
-    .tm-lvl-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:10px; }
-    .tm-lvl { background:#05261b; border:1px solid #f4cf6a; border-radius:12px; padding:8px 4px; text-align:center; }
-    .tm-filters { display:flex; gap:6px; overflow-x:auto; }
-    .tm-fbtn, .wl-qr-btn { border:1px solid rgba(244,207,106,.45); background:#041e15; color:#d6eae2; border-radius:999px; padding:6px 11px; font-size:10.5px; font-weight:800; white-space:nowrap; cursor:pointer; }
-    .tm-fbtn.active, .wl-qr-btn.active { background:#f4cf6a; color:#03150f; }
-    .tm-member, .wl-hist-row, .wl-payout-card { display:flex; justify-content:space-between; align-items:center; gap:8px; background:#031912; border:1px solid rgba(244,207,106,.3); border-radius:12px; padding:9px 10px; font-size:11px; }
-    .wl-qr-tabs, .wl-amt-chips { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:10px; }
-    .wl-amt-chips { grid-template-columns:repeat(4,1fr); }
-    .wl-qr-card { background:#fff; color:#052119; border:2px solid #f4cf6a; border-radius:16px; padding:12px; text-align:center; margin-bottom:10px; }
-    .wl-qr-img { width:180px; height:180px; object-fit:contain; margin:0 auto 8px; display:block; }
-    .wl-upi-row, .wl-timer { display:flex; justify-content:space-between; align-items:center; padding:7px 10px; border-radius:10px; font-size:11px; font-weight:800; margin-bottom:8px; background:#eef6f2; color:#052119; }
-    .wl-chip { padding:8px 4px; border-radius:10px; border:1px solid #f4cf6a; background:#062319; color:#f4cf6a; font-size:11px; font-weight:800; cursor:pointer; }
-    .rip-nav { position:fixed; bottom:0; left:50%; transform:translateX(-50%); width:100%; max-width:440px; height:64px; background:#020f0b; border-top:1.5px solid rgba(244,207,106,.55); display:none; grid-template-columns:repeat(5,1fr); z-index:60; }
-    .rip-nav.show { display:grid; }
-    .rip-nav button { background:none; border:0; color:#b2cec3; font-size:10px; font-weight:800; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; cursor:pointer; }
-    .rip-nav button.active { color:#03150f; background:linear-gradient(135deg,#f4cf6a,#c79325); margin:6px; border-radius:14px; }
-    .rip-cert-view, .chat-full { display:none; position:fixed; inset:0; z-index:150; background:#031912; overflow-y:auto; padding:14px 14px 32px; }
-    .rip-cert-view.open { display:block; }
-    .chat-full.open { display:flex; flex-direction:column; padding:0; }
-    .cert-frame { background:#052219; border:2px solid #f4cf6a; border-radius:18px; padding:12px; margin:12px 0; }
-    .cert-stage { width:100%; min-height:220px; border-radius:12px; overflow:hidden; background:#fff; }
-    .cert-full-img { display:none; width:100%; height:auto; }
-    .cert-full-img.active { display:block; }
-    .rip-modal { position:fixed; inset:0; background:rgba(0,0,0,.78); display:none; align-items:center; justify-content:center; padding:14px; z-index:140; }
-    .rip-modal.open { display:flex; }
-    .rip-modal-box { width:100%; max-width:380px; background:#052219; border:1.5px solid #f4cf6a; border-radius:18px; padding:14px; }
-    .chat-hd { display:flex; align-items:center; justify-content:space-between; padding:12px 14px; background:#02120d; border-bottom:1.5px solid #f4cf6a; }
-    .hd-body { flex:1; overflow-y:auto; padding:12px; }
-    .hd-body > * + * { margin-top:10px; }
-    .hd-card, .hd-ans, .hd-esc { background:#052219; border:1.5px solid #f4cf6a; border-radius:16px; padding:12px; font-size:12px; }
-    .hd-langs { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:8px; }
-    .hd-lang { border:1px solid #f4cf6a; background:#041e15; color:#fff; border-radius:10px; padding:7px 4px; font-size:10.5px; font-weight:800; cursor:pointer; }
-    .hd-lang.active { background:#f4cf6a; color:#03150f; }
-    .hd-opts > * + * { margin-top:7px; }
-    .hd-opt { width:100%; background:#062b1f; border:1px solid #f4cf6a; color:#fff; border-radius:12px; padding:11px 12px; text-align:left; font-size:12px; font-weight:800; cursor:pointer; display:flex; justify-content:space-between; }
+    :root {
+      --gold: #f4cf6a; --gold2: #c79325; --green: #20e07d;
+      --text: #f5fbf8; --muted: #b9d4c9; --bd: rgba(244,207,106,.58); --bg: #02120d;
+    }
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; min-height: 100dvh;
+      background: var(--bg); color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; overflow-x: hidden;
+    }
+    body { display: flex; justify-content: center; }
+    .app {
+      width: 100%; max-width: 440px; min-height: 100dvh; display: flex; flex-direction: column;
+      background: radial-gradient(circle at 50% 0%, #0b3d2c 0%, #031912 52%, #02110c 100%);
+    }
+    .toast {
+      position: fixed; top: 14px; left: 50%; transform: translateX(-50%); width: 92%; max-width: 408px;
+      z-index: 280; display: none; background: #052119; color: var(--text); border: 1.5px solid var(--gold);
+      border-radius: 14px; padding: 11px 14px; font-size: 12px; font-weight: 700; text-align: center;
+    }
+    .toast.show { display: block; }
+    .logo-mark {
+      width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0;
+      background: radial-gradient(circle at 35% 25%, #0b3f2d, #031912 72%); border: 2px solid var(--gold);
+    }
+    .b-title { font-weight: 800; font-size: 16px; line-height: 1.05; color: var(--text); }
+    .b-title span { color: var(--green); }
+    .b-sub { font-size: 8.5px; letter-spacing: 1.6px; color: var(--gold); font-weight: 700; margin-top: 2px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .auth-main { flex: 1; display: flex; flex-direction: column; }
+    .auth-hero {
+      position: relative; min-height: 245px; padding: calc(14px + env(safe-area-inset-top, 0px)) 16px 48px;
+      background: linear-gradient(180deg, rgba(2,18,13,.25), rgba(2,18,13,.96) 92%),
+        url("https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1280&q=92") center 18%/cover;
+    }
+    .auth-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; position: relative; z-index: 30; }
+    .lang-wrap { position: relative; }
+    .lang-btn { border: 1px solid var(--bd); background: rgba(4,24,18,.92); color: var(--text); border-radius: 999px; padding: 7px 12px; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .lang-menu { position: absolute; right: 0; top: 40px; width: 196px; max-height: 280px; overflow-y: auto; display: none; flex-direction: column; gap: 2px; background: #041f17; border: 1.5px solid var(--gold); border-radius: 14px; padding: 6px; }
+    .lang-menu.open { display: flex; }
+    .lang-menu button { background: none; border: 0; color: var(--text); text-align: left; padding: 8px 10px; border-radius: 9px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .lang-menu button.active { background: rgba(244,207,106,.18); color: var(--gold); }
+    .auth-hero h1 { margin: 0; font-size: 32px; line-height: 1.06; font-weight: 900; }
+    .auth-hero h1 span { color: var(--gold); }
+    .auth-hero p { margin: 8px 0 0; font-size: 12.5px; color: #e8f5ef; }
+    .auth-box { margin: -42px 12px 12px; padding: 16px; border-radius: 24px; position: relative; z-index: 10; background: #041d15; border: 1.5px solid rgba(244,207,106,.88); }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+    .tab { padding: 11px; border-radius: 12px; border: 1px solid var(--bd); background: #02120d; color: var(--text); font-weight: 800; font-size: 13px; cursor: pointer; }
+    .tab.active { background: linear-gradient(135deg, var(--gold), var(--gold2)); color: #03150f; }
+    input { width: 100%; padding: 12px 13px; border-radius: 12px; border: 1px solid rgba(244,207,106,.42); background: #061f17; color: var(--text); font-size: 13px; margin-bottom: 10px; outline: none; }
+    input::placeholder { color: #9ab8ac; opacity: 1; }
+    .auth-row { display: flex; justify-content: space-between; align-items: center; margin: 2px 0 12px; font-size: 12px; color: var(--muted); }
+    .link-btn { background: none; border: 0; color: var(--gold); font-size: 12px; font-weight: 700; cursor: pointer; padding: 0; }
+    .btn-gold { width: 100%; background: linear-gradient(135deg, var(--gold), var(--gold2)); color: #03150f; border: 0; border-radius: 999px; padding: 12px 16px; font-weight: 900; font-size: 14px; cursor: pointer; }
+    .btn-gold:disabled { opacity: .6; cursor: not-allowed; }
+    .auth-perks, .showcase-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 10px; }
+    .auth-perk, .showcase-item { background: rgba(244,207,106,.08); border: 1px solid rgba(244,207,106,.28); border-radius: 12px; padding: 8px 6px; text-align: center; font-size: 10.5px; font-weight: 700; }
+    .auth-perk span { display: block; color: var(--gold); font-size: 13px; margin-bottom: 2px; }
+    .auth-note { text-align: center; font-size: 11px; color: var(--muted); margin-top: 12px; }
+    .auth-showcase { flex: 1; margin: 0 12px 14px; padding: 12px 14px; border-radius: 20px; background: rgba(4,24,18,.92); border: 1px solid rgba(244,207,106,.34); }
+    .showcase-head { display: flex; justify-content: space-between; font-size: 10.5px; font-weight: 800; color: var(--gold); text-transform: uppercase; }
+    .showcase-item b { display: block; font-size: 11px; margin-top: 3px; }
+    .showcase-item span { display: block; font-size: 9.5px; color: var(--green); font-weight: 700; }
+    .auth-ft { margin-top: auto; padding: 18px 16px calc(28px + env(safe-area-inset-bottom, 0px)); text-align: center; border-top: 2px solid var(--gold); border-radius: 26px 26px 0 0; background: linear-gradient(180deg, #062a1f, #0b4230); }
+    .auth-ft b { color: var(--gold); font-size: 18px; }
+    .auth-ft div { font-size: 11px; color: #d6eae2; margin-top: 3px; }
+    .rip-modal { position: fixed; inset: 0; background: rgba(0,0,0,.78); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 140; }
+    .rip-modal.open { display: flex; }
+    .rip-modal-box { width: 100%; max-width: 380px; background: #052219; border: 1.5px solid #f4cf6a; border-radius: 18px; padding: 14px; }
   </style>
 </head>
 <body>
 <div class="toast" id="toastBox"></div>
 <div class="app">
-  <section id="screen-auth">
-    <div class="auth-hero">
-      <div class="auth-top">
-        <div class="brand"><div class="logo-mark">🏛️</div><div><div class="b-title">RealtyInvest<span>Pro</span>™</div><div class="b-sub">REAL ESTATE WEALTH</div></div></div>
-        <div class="lang-wrap"><button class="lang-btn" id="langBtn" onclick="toggleLangMenu()">🌐 EN ▾</button><div class="lang-menu" id="langMenu"></div></div>
+  <section id="screen-auth" style="display:flex;flex-direction:column;flex:1;justify-content:space-between">
+    <div class="auth-main">
+      <div class="auth-hero">
+        <div class="auth-top">
+          <div class="brand">
+            <div class="logo-mark">🏛️</div>
+            <div><div class="b-title">RealtyInvest<span>Pro</span>™</div><div class="b-sub">REAL ESTATE WEALTH</div></div>
+          </div>
+          <div class="lang-wrap">
+            <button class="lang-btn" id="langBtn" onclick="toggleLangMenu()">🌐 EN ▾</button>
+            <div class="lang-menu" id="langMenu"></div>
+          </div>
+        </div>
+        <h1 id="authHeading">Start Your <span>Legacy</span></h1>
+        <p id="authSub">Institutional-grade UAE property wealth.</p>
       </div>
-      <h1 id="authHeading">Start Your <span>Legacy</span></h1>
-      <p id="authSub">Institutional-grade UAE property wealth.</p>
+      <div class="auth-box">
+        <div class="tabs">
+          <button class="tab" id="tabLogin" onclick="switchAuthTab('login')">Login</button>
+          <button class="tab active" id="tabRegister" onclick="switchAuthTab('register')">Register</button>
+        </div>
+        <div id="loginForm" style="display:none">
+          <input id="loginId" placeholder="Mobile Number or Email" autocomplete="username" />
+          <input id="loginPass" type="password" placeholder="Password" autocomplete="current-password" />
+          <div class="auth-row">
+            <label style="display:flex;align-items:center;gap:6px"><input type="checkbox" checked style="width:auto;margin:0" /><span id="lblRemember">Remember Me</span></label>
+            <button type="button" class="link-btn" id="lblForgot" onclick="openForgotModal()">Forgot Password?</button>
+          </div>
+          <button class="btn-gold" id="btnLogin" onclick="handleLogin()">Login →</button>
+          <div class="auth-perks">
+            <div class="auth-perk"><span>🏛️</span>UAE</div>
+            <div class="auth-perk"><span>⚡</span>Sync</div>
+            <div class="auth-perk"><span>🔐</span>Vault</div>
+          </div>
+        </div>
+        <div id="registerForm">
+          <input id="regName" placeholder="Full Name" />
+          <input id="regMobile" placeholder="Mobile Number (Unique)" />
+          <input id="regEmail" type="email" placeholder="Email Address (Unique)" />
+          <input id="regPass" type="password" placeholder="Create Password" />
+          <input id="regPass2" type="password" placeholder="Confirm Password" />
+          <input id="regRef" placeholder="Referral Code (Optional)" />
+          <button class="btn-gold" id="btnRegister" onclick="handleRegister()">Register Now →</button>
+        </div>
+        <div class="auth-note" id="lblSecure">🛡️ 100% Secure & Encrypted</div>
+      </div>
+      <div class="auth-showcase">
+        <div class="showcase-head"><span>✦ UAE Prime Corridors</span><span style="color:var(--green)">● Active</span></div>
+        <div class="showcase-grid">
+          <div class="showcase-item"><b>Downtown</b><span>Prime Yield</span></div>
+          <div class="showcase-item"><b>Palm Jumeirah</b><span>Villas</span></div>
+          <div class="showcase-item"><b>Escrow Vault</b><span>Verified</span></div>
+        </div>
+      </div>
     </div>
-    <div class="auth-box">
-      <div class="tabs"><button class="tab" id="tabLogin" onclick="switchAuthTab('login')">Login</button><button class="tab active" id="tabRegister" onclick="switchAuthTab('register')">Register</button></div>
-      <div id="loginForm" style="display:none"><input id="loginId" placeholder="Mobile or Email" /><input id="loginPass" type="password" placeholder="Password" /><div class="auth-row"><label><input type="checkbox" checked style="width:auto;margin:0" /> <span id="lblRemember">Remember Me</span></label><button type="button" class="link-btn" id="lblForgot" onclick="openForgotModal()">Forgot?</button></div><button class="btn-gold" id="btnLogin" onclick="handleLogin()">Login →</button><div class="auth-perks"><div class="auth-perk">UAE</div><div class="auth-perk">Sync</div><div class="auth-perk">Vault</div></div></div>
-      <div id="registerForm"><input id="regName" placeholder="Full Name" /><input id="regMobile" placeholder="Mobile Number" /><input id="regEmail" type="email" placeholder="Email Address" /><input id="regPass" type="password" placeholder="Password" /><input id="regPass2" type="password" placeholder="Confirm Password" /><input id="regRef" placeholder="Referral Code (Optional)" /><button class="btn-gold" id="btnRegister" onclick="handleRegister()">Register Now →</button></div>
-      <div class="auth-note" id="lblSecure">🛡️ 100% Secure & Encrypted</div>
-    </div>
-    <div class="auth-showcase"><div class="showcase-head"><span>✦ UAE Prime</span><span style="color:var(--green)">● Active</span></div><div class="showcase-grid"><div class="showcase-item"><b>Downtown</b><span>Yield</span></div><div class="showcase-item"><b>Palm</b><span>Villas</span></div><div class="showcase-item"><b>Escrow</b><span>Verified</span></div></div></div>
-    <div class="auth-ft"><b style="color:var(--gold);font-size:18px">RealtyInvestPro</b><div id="lblFooter" style="font-size:11px;color:#d6eae2">Dubai & Global Real Estate</div></div>
+    <div class="auth-ft"><b>RealtyInvestPro</b><div id="lblFooter">Building Wealth Together • Dubai & Global Real Estate</div></div>
   </section>
-  <div id="appShell" class="rip-shell">
-    <div class="rip-live-top"><div class="rip-live-left"><span class="rip-live-dot"></span><span id="ripLiveText">R***l D***y • <span class="rip-live-amt">₹14,850</span> • Bank</span></div><span class="rip-live-utr" id="ripLiveUtr">UTR •••••4821</span></div>
-    <header class="rip-top">
-      <div class="rip-brand" onclick="ripTab('home')"><div class="logo-mark" style="width:38px;height:38px">🏛️</div><div><div class="b-title">RealtyInvest<span>Pro</span>™</div><div class="b-sub">REAL ESTATE WEALTH</div></div></div>
-      <div class="rip-top-r">
-        <button class="rip-pill" onclick="ripOpenNotifs()">🔔<span class="rip-badge" id="ripBadge">3</span></button>
-        <button class="rip-pill" onclick="ripToggleDD()"><span class="rip-av" id="ripAv">A</span><span id="ripTopName">Member</span> ▾</button>
-        <div class="rip-dd" id="ripDD"><button onclick="ripTab('invest');ripToggleDD()">📈 Plans</button><button onclick="ripTab('team');ripToggleDD()">👥 Team</button><button onclick="ripTab('wallet');ripToggleDD()">💳 Wallet</button><button onclick="ripTab('account');ripToggleDD()">👤 Account</button><button onclick="ripScrollTo('ripCertSection');ripToggleDD()">📜 Certs</button><button onclick="ripOpenChat();ripToggleDD()">💬 Help Desk</button><button onclick="ripLogout()" style="color:#ff7b88">🚪 Logout</button></div>
-      </div>
-    </header>
-    <section id="rip-home">
-      <div class="rip-hero"><h1>Invest Smart.<br><span>Grow Global.</span></h1><p>Dubai & Worldwide Real Estate</p><button class="rip-cta" onclick="ripTab('invest')">Explore Plans →</button></div>
-      <div class="rip-pad">
-        <div class="rip-overview"><div style="display:flex;align-items:center;gap:10px"><div class="rip-ring" id="ripRing" data-init="A"><span class="rip-chk">✓</span></div><div><div style="font-size:12px">Overview <span style="cursor:pointer" onclick="ripToggleMask()">👁</span></div><div class="rip-bal" id="ripBalance">₹0.00</div><div class="rip-ret" id="ripReturns">+₹0.00 ↑</div></div></div><span class="rip-ver" id="ripTierBadge">👑 Member</span></div>
-        <div class="rip-qgrid"><button class="rip-qbtn" onclick="ripTab('invest')">📈<br>Invest</button><button class="rip-qbtn" onclick="ripTab('wallet');wlSwitch('wd')">👛<br>Withdraw</button><button class="rip-qbtn" onclick="ripTab('team')">👥<br>Team</button><button class="rip-qbtn" onclick="ripOpenChat()">💬<br>Desk</button></div>
-        <div class="rip-g2"><div class="rip-box"><div>👥 Team</div><div style="font-size:22px;font-weight:900" id="ripTeamCount">0</div><button class="rip-cta" style="padding:4px 8px;font-size:9.5px" onclick="ripCopyRef()">Copy</button></div><div class="rip-box rip-box-w"><div>👛 Wallet</div><div style="font-size:21px;font-weight:900" id="ripWalletBal">₹0.00</div><div style="display:flex;gap:6px;margin-top:6px"><button class="rip-btn-g" onclick="ripTab('wallet');wlSwitch('add')">+ Add</button><button class="rip-btn-o" onclick="ripTab('wallet');wlSwitch('wd')">Withdraw</button></div></div></div>
-        <div class="rip-sec-bar"><b>🛡 100% Secure Platform</b><span>SSL • UAE</span></div>
-        <div id="ripCertSection" class="rip-seg"><button class="active" id="segUAE" onclick="ripSwitchCert('UAE')">🏢 UAE</button><button id="segGlobal" onclick="ripSwitchCert('GLOBAL')">🌐 Global</button></div>
-        <div class="rip-cert-grid" id="ripCertGrid"></div>
-        <div class="rip-banner"><div><b>Partner Desk</b><br><span style="font-size:10px">12-Language Support</span></div><button class="rip-cta" style="padding:8px 12px;font-size:11px" onclick="ripOpenChat()">Help Desk →</button></div>
-        <div class="rip-box"><b style="color:#f4cf6a">Recent Withdrawals</b><div class="rip-wd-list" id="ripRecentWdList" style="margin-top:8px"></div></div>
-        <div class="rip-info-card"><h3>About RealtyInvestPro</h3><p>Verified UAE real estate wealth platform.</p></div>
-      </div>
-    </section>
-    <section id="rip-invest" style="display:none">
-      <div class="inv-head"><h2>UAE Property Plans</h2><span class="rip-ver" id="invCountBadge">11 Plans</span></div>
-      <div class="inv-tabs"><button class="inv-tab active" data-tier="ALL" onclick="filterPlans('ALL')">All</button><button class="inv-tab" data-tier="Silver" onclick="filterPlans('Silver')">Silver</button><button class="inv-tab" data-tier="Gold" onclick="filterPlans('Gold')">Gold</button><button class="inv-tab" data-tier="Crown" onclick="filterPlans('Crown')">Crown</button></div>
-      <div class="inv-list" id="invPlansList"></div>
-    </section>
-    <section id="rip-team" style="display:none" class="rip-pad">
-      <div class="rip-box"><b style="color:#f4cf6a">Team & Referral</b><div class="tm-link-box"><span class="tm-link-txt" id="tmInviteUrl">?ref=</span><button class="rip-cta" style="padding:5px 10px;font-size:10px" onclick="ripCopyRef()">Copy</button></div><div class="tm-btn-row"><button class="btn-gold" onclick="ripCopyRef()">Copy Link</button><button class="tm-wa" onclick="ripShareWA()">WhatsApp</button></div></div>
-      <div class="tm-kpi-grid"><div class="tm-kpi"><span>Total</span><b id="tmTotal">0</b></div><div class="tm-kpi"><span>Active</span><b id="tmActive">0</b></div><div class="tm-kpi"><span>Commission</span><b id="tmComm">₹0.00</b></div><div class="tm-kpi"><span>Level 1</span><b id="tmL1">0</b></div></div>
-      <div class="tm-lvl-grid"><div class="tm-lvl"><b>10%</b><small id="tmL1Sub">0</small></div><div class="tm-lvl"><b>5%</b><small id="tmL2Sub">0</small></div><div class="tm-lvl"><b>2%</b><small id="tmL3Sub">0</small></div></div>
-      <div class="tm-filters"><button class="tm-fbtn active" data-tf="ALL" onclick="filterTeam('ALL')">All</button><button class="tm-fbtn" data-tf="L1" onclick="filterTeam('L1')">L1</button><button class="tm-fbtn" data-tf="L2" onclick="filterTeam('L2')">L2</button><button class="tm-fbtn" data-tf="L3" onclick="filterTeam('L3')">L3</button><button class="tm-fbtn" data-tf="ACTIVE" onclick="filterTeam('ACTIVE')">Active</button></div>
-      <div id="tmMemberList"></div>
-    </section>
-    <section id="rip-wallet" style="display:none" class="rip-pad">
-      <div class="wl-hero"><div style="display:flex;justify-content:space-between"><b style="color:#f4cf6a">Wallet & Escrow</b><span class="rip-ver" id="wlSyncBadge">● Active</span></div><div class="wl-bal-row"><div class="wl-bal-box"><span>Recharge</span><b id="wlRecBal">₹0.00</b></div><div class="wl-bal-box"><span>Earning</span><b id="wlEarnBal">₹0.00</b></div></div></div>
-      <div class="wl-tabs"><button class="wl-tab active" id="wlTabAdd" onclick="wlSwitch('add')">+ Add Money</button><button class="wl-tab" id="wlTabWd" onclick="wlSwitch('wd')">Withdraw</button></div>
-      <div id="wlAddPane" class="rip-box">
-        <div class="wl-qr-tabs"><button class="wl-qr-btn active" data-qr="0" onclick="selectQr(0)">QR 1</button><button class="wl-qr-btn" data-qr="1" onclick="selectQr(1)">QR 2</button><button class="wl-qr-btn" data-qr="2" onclick="selectQr(2)">QR 3</button></div>
-        <div class="wl-timer"><span>⏱ Timer</span><b id="wlTimerLbl">05:00</b></div>
-        <div class="wl-qr-card"><img id="wlQrImg" class="wl-qr-img" src="https://ibb.co/FLTnS58q" alt="QR" referrerpolicy="no-referrer" /><div id="wlQrLabel" style="font-size:11px;font-weight:800">QR 1</div><div class="wl-upi-row"><span id="wlUpiId">realtyinvestpro@upi</span><button class="rip-btn-g" style="flex:0;padding:4px 9px;font-size:10px" onclick="copyUpi()">Copy</button></div></div>
-        <div class="wl-amt-chips"><button class="wl-chip" onclick="wlAmt.value=500">₹500</button><button class="wl-chip" onclick="wlAmt.value=1151">₹1,151</button><button class="wl-chip" onclick="wlAmt.value=2451">₹2,451</button><button class="wl-chip" onclick="wlAmt.value=5100">₹5,100</button></div>
-        <input id="wlAmt" type="number" placeholder="Amount (Min ₹500)" /><input id="wlUtr" placeholder="UTR Number" maxlength="16" /><button class="btn-gold" id="btnDeposit" onclick="submitDeposit()">Submit Deposit →</button>
-      </div>
-      <div id="wlWdPane" class="rip-box" style="display:none">
-        <div style="font-size:11px;margin-bottom:8px">Available: <b id="wlWdAvail">₹0.00</b></div>
-        <div class="wl-payout-card"><div><b style="color:#f4cf6a">Saved Payout</b><div id="wlSavedPayout" style="font-size:10px">None</div></div><button class="link-btn" onclick="togglePayoutEdit()">Edit</button></div>
-        <div id="wlPayoutForm"><input id="wdName" placeholder="Holder Name" /><input id="wdBank" placeholder="Bank / UPI" /><input id="wdIfsc" placeholder="IFSC" /></div>
-        <input id="wdAmt" type="number" placeholder="Withdraw Amount" oninput="updateWdPreview()" />
-        <div class="inv-net-box"><span>Net (5% Fee)</span><b id="wlNetLbl">₹0.00</b></div>
-        <button class="btn-gold" id="btnWithdraw" onclick="submitWithdraw()">Withdraw →</button>
-      </div>
-      <div class="rip-box"><b style="color:#f4cf6a">Active Plans</b><div id="wlActivePlans" style="margin-top:6px"></div></div>
-      <div class="rip-box"><b style="color:#f4cf6a">Ledger</b><div class="tm-filters" style="margin:6px 0"><button class="tm-fbtn active" data-wf="ALL" onclick="filterWl('ALL')">All</button><button class="tm-fbtn" data-wf="Pending" onclick="filterWl('Pending')">Pending</button><button class="tm-fbtn" data-wf="Processing" onclick="filterWl('Processing')">Processing</button><button class="tm-fbtn" data-wf="Settled" onclick="filterWl('Settled')">Settled</button></div><div id="wlHistList"></div></div>
-    </section>
-    <section id="rip-account" style="display:none" class="rip-pad">
-      <div class="rip-box"><b style="color:#f4cf6a" id="accNameLbl">Member</b><div id="accContactLbl" style="font-size:10.5px;color:#b9d4c9"></div><div class="tm-kpi-grid" style="margin-top:8px"><div class="tm-kpi"><span>Invested</span><b id="accInvLbl">₹0</b></div><div class="tm-kpi"><span>Active</span><b id="accActLbl">0</b></div><div class="tm-kpi"><span>Team</span><b id="accTeamLbl">0</b></div><div class="tm-kpi"><span>Inviter</span><b id="accRefByLbl">Direct</b></div></div></div>
-      <div class="rip-info-card"><h3>Session</h3><p id="accPayoutLbl">No payout saved.</p><button class="btn-gold" style="margin-top:10px;background:#c83745;color:#fff" onclick="ripLogout()">Logout</button></div>
-    </section>
-  </div>
-  <nav class="rip-nav" id="ripNav"><button class="active" data-nav="home" onclick="ripTab('home')">🏠<span>Home</span></button><button data-nav="invest" onclick="ripTab('invest')">📈<span>Invest</span></button><button data-nav="team" onclick="ripTab('team')">👥<span>Team</span></button><button data-nav="wallet" onclick="ripTab('wallet')">💳<span>Wallet</span></button><button data-nav="account" onclick="ripTab('account')">👤<span>Account</span></button></nav>
 </div>
-<div class="rip-cert-view" id="ripCertView"><div style="max-width:410px;margin:0 auto"><button class="rip-pill" onclick="ripCertView.classList.remove('open')">← Back</button><div class="cert-frame"><div id="certAuthLbl" style="font-size:9.5px;color:#f4cf6a"></div><div id="certTitleLbl" style="font-size:15px;font-weight:900"></div><div class="cert-stage" id="certStage" style="margin-top:8px"></div><div class="cert-meta-bar" style="display:flex;justify-content:space-between;margin-top:8px;font-size:11px"><b id="certRegLbl"></b><span id="certExpLbl"></span></div></div><a id="certPortalBtn" href="#" target="_blank" rel="noopener" class="btn-gold" style="display:block;text-align:center;text-decoration:none">Verify Portal ↗</a><div class="hd-card" style="margin-top:10px">Record ID: <b id="certAuditLbl">—</b></div></div></div>
-<div class="rip-modal" id="ripModal"><div class="rip-modal-box"><div style="display:flex;justify-content:space-between"><b id="ripModalTitle" style="color:#f4cf6a">Notice</b><button class="link-btn" onclick="ripModal.classList.remove('open')">✕</button></div><div id="ripModalBody" style="margin:8px 0;font-size:12px"></div><div id="ripModalExtra"></div></div></div>
-<div class="chat-full" id="chatFull"><div class="chat-hd"><button class="rip-pill" onclick="chatFull.classList.remove('open')">← Back</button><div style="text-align:center"><b style="color:#f4cf6a">Help Desk</b><div class="hd-led"><span class="hd-led-dot"></span><span>LED Active</span></div></div><span class="rip-ver" id="hdLangBadge">EN</span></div><div class="hd-body"><div class="hd-card"><b id="hdWelcomeTitle">Welcome</b><div id="hdWelcomeSub" style="font-size:11px;color:#b9d4c9"></div><div class="hd-langs" id="hdLangGrid"></div></div><div class="hd-card"><b style="color:#f4cf6a" id="hdTopicHdr">Topics</b><div class="hd-opts" id="hdOptList" style="margin-top:6px"></div></div><div class="hd-ans" id="hdAnswerBox">Select language & option.</div><button class="rip-gold-btn btn-gold" onclick="unlockHumanDesk()">Human Desk →</button><div class="hd-esc" id="hdEscBox" style="display:none"></div></div></div>
+<div class="rip-modal" id="ripModal">
+  <div class="rip-modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <b id="ripModalTitle" style="color:#f4cf6a">Notice</b>
+      <button class="link-btn" onclick="ripModal.classList.remove('open')">✕</button>
+    </div>
+    <div id="ripModalBody" style="margin:8px 0;font-size:12px;color:#d8ece4"></div>
+    <div id="ripModalExtra"></div>
+  </div>
+</div>
+
 <script>
   const sb = supabase.createClient("https://haukyymlcqtxtqolfbqx.supabase.co", "sb_publishable_SdDT-x6qf95uof1XLPQqJg_hru4ulhD");
   const LANGS = [
-    {code:"EN",label:"English",hL:"Welcome <span>Back</span>",sL:"Dubai wealth.",hR:"Start Your <span>Legacy</span>",sR:"UAE property.",lB:"Login →",rB:"Register →",rem:"Remember",fg:"Forgot?",sec:"🛡️ Secure",ft:"RealtyInvestPro"},
-    {code:"HI",label:"हिन्दी",hL:"वापसी पर <span>स्वागत</span>",sL:"दुबई पोर्टफोलियो।",hR:"अपनी <span>विरासत शुरू करें</span>",sR:"यूएई प्रॉपर्टी।",lB:"लॉगिन →",rB:"रजिस्टर →",rem:"याद रखें",fg:"भूल गए?",sec:"🛡️ सुरक्षित",ft:"RealtyInvestPro"},
-    {code:"HING",label:"Hinglish",hL:"Welcome <span>Back</span>",sL:"Dubai portfolio.",hR:"Start Your <span>Legacy</span>",sR:"UAE property.",lB:"Login →",rB:"Register →",rem:"Remember",fg:"Forgot?",sec:"🛡️ Secure",ft:"RealtyInvestPro"},
-    {code:"AR",label:"العربية",hL:"مرحباً",sL:"دبي.",hR:"ابدأ",sR:"الإمارات.",lB:"دخول",rB:"تسجيل",rem:"تذكر",fg:"نسيت؟",sec:"🛡️ آمن",ft:"RealtyInvestPro"},
-    {code:"BN",label:"বাংলা",hL:"স্বাগতম",sL:"দুবাই.",hR:"শুরু",sR:"UAE.",lB:"লগইন",rB:"রেজিস্টার",rem:"মনে",fg:"ভুলে?",sec:"🛡️ সুরক্ষিত",ft:"RealtyInvestPro"},
-    {code:"MR",label:"मराठी",hL:"स्वागत",sL:"दुबई.",hR:"सुरू",sR:"UAE.",lB:"लॉगिन",rB:"नोंदणी",rem:"लक्षात",fg:"विसरलात?",sec:"🛡️ सुरक्षित",ft:"RealtyInvestPro"},
+    {code:"EN",label:"English",hL:"Welcome <span>Back</span>",sL:"Access your Dubai & global real estate portfolio.",hR:"Start Your <span>Legacy</span>",sR:"Institutional-grade UAE property wealth.",lB:"Login →",rB:"Register Now →",rem:"Remember Me",fg:"Forgot Password?",sec:"🛡️ Your Data is 100% Secure & Encrypted",ft:"Building Wealth Together • Dubai & Global Real Estate"},
+    {code:"HI",label:"हिन्दी",hL:"वापसी पर <span>स्वागत</span>",sL:"दुबई और वैश्विक पोर्टफोलियो।",hR:"अपनी <span>विरासत शुरू करें</span>",sR:"प्रीमियम यूएई प्रॉपर्टी वेल्थ।",lB:"लॉगिन →",rB:"रजिस्टर →",rem:"याद रखें",fg:"पासवर्ड भूल गए?",sec:"🛡️ आपका डेटा सुरक्षित है",ft:"दुबई और वैश्विक रियल एस्टेट"},
+    {code:"HING",label:"Hinglish",hL:"Welcome <span>Back</span>",sL:"Apna Dubai real estate portfolio access karo.",hR:"Start Your <span>Legacy</span>",sR:"Premium UAE property wealth.",lB:"Login →",rB:"Register Now →",rem:"Remember Me",fg:"Password Bhool Gaye?",sec:"🛡️ Aapka Data Secure Hai",ft:"Dubai & Global Real Estate"},
+    {code:"AR",label:"العربية",hL:"مرحباً",sL:"محفظة دبي.",hR:"ابدأ",sR:"عقارات الإمارات.",lB:"دخول",rB:"تسجيل",rem:"تذكر",fg:"نسيت؟",sec:"🛡️ آمن",ft:"RealtyInvestPro"},
+    {code:"BN",label:"বাংলা",hL:"স্বাগতম",sL:"দুবাই পোর্টফোলিও.",hR:"শুরু",sR:"দুবাই প্রপার্টি.",lB:"লগইন",rB:"রেজিস্টার",rem:"মনে রাখুন",fg:"ভুলে গেছেন?",sec:"🛡️ সুরক্ষিত",ft:"RealtyInvestPro"},
+    {code:"MR",label:"मराठी",hL:"स्वागत",sL:"दुबई पोर्टफोलिओ.",hR:"सुरू",sR:"UAE वेल्थ.",lB:"लॉगिन",rB:"नोंदणी",rem:"लक्षात",fg:"विसरलात?",sec:"🛡️ सुरक्षित",ft:"RealtyInvestPro"},
     {code:"TA",label:"தமிழ்",hL:"வருக",sL:"துபாய்.",hR:"தொடங்கு",sR:"UAE.",lB:"உள்நுழை",rB:"பதிவு",rem:"நினைவு",fg:"மறந்ததா?",sec:"🛡️ பாதுகாப்பான",ft:"RealtyInvestPro"},
     {code:"KN",label:"ಕನ್ನಡ",hL:"ಸ್ವಾಗತ",sL:"ದುಬೈ.",hR:"ಆರಂಭ",sR:"UAE.",lB:"ಲಾಗಿನ್",rB:"ನೋಂದಣಿ",rem:"ನೆನಪಿಡಿ",fg:"ಮರೆತಿರಾ?",sec:"🛡️ ಸುರಕ್ಷಿತ",ft:"RealtyInvestPro"},
     {code:"TE",label:"తెలుగు",hL:"స్వాగతం",sL:"దుబాయ్.",hR:"ప్రారంభం",sR:"UAE.",lB:"లాగిన్",rB:"నమోదు",rem:"గుర్తు",fg:"మర్చిపోయారా?",sec:"🛡️ సురక్షితం",ft:"RealtyInvestPro"},
     {code:"GU",label:"ગુજરાતી",hL:"સ્વાગત",sL:"દુબઈ.",hR:"શરૂઆત",sR:"UAE.",lB:"લોગિન",rB:"રજિસ્ટર",rem:"યાદ",fg:"ભૂલી ગયા?",sec:"🛡️ સુરક્ષિત",ft:"RealtyInvestPro"},
-    {code:"PA",label:"ਪੰਜਾਬੀ",hL:"ਸੁਆਗਤ",sL:"ਦુਬਈ.",hR:"ਸ਼ੁਰੂਆਤ",sR:"UAE.",lB:"ਲੌਗਇਨ",rB:"ਰਜਿਸਟਰ",rem:"ਯਾਦ",fg:"ਭੁੱਲ ਗਏ?",sec:"🛡️ ਸੁਰੱਖਿਅਤ",ft:"RealtyInvestPro"},
+    {code:"PA",label:"ਪੰਜਾਬੀ",hL:"ਸੁਆਗਤ",sL:"ਦੁਬਈ.",hR:"ਸ਼ੁਰੂਆਤ",sR:"UAE.",lB:"ਲੌਗਇਨ",rB:"ਰਜਿਸਟਰ",rem:"ਯਾਦ",fg:"ਭੁੱਲ ਗਏ?",sec:"🛡️ ਸੁਰੱਖਿਅਤ",ft:"RealtyInvestPro"},
     {code:"UR",label:"اردو",hL:"خوش آمدید",sL:"دبئی.",hR:"شروع",sR:"UAE.",lB:"لاگ ان",rB:"رجسٹر",rem:"یاد",fg:"بھول گئے؟",sec:"🛡️ محفوظ",ft:"RealtyInvestPro"}
   ];
-  const HD_COPY = {
-    EN:{w:"Welcome to RealtyInvestPro",s:"12 languages.",hdr:"Select Topic",utr:"Submit amount & UTR in Wallet.",wd:"2–4 hours settlement.",cert:"Valid till 31-12-2045.",plan:"11 UAE plans live.",team:"Share ?ref= link."},
-    HI:{w:"RealtyInvestPro में स्वागत है",s:"12 भाषाएं।",hdr:"विकल्प चुनें",utr:"Wallet में UTR भरें।",wd:"2–4 घंटे में निकासी।",cert:"31-12-2045 तक वैध।",plan:"11 UAE प्लान।",team:"?ref= लिंक साझा करें।"},
-    HING:{w:"RealtyInvestPro mein swagat",s:"12 bhasha.",hdr:"Option Chunein",utr:"Wallet mein UTR daalein.",wd:"2–4 hours.",cert:"31-12-2045.",plan:"11 UAE plans.",team:"?ref= share karein."},
-    AR:{w:"مرحباً",s:"12 لغة.",hdr:"الموضوع",utr:"أدخل UTR.",wd:"2–4 ساعات.",cert:"2045.",plan:"11 خطة.",team:"رابط ?ref=."},
-    BN:{w:"স্বাগতম",s:"১২ ভাষা।",hdr:"বিষয়",utr:"UTR দিন।",wd:"২–৪ ঘণ্টা।",cert:"২০৪৫।",plan:"১১ প্ল্যান।",team:"?ref= শেয়ার।"},
-    MR:{w:"स्वागत",s:"१२ भाषा.",hdr:"विषय",utr:"UTR टाका.",wd:"२–४ तास.",cert:"२०४५.",plan:"११ प्लॅन.",team:"?ref= शेअर."},
-    TA:{w:"வருக",s:"12 மொழி.",hdr:"தலைப்பு",utr:"UTR.",wd:"2–4 மணி.",cert:"2045.",plan:"11.",team:"?ref=."},
-    KN:{w:"ಸ್ವಾಗತ",s:"12 ಭಾಷೆ.",hdr:"ವಿಷಯ",utr:"UTR.",wd:"2–4 ಗಂಟೆ.",cert:"2045.",plan:"11.",team:"?ref=."},
-    TE:{w:"స్వాగతం",s:"12 భాష.",hdr:"అంశం",utr:"UTR.",wd:"2–4 గంటలు.",cert:"2045.",plan:"11.",team:"?ref=."},
-    GU:{w:"સ્વાગત",s:"૧૨ ભાષા.",hdr:"વિષય",utr:"UTR.",wd:"૨–૪ કલાક.",cert:"૨૦૪૫.",plan:"૧૧.",team:"?ref=."},
-    PA:{w:"ਸੁਆਗਤ",s:"12 ਭਾਸ਼ਾ.",hdr:"ਵਿਸ਼ਾ",utr:"UTR.",wd:"2–4 ਘੰਟੇ.",cert:"2045.",plan:"11.",team:"?ref=."},
-    UR:{w:"خوش آمدید",s:"12 زبان.",hdr:"موضوع",utr:"UTR.",wd:"2–4 گھنٹے.",cert:"2045.",plan:"11.",team:"?ref=."}
-  };
+
+  let activeLang = localStorage.getItem("rip_lang") || "EN";
+  let authMode = localStorage.getItem("rip_registered_once") === "1" ? "login" : "register";
+
+  function toast(m) {
+    toastBox.textContent = m; toastBox.classList.add("show");
+    clearTimeout(window._t); window._t = setTimeout(() => toastBox.classList.remove("show"), 3500);
+  }
+  function captureRefFromUrl() {
+    const q = new URLSearchParams(location.search).get("ref");
+    if (q && q.trim()) { localStorage.setItem("rip_pending_ref", q.trim().toUpperCase()); authMode = "register"; }
+    const s = localStorage.getItem("rip_pending_ref") || "";
+    if (s && document.getElementById("regRef")) regRef.value = s;
+  }
+  function toggleLangMenu() { langMenu.classList.toggle("open"); }
+  function renderLangMenu() {
+    langMenu.innerHTML = LANGS.map(l => `<button class="${l.code === activeLang ? 'active' : ''}" onclick="setLang('${l.code}')">${l.code} • ${l.label}</button>`).join("");
+  }
+  function setLang(c) {
+    activeLang = c; localStorage.setItem("rip_lang", c);
+    langBtn.textContent = `🌐 ${c} ▾`; langMenu.classList.remove("open");
+    renderLangMenu(); applyAuthCopy();
+  }
+  function applyAuthCopy() {
+    const l = LANGS.find(x => x.code === activeLang) || LANGS[0], isL = authMode === "login";
+    authHeading.innerHTML = isL ? l.hL : l.hR;
+    authSub.textContent = isL ? l.sL : l.sR;
+    btnLogin.textContent = l.lB; btnRegister.textContent = l.rB;
+    lblRemember.textContent = l.rem; lblForgot.textContent = l.fg;
+    lblSecure.textContent = l.sec; lblFooter.textContent = l.ft;
+  }
+  function switchAuthTab(m) {
+    authMode = m; const isL = m === "login";
+    tabLogin.classList.toggle("active", isL); tabRegister.classList.toggle("active", !isL);
+    loginForm.style.display = isL ? "block" : "none";
+    registerForm.style.display = isL ? "none" : "block";
+    applyAuthCopy();
+  }
+  function openForgotModal() {
+    ripModalTitle.textContent = "Forgot Password";
+    ripModalBody.textContent = "Enter registered email & new password.";
+    ripModalExtra.innerHTML = `<input id="fpEmail" placeholder="Registered Email" /><input id="fpPass" type="password" placeholder="New Password" /><button class="btn-gold" onclick="resetPass()">Update Password</button>`;
+    ripModal.classList.add("open");
+  }
+  async function resetPass() {
+    const email = fpEmail.value.trim().toLowerCase(), pw = fpPass.value.trim();
+    if (!email || !pw) return toast("Fill email & new password.");
+    const { data } = await sb.from("members").update({ password_plain: pw }).eq("email", email).select().single();
+    if (!data) return toast("Email not found.");
+    ripModal.classList.remove("open"); toast("Password updated!");
+  }
+  async function handleRegister() {
+    const full_name = regName.value.trim(), mobile = regMobile.value.trim(), email = regEmail.value.trim().toLowerCase();
+    const password_plain = regPass.value.trim(), cPass = regPass2.value.trim();
+    const referred_by = (regRef.value.trim() || localStorage.getItem("rip_pending_ref") || "").toUpperCase() || null;
+    if (!full_name || !mobile || !email || !password_plain) return toast("All fields required.");
+    if (cPass && password_plain !== cPass) return toast("Passwords do not match.");
+    btnRegister.disabled = true;
+    const { data: ex } = await sb.from("members").select("id").or(`email.eq.${email},mobile.eq.${mobile}`).limit(1);
+    if (ex && ex.length) { btnRegister.disabled = false; return toast("Already registered."); }
+    const { data, error } = await sb.from("members").insert([{
+      full_name, mobile, email, password_plain,
+      referral_code: "RIP" + Math.floor(100000 + Math.random() * 900000),
+      referred_by, recharge_balance: 0, earning_balance: 0,
+      total_invested: 0, total_recharge_approved: 0, level: "None", account_status: "active"
+    }]).select().single();
+    btnRegister.disabled = false;
+    if (error) return toast(error.message);
+    localStorage.setItem("rip_member_id", data.id);
+    localStorage.setItem("rip_registered_once", "1");
+    localStorage.removeItem("rip_pending_ref");
+    toast("Registration successful! Ready for Home.");
+  }
+  async function handleLogin() {
+    const id = loginId.value.trim().toLowerCase(), pw = loginPass.value.trim();
+    if (!id || !pw) return toast("Enter mobile/email & password.");
+    btnLogin.disabled = true;
+    const { data } = await sb.from("members").select("*").or(`email.eq.${id},mobile.eq.${id}`).eq("password_plain", pw).single();
+    btnLogin.disabled = false;
+    if (!data) return toast("Invalid login.");
+    if (data.account_status === "banned") return toast("Account banned.");
+    localStorage.setItem("rip_member_id", data.id);
+    localStorage.setItem("rip_registered_once", "1");
+    toast("Login successful! Welcome " + (data.full_name || "Member"));
+  }
+
+  captureRefFromUrl(); renderLangMenu(); setLang(activeLang); switchAuthTab(authMode);
+</script>
+</body>
+</html>
+<style>
+  .rip-shell{display:none;min-height:100dvh;padding-bottom:84px;background:radial-gradient(circle at 50% 0%,#0d4732 0%,#031912 45%,#02110c 100%)}
+  .rip-shell.active{display:block}
+  .rip-live-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 12px;background:#05261b;border-bottom:1px solid rgba(244,207,106,.45);font-size:10.5px;font-weight:700}
+  .rip-live-left{display:flex;align-items:center;gap:6px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rip-live-dot{width:7px;height:7px;border-radius:50%;background:#20e07d;flex-shrink:0}
+  .rip-live-amt{color:#f4cf6a;font-weight:900}
+  .rip-live-utr{color:#9ad6b7;font-size:9.5px;font-weight:800;white-space:nowrap}
+  .rip-top{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:rgba(2,18,13,.95);border-bottom:1px solid rgba(244,207,106,.35)}
+  .rip-top-r{display:flex;align-items:center;gap:7px;position:relative}
+  .rip-pill{position:relative;border:1px solid rgba(244,207,106,.55);background:#051d15;color:#f5fbf8;border-radius:999px;height:34px;padding:0 11px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+  .rip-badge{position:absolute;top:-5px;right:-4px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:#ff4d5e;color:#fff;font-size:10px;font-weight:900;display:grid;place-items:center}
+  .rip-av{width:22px;height:22px;border-radius:50%;background:#20e07d;color:#02140e;display:grid;place-items:center;font-weight:900;font-size:11px}
+  .rip-dd{position:absolute;right:0;top:42px;width:210px;display:none;flex-direction:column;gap:3px;background:#052219;border:1.5px solid #f4cf6a;border-radius:14px;padding:6px;z-index:70}
+  .rip-dd.open{display:flex}
+  .rip-dd button{background:none;border:0;color:#f5fbf8;text-align:left;padding:9px 10px;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer}
+  .rip-hero{padding:20px 14px 24px;border-bottom:1.5px solid rgba(244,207,106,.45);background:linear-gradient(90deg,rgba(2,18,13,.93),rgba(2,18,13,.55)),url("https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1280&q=90") center/cover}
+  .rip-hero h1{margin:0;font-size:29px;line-height:1.08;font-weight:900}.rip-hero h1 span{color:#f4cf6a}
+  .rip-hero p{margin:8px 0 13px;font-size:12.5px;color:#e5f3ec;max-width:270px}
+  .rip-cta{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:linear-gradient(135deg,#f4cf6a,#c79325);color:#03150f;border:0;border-radius:999px;padding:10px 16px;font-weight:900;font-size:12.5px;cursor:pointer}
+  .rip-pad{padding:10px 12px 18px;display:flex;flex-direction:column;gap:10px}
+  .rip-pulse{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .rip-pulse-card{background:#041812;border:1px solid rgba(244,207,106,.42);border-radius:12px;padding:8px 6px;text-align:center}
+  .rip-pulse-card span{display:block;font-size:9px;color:#9ad6b7}.rip-pulse-card b{display:block;font-size:11.5px;color:#f4cf6a;margin-top:2px}
+  .rip-corridors,.rip-auth-strip{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+  .rip-corr-chip{border:1px solid rgba(244,207,106,.5);background:#05261b;color:#e8f5ef;border-radius:999px;padding:6px 11px;font-size:10.5px;font-weight:800;white-space:nowrap;cursor:pointer}
+  .rip-auth-strip{padding:7px 10px;background:#031912;border:1px solid rgba(244,207,106,.35);border-radius:12px;font-size:9.5px;font-weight:800;color:#f4cf6a}
+  .rip-overview{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;border-radius:18px;background:#062b1f;border:1.5px solid #f4cf6a}
+  .rip-ring{position:relative;width:62px;height:62px;border-radius:50%;background:conic-gradient(#20e07d 0 300deg,rgba(244,207,106,.25) 300deg 360deg);display:grid;place-items:center;flex-shrink:0}
+  .rip-ring::after{content:attr(data-init);width:50px;height:50px;border-radius:50%;background:#041e15;border:2px solid #f4cf6a;display:grid;place-items:center;font-weight:900;font-size:20px;color:#fff}
+  .rip-chk{position:absolute;right:-1px;bottom:-1px;width:19px;height:19px;border-radius:50%;background:#20e07d;color:#03150f;font-size:11px;font-weight:900;display:grid;place-items:center}
+  .rip-bal{font-size:24px;font-weight:900;margin:2px 0}
+  .rip-ret{display:inline-block;background:rgba(32,224,125,.18);border:1px solid rgba(32,224,125,.5);color:#7bf5b6;border-radius:999px;padding:3px 9px;font-size:10.5px;font-weight:800}
+  .rip-qgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+  .rip-qbtn{background:#eef6f2;color:#06231a;border:1.5px solid #f4cf6a;border-radius:14px;padding:9px 4px;text-align:center;font-size:10.5px;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px}
+  .rip-qarr{width:20px;height:20px;border-radius:50%;background:#12a85b;color:#fff;font-size:11px;display:grid;place-items:center}
+</style>
+
+<div id="appShell" class="rip-shell">
+  <div class="rip-live-top" aria-live="polite">
+    <div class="rip-live-left"><span class="rip-live-dot"></span><span id="ripLiveText">R***l D***y • <span class="rip-live-amt">₹14,850</span> • Bank</span></div>
+    <span class="rip-live-utr" id="ripLiveUtr">UTR •••••4821</span>
+  </div>
+  <header class="rip-top">
+    <div class="rip-brand" onclick="ripTab('home')">
+      <div class="logo-mark" style="width:38px;height:38px">🏛️</div>
+      <div><div class="b-title">RealtyInvest<span>Pro</span>™</div><div class="b-sub">REAL ESTATE WEALTH</div></div>
+    </div>
+    <div class="rip-top-r">
+      <button class="rip-pill" onclick="ripOpenNotifs()">🔔<span class="rip-badge" id="ripBadge">3</span></button>
+      <button class="rip-pill" onclick="ripToggleDD()"><span class="rip-av" id="ripAv">A</span><span id="ripTopName">Member</span> ▾</button>
+      <div class="rip-dd" id="ripDD">
+        <button onclick="ripTab('invest');ripToggleDD()">📈 Plans</button>
+        <button onclick="ripTab('team');ripToggleDD()">👥 Team</button>
+        <button onclick="ripTab('wallet');ripToggleDD()">💳 Wallet</button>
+        <button onclick="ripTab('account');ripToggleDD()">👤 Account</button>
+        <button onclick="ripScrollTo('ripCertSection');ripToggleDD()">📜 Certificates</button>
+        <button onclick="ripOpenChat();ripToggleDD()">💬 Help Desk</button>
+        <button onclick="ripLogout()" style="color:#ff7b88">🚪 Logout</button>
+      </div>
+    </div>
+  </header>
+  <section id="rip-home">
+    <div class="rip-hero">
+      <h1>Invest Smart.<br><span>Grow Global.</span></h1>
+      <p>Premium Real Estate Investment from Dubai & Worldwide</p>
+      <button class="rip-cta" onclick="ripTab('invest')">Explore Plans →</button>
+    </div>
+    <div class="rip-pad">
+      <div class="rip-pulse">
+        <div class="rip-pulse-card"><span>YIELD</span><b>Up to 18%</b></div>
+        <div class="rip-pulse-card"><span>ESCROW</span><b>Verified</b></div>
+        <div class="rip-pulse-card"><span>PLANS</span><b>11 UAE</b></div>
+      </div>
+      <div class="rip-corridors">
+        <button class="rip-corr-chip" onclick="jumpCorridor('ALL')">All</button>
+        <button class="rip-corr-chip" onclick="jumpCorridor('Silver')">Silver (₹500–₹900)</button>
+        <button class="rip-corr-chip" onclick="jumpCorridor('Gold')">Gold (₹1,151–₹2,451)</button>
+        <button class="rip-corr-chip" onclick="jumpCorridor('Crown')">Crown (₹2,451+)</button>
+      </div>
+      <div class="rip-auth-strip">DET • NER • FTA • CORP TAX • CUSTOMS • DMCC • DIFC • ISO-27001</div>
+      <div class="rip-overview">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="rip-ring" id="ripRing" data-init="A"><span class="rip-chk">✓</span></div>
+          <div>
+            <div style="font-size:12px">Overview <span style="cursor:pointer" onclick="ripToggleMask()">👁</span></div>
+            <div class="rip-bal" id="ripBalance">₹0.00</div>
+            <div class="rip-ret" id="ripReturns">+₹0.00 ↑</div>
+          </div>
+        </div>
+        <span class="rip-ver" id="ripTierBadge">👑 Member</span>
+      </div>
+      <div class="rip-qgrid">
+        <button class="rip-qbtn" onclick="ripTab('invest')">📈 Invest<span class="rip-qarr">→</span></button>
+        <button class="rip-qbtn" onclick="ripTab('wallet');wlSwitch('wd')">👛 Withdraw<span class="rip-qarr">→</span></button>
+        <button class="rip-qbtn" onclick="ripTab('team')">👥 Team<span class="rip-qarr">→</span></button>
+        <button class="rip-qbtn" onclick="ripOpenChat()">💬 Desk<span class="rip-qarr">→</span></button>
+      </div>
+<style>
+  .rip-g2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .rip-box{border-radius:16px;padding:11px;border:1.5px solid #f4cf6a;background:#052219}
+  .rip-box-w{background:#eef6f2;color:#072219}
+  .rip-btn-g{flex:1;background:#20e07d;color:#02130d;border:0;border-radius:10px;padding:8px 6px;font-size:11px;font-weight:900;cursor:pointer}
+  .rip-btn-o{flex:1;background:#fff;color:#072219;border:1.5px solid #16a35a;border-radius:10px;padding:8px 6px;font-size:11px;font-weight:800;cursor:pointer}
+  .rip-sec-bar,.rip-banner{display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:15px;padding:9px 11px;font-size:10px;font-weight:800;border:1.5px solid #f4cf6a}
+  .rip-sec-bar{background:#eef6f2;color:#072219}.rip-banner{background:#073323}
+  .rip-seg{display:grid;grid-template-columns:1fr 1fr;border-radius:999px;overflow:hidden;border:1.5px solid #f4cf6a;background:#041c14}
+  .rip-seg button{padding:11px;border:0;background:transparent;color:#f5fbf8;font-weight:900;font-size:13px;cursor:pointer}
+  .rip-seg button.active{background:linear-gradient(135deg,#f4cf6a,#c79325);color:#03150f}
+  .rip-cert-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .rip-cert{background:#052219;border:1.5px solid #f4cf6a;border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:6px}
+  .rip-cert-top{display:flex;justify-content:space-between;align-items:center;gap:6px}
+  .rip-cert-logo-img{height:34px;max-width:116px;object-fit:contain;background:#fff;border-radius:9px;padding:3px 6px;display:block}
+  .rip-emblem-pill{display:inline-flex;align-items:center;background:#fff;color:#052119;border-radius:9px;padding:4px 7px;font-size:9.5px;font-weight:900}
+  .rip-ver{background:rgba(32,224,125,.2);border:1px solid #20e07d;color:#84f7bc;border-radius:999px;padding:2px 7px;font-size:9.5px;font-weight:800;white-space:nowrap}
+  .rip-cert-btn{margin-top:auto;width:100%;background:#041812;color:#f4cf6a;border:1.5px solid #f4cf6a;border-radius:10px;padding:7px 6px;font-size:10.5px;font-weight:800;cursor:pointer}
+  .rip-wd-list{display:flex;flex-direction:column;gap:6px}
+  .rip-wd-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:#031912;border:1px solid rgba(244,207,106,.28);font-size:11px}
+  .rip-wd-row.hot{border-color:#20e07d}
+  .rip-info-card{background:#eef6f2;color:#072219;border:1.5px solid #f4cf6a;border-radius:16px;padding:13px}
+  .rip-info-card h3{margin:0 0 6px;font-size:15px;font-weight:900}.rip-info-card p{margin:0;font-size:12px;line-height:1.55;color:#234136}
+  .rip-cert-view{display:none;position:fixed;inset:0;z-index:150;background:#031912;overflow-y:auto;padding:14px 14px 32px}.rip-cert-view.open{display:block}
+  .cert-frame{background:#052219;border:2px solid #f4cf6a;border-radius:18px;padding:12px;margin:12px 0}
+  .cert-stage{width:100%;min-height:220px;border-radius:12px;overflow:hidden;background:#fff}
+  .cert-full-img{display:none;width:100%;height:auto}.cert-full-img.active{display:block}
+  .cert-meta-bar,.cert-extra-card{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px;margin-top:10px;background:#031912;border:1px solid rgba(244,207,106,.45);border-radius:12px;font-size:11px}
+  .cert-extra-card{display:block}
+</style>
+
+      <div class="rip-g2">
+        <div class="rip-box">
+          <div>👥 Team</div>
+          <div style="font-size:22px;font-weight:900" id="ripTeamCount">0</div>
+          <button class="rip-cta" style="padding:4px 8px;font-size:9.5px;margin-top:6px" onclick="ripCopyRef()">Copy</button>
+        </div>
+        <div class="rip-box rip-box-w">
+          <div>👛 Wallet</div>
+          <div style="font-size:21px;font-weight:900" id="ripWalletBal">₹0.00</div>
+          <div style="display:flex;gap:6px;margin-top:6px">
+            <button class="rip-btn-g" onclick="ripTab('wallet');wlSwitch('add')">+ Add</button>
+            <button class="rip-btn-o" onclick="ripTab('wallet');wlSwitch('wd')">Withdraw</button>
+          </div>
+        </div>
+      </div>
+      <div class="rip-sec-bar"><b>🛡 100% Secure Platform</b><span>SSL • UAE</span></div>
+      <div id="ripCertSection" class="rip-seg">
+        <button class="active" id="segUAE" onclick="ripSwitchCert('UAE')">🏢 UAE</button>
+        <button id="segGlobal" onclick="ripSwitchCert('GLOBAL')">🌐 Global</button>
+      </div>
+      <div class="rip-cert-grid" id="ripCertGrid"></div>
+      <div class="rip-banner">
+        <div><b>Partner Desk</b><br><span style="font-size:10px">Guided 12-Language Support</span></div>
+        <button class="rip-cta" style="padding:8px 12px;font-size:11px" onclick="ripOpenChat()">Help Desk →</button>
+      </div>
+      <div class="rip-box">
+        <b style="color:#f4cf6a">Recent Withdrawals</b>
+        <div class="rip-wd-list" id="ripRecentWdList" style="margin-top:8px"></div>
+      </div>
+      <div class="rip-info-card">
+        <h3>About RealtyInvestPro</h3>
+        <p>Verified UAE real estate wealth platform with transparent settlement.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="rip-cert-view" id="ripCertView">
+  <div style="max-width:410px;margin:0 auto">
+    <button class="rip-pill" onclick="ripCertView.classList.remove('open')">← Back</button>
+    <div class="cert-frame">
+      <div id="certAuthLbl" style="font-size:9.5px;color:#f4cf6a"></div>
+      <div id="certTitleLbl" style="font-size:15px;font-weight:900"></div>
+      <div class="cert-stage" id="certStage" style="margin-top:8px"></div>
+      <div class="cert-meta-bar"><b id="certRegLbl"></b><span id="certExpLbl"></span></div>
+    </div>
+    <a id="certPortalBtn" href="#" target="_blank" rel="noopener" class="btn-gold" style="display:block;text-align:center;text-decoration:none">Verify Portal ↗</a>
+    <div class="cert-extra-card">Record ID: <b id="certAuditLbl">—</b></div>
+  </div>
+</div>
+<script>
   const CERTS = {
     UAE:[
-      {key:"UAE_0",logoUrl:"https://i.ibb.co/nqnhV4nT/file-00000000c248920880f1037eb49787f0.png",certUrl:"https://i.ibb.co/LDKJm99j/1798789976705.png",title:"Dubai DET",auth:"DET",reg:"1023456",exp:"31-12-2045",auditId:"RIP-UAE-01",url:"https://www.investindubai.gov.ae"},
-      {key:"UAE_1",logoUrl:"https://i.ibb.co/W4ZTvm6m/file-000000003be092088d6b40927f5ab493.png",certUrl:"https://i.ibb.co/Lhc0JnSL/1798790008879.png",title:"UAE NER",auth:"Ministry of Economy",reg:"CN-1234567",exp:"31-12-2045",auditId:"RIP-UAE-02",url:"https://ner.economy.ae"},
-      {key:"UAE_2",logoUrl:"https://i.ibb.co/p60j7b17/file-00000000d3949208aab9b97726056de2.png",certUrl:"https://i.ibb.co/v4rNZ9rQ/1798790029823.png",title:"FTA UAE",auth:"Federal Tax Authority",reg:"100123456789001",exp:"31-12-2045",auditId:"RIP-UAE-03",url:"https://tax.gov.ae"},
-      {key:"UAE_3",logoUrl:"https://i.ibb.co/F46rVs1g/file-0000000015f092089c0eec559cac0294.png",certUrl:"https://i.ibb.co/6zSG2sv/1798790066345.png",title:"Corp Tax",auth:"UAE Tax Registry",reg:"CT-1234567",exp:"31-12-2045",auditId:"RIP-UAE-04",url:"https://tax.gov.ae"},
-      {key:"UAE_4",logoUrl:"https://i.ibb.co/rRs1BHvQ/file-00000000c3489208a7c491ed3ad6d874.png",certUrl:"https://i.ibb.co/GzSsx1f/1798790100282.png",title:"Dubai Customs",auth:"Dubai Customs",reg:"987654",exp:"31-12-2045",auditId:"RIP-UAE-05",url:"https://www.dubaicustoms.gov.ae"},
-      {key:"UAE_5",logoUrl:"https://i.ibb.co/dsGxkHQk/file-00000000c8bc920885e9b0d973e2952e.png",certUrl:"https://i.ibb.co/why0Jz02/1798790122695.png",title:"DMCC",auth:"DMCC Free Zone",reg:"DMCC-12345",exp:"31-12-2045",auditId:"RIP-UAE-06",url:"https://www.dmcc.ae"}
+      {key:"UAE_0",code:"DET",logoUrl:"https://i.ibb.co/nqnhV4nT/file-00000000c248920880f1037eb49787f0.png",certUrl:"https://i.ibb.co/LDKJm99j/1798789976705.png",label:"DET",title:"Dubai DET",auth:"DET",reg:"1023456",exp:"31-12-2045",auditId:"RIP-UAE-01",url:"https://www.investindubai.gov.ae"},
+      {key:"UAE_1",code:"NER",logoUrl:"https://i.ibb.co/W4ZTvm6m/file-000000003be092088d6b40927f5ab493.png",certUrl:"https://i.ibb.co/Lhc0JnSL/1798790008879.png",label:"NER",title:"UAE NER",auth:"Ministry of Economy",reg:"CN-1234567",exp:"31-12-2045",auditId:"RIP-UAE-02",url:"https://ner.economy.ae"},
+      {key:"UAE_2",code:"FTA",logoUrl:"https://i.ibb.co/p60j7b17/file-00000000d3949208aab9b97726056de2.png",certUrl:"https://i.ibb.co/v4rNZ9rQ/1798790029823.png",label:"FTA",title:"FTA UAE",auth:"Federal Tax Authority",reg:"100123456789001",exp:"31-12-2045",auditId:"RIP-UAE-03",url:"https://tax.gov.ae"},
+      {key:"UAE_3",code:"CT",logoUrl:"https://i.ibb.co/F46rVs1g/file-0000000015f092089c0eec559cac0294.png",certUrl:"https://i.ibb.co/6zSG2sv/1798790066345.png",label:"CT",title:"Corp Tax",auth:"UAE Tax Registry",reg:"CT-1234567",exp:"31-12-2045",auditId:"RIP-UAE-04",url:"https://tax.gov.ae"},
+      {key:"UAE_4",code:"CST",logoUrl:"https://i.ibb.co/rRs1BHvQ/file-00000000c3489208a7c491ed3ad6d874.png",certUrl:"https://i.ibb.co/GzSsx1f/1798790100282.png",label:"CUSTOMS",title:"Dubai Customs",auth:"Dubai Customs",reg:"987654",exp:"31-12-2045",auditId:"RIP-UAE-05",url:"https://www.dubaicustoms.gov.ae"},
+      {key:"UAE_5",code:"DMCC",logoUrl:"https://i.ibb.co/dsGxkHQk/file-00000000c8bc920885e9b0d973e2952e.png",certUrl:"https://i.ibb.co/why0Jz02/1798790122695.png",label:"DMCC",title:"DMCC",auth:"DMCC Free Zone",reg:"DMCC-12345",exp:"31-12-2045",auditId:"RIP-UAE-06",url:"https://www.dmcc.ae"}
     ],
     GLOBAL:[
-      {key:"GLB_0",logoUrl:"",certUrl:"https://i.ibb.co/zHZZYhWh/1798790142983.png",title:"Global Reg",auth:"DIFC",reg:"GLB-90412",exp:"31-12-2045",auditId:"RIP-GLB-01",url:"https://www.difc.ae"},
-      {key:"GLB_1",logoUrl:"",certUrl:"https://i.ibb.co/3mzsGDHH/1798790156265.png",title:"Custody Audit",auth:"ISO Desk",reg:"ISO-27001",exp:"31-12-2045",auditId:"RIP-GLB-02",url:"https://www.iso.org"}
+      {key:"GLB_0",code:"DIFC",logoUrl:"",certUrl:"https://i.ibb.co/zHZZYhWh/1798790142983.png",label:"DIFC",title:"Global Reg",auth:"DIFC",reg:"GLB-90412",exp:"31-12-2045",auditId:"RIP-GLB-01",url:"https://www.difc.ae"},
+      {key:"GLB_1",code:"ISO",logoUrl:"",certUrl:"https://i.ibb.co/3mzsGDHH/1798790156265.png",label:"ISO-27001",title:"Custody Audit",auth:"ISO Desk",reg:"ISO-27001",exp:"31-12-2045",auditId:"RIP-GLB-02",url:"https://www.iso.org"}
     ]
   };
-  const IMG_FB = "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80";
-  const PLANS = [
-    {id:1,tier:"Silver",map:"AJMAN",name:"Ajman One Phase 2",loc:"Ajman",aed:"AED 316K",handover:"Q4 2026",price:500,daily:300,days:7,total:2100,img:"https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=900&q=80"},
-    {id:2,tier:"Silver",map:"DIP",name:"Verdana Residence",loc:"Dubai",aed:"AED 379K",handover:"Q1 2026",price:700,daily:500,days:7,total:3500,img:"https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80"},
-    {id:3,tier:"Silver",map:"JLT",name:"Golf Views Seven City",loc:"Dubai",aed:"AED 460K",handover:"Q4 2026",price:900,daily:730,days:7,total:5110,img:"https://images.unsplash.com/photo-1582407947304-fd86f028f716?auto=format&fit=crop&w=900&q=80"},
-    {id:4,tier:"Gold",map:"STUDIO",name:"Ghaff Land Residence",loc:"Dubai",aed:"AED 590K",handover:"Q2 2026",price:1151,daily:900,days:10,total:9000,img:"https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=900&q=80"},
-    {id:5,tier:"Gold",map:"JVC",name:"Elitz by Danube 1",loc:"Dubai",aed:"AED 650K",handover:"Q4 2026",price:1551,daily:1400,days:10,total:14000,img:"https://images.unsplash.com/photo-1574362848149-11496d93a7c7?auto=format&fit=crop&w=900&q=80"},
-    {id:6,tier:"Gold",map:"BUS BAY",name:"Binghatti Skyrise Tower A",loc:"Dubai",aed:"AED 1.25M",handover:"Q4 2026",price:2100,daily:1951,days:10,total:19510,img:"https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=900&q=80"},
-    {id:7,tier:"Crown",map:"YAS",name:"Vista Del Mar",loc:"Abu Dhabi",aed:"AED 1.23M",handover:"Q4 2026",price:2551,daily:2151,days:14,total:30114,img:"https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80"},
-    {id:8,tier:"Crown",map:"HABTOOR",name:"Al Habtoor Tower",loc:"Dubai",aed:"AED 1.84M",handover:"Q4 2026",price:3100,daily:2751,days:15,total:41265,img:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80"},
-    {id:9,tier:"Crown",map:"SHARJAH",name:"Sharjah Garden City Villas",loc:"Sharjah",aed:"AED 2.0M",handover:"Q4 2026",price:3551,daily:3351,days:15,total:50265,img:"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80"},
-    {id:10,tier:"Crown",map:"DOWNTOWN",name:"Baccarat Hotel & Residences",loc:"Dubai",aed:"AED 18M",handover:"Q4 2026",price:4100,daily:4001,days:15,total:60015,img:"https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=80"},
-    {id:11,tier:"Crown",map:"PALM",name:"Palm Beach Towers 3",loc:"Dubai",aed:"AED Prime",handover:"Q4 2026",price:5100,daily:5151,days:15,total:77265,img:IMG_FB}
-  ];
   const WD_POOL=[{first:"Rahul",last:"Dubey",amt:14850},{first:"Aman",last:"Verma",amt:4620},{first:"Suresh",last:"Yadav",amt:19400},{first:"Priyanka",last:"Sharma",amt:8750},{first:"Vikash",last:"Tiwari",amt:6190}];
-  const WL_QRS=[{label:"QR 1",upi:"realtyinvestpro@upi",url:"https://ibb.co/FLTnS58q"},{label:"QR 2",upi:"rip.fastpay@upi",url:"https://ibb.co/FLTnS58q"},{label:"QR 3",upi:"rip.vipdesk@upi",url:"https://ibb.co/FLTnS58q"}];
-  let activeLang=localStorage.getItem("rip_lang")||"EN",hdLang=activeLang,authMode=localStorage.getItem("rip_registered_once")==="1"?"login":"register",member=null,masked=false,wdCursor=0,recentWd=[],activeTier="ALL",teamRows=[],teamFilter="ALL",wlFilter="ALL";
-  let wlHist=JSON.parse(localStorage.getItem("rip_wl_hist")||"[]"),wlActive=JSON.parse(localStorage.getItem("rip_wl_active")||"[]"),wlPayout=JSON.parse(localStorage.getItem("rip_wl_payout")||"null"),wlSecLeft=300,wlTimerId=null,wlBusy=false;
-  const fmt=n=>"₹"+Number(n||0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
-  function toast(m){toastBox.textContent=m;toastBox.classList.add("show");clearTimeout(window._t);window._t=setTimeout(()=>toastBox.classList.remove("show"),3500)}
-  function captureRefFromUrl(){const q=new URLSearchParams(location.search).get("ref");if(q&&q.trim()){localStorage.setItem("rip_pending_ref",q.trim().toUpperCase());authMode="register"}const s=localStorage.getItem("rip_pending_ref")||"";if(s&&document.getElementById("regRef"))regRef.value=s}
-  function mountAndPreloadCerts(){const all=[...CERTS.UAE,...CERTS.GLOBAL];certStage.innerHTML=all.map(c=>`<img id="img_${c.key}" src="${c.certUrl}" class="cert-full-img" referrerpolicy="no-referrer" />`).join("")}
-  function toggleLangMenu(){langMenu.classList.toggle("open")}
-  function setLang(c){activeLang=c;hdLang=c;localStorage.setItem("rip_lang",c);langBtn.textContent=`🌐 ${c} ▾`;langMenu.classList.remove("open");renderLangMenu();applyAuthCopy();renderHelpDesk()}
-  function renderLangMenu(){langMenu.innerHTML=LANGS.map(l=>`<button class="${l.code===activeLang?'active':''}" onclick="setLang('${l.code}')">${l.code} • ${l.label}</button>`).join("")}
-  function applyAuthCopy(){const l=LANGS.find(x=>x.code===activeLang)||LANGS[0],isL=authMode==="login";authHeading.innerHTML=isL?l.hL:l.hR;authSub.textContent=isL?l.sL:l.sR;btnLogin.textContent=l.lB;btnRegister.textContent=l.rB;lblRemember.textContent=l.rem;lblForgot.textContent=l.fg;lblSecure.textContent=l.sec;lblFooter.textContent=l.ft}
-  function switchAuthTab(m){authMode=m;const isL=m==="login";tabLogin.classList.toggle("active",isL);tabRegister.classList.toggle("active",!isL);loginForm.style.display=isL?"block":"none";registerForm.style.display=isL?"none":"block";applyAuthCopy()}
-  function openForgotModal(){ripModalTitle.textContent="Forgot Password";ripModalBody.textContent="Enter email & new password.";ripModalExtra.innerHTML=`<input id="fpEmail" placeholder="Email" /><input id="fpPass" type="password" placeholder="New Password" /><button class="btn-gold" onclick="resetPass()">Update</button>`;ripModal.classList.add("open")}
-  async function resetPass(){const{data}=await sb.from("members").update({password_plain:fpPass.value.trim()}).eq("email",fpEmail.value.trim().toLowerCase()).select().single();if(!data)return toast("Not found.");ripModal.classList.remove("open");toast("Updated.")}
-  async function handleRegister(){const full_name=regName.value.trim(),mobile=regMobile.value.trim(),email=regEmail.value.trim().toLowerCase(),password_plain=regPass.value.trim(),cPass=regPass2.value.trim(),referred_by=(regRef.value.trim()||localStorage.getItem("rip_pending_ref")||"").toUpperCase()||null;if(!full_name||!mobile||!email||!password_plain)return toast("Required.");if(cPass&&password_plain!==cPass)return toast("Mismatch.");const{data:ex}=await sb.from("members").select("id").or(`email.eq.${email},mobile.eq.${mobile}`).limit(1);if(ex?.length)return toast("Exists.");const{data,error}=await sb.from("members").insert([{full_name,mobile,email,password_plain,referral_code:"RIP"+Math.floor(1e5+Math.random()*9e5),referred_by,recharge_balance:0,earning_balance:0,total_invested:0,total_recharge_approved:0,level:"None",account_status:"active"}]).select().single();if(error)return toast(error.message);localStorage.removeItem("rip_pending_ref");enterApp(data)}
-  async function handleLogin(){const id=loginId.value.trim().toLowerCase(),pw=loginPass.value.trim();const{data}=await sb.from("members").select("*").or(`email.eq.${id},mobile.eq.${id}`).eq("password_plain",pw).single();if(!data)return toast("Invalid.");enterApp(data)}
-  async function enterApp(m){member=m;localStorage.setItem("rip_member_id",m.id);localStorage.setItem("rip_registered_once","1");document.getElementById("screen-auth").style.display="none";appShell.classList.add("active");ripNav.classList.add("show");ripSwitchCert("UAE");mountAndPreloadCerts();renderPlans();initWithdrawals();await refreshMember();await loadTeam();renderWallet()}
-  async function refreshMember(){const id=localStorage.getItem("rip_member_id");if(!id)return;const{data:m}=await sb.from("members").select("*").eq("id",id).maybeSingle();if(!m)return;member=m;const n=m.full_name||"Member",init=(n[0]||"A").toUpperCase(),rec=Number(m.recharge_balance||0),earn=Number(m.earning_balance||0),inv=Number(m.total_invested||0);ripAv.textContent=init;ripRing.dataset.init=init;ripTopName.textContent=n.split(" ")[0];ripBalance.textContent=masked?"₹••••••":fmt(rec+earn);ripWalletBal.textContent=masked?"₹••••••":fmt(rec);ripReturns.textContent=`+${fmt(earn)} ↑`;tmInviteUrl.textContent=inviteUrl();accNameLbl.textContent=n;accContactLbl.textContent=`${m.email} • ${m.mobile}`;accInvLbl.textContent="₹"+inv.toLocaleString("en-IN");accActLbl.textContent=wlActive.length;accTeamLbl.textContent=teamRows.length;accRefByLbl.textContent=m.referred_by||"Direct";accPayoutLbl.textContent=wlPayout?`${wlPayout.name} • ${maskAcct(wlPayout.bank)}`:"None"}
-  function ripSwitchCert(m){segUAE.classList.toggle("active",m==="UAE");segGlobal.classList.toggle("active",m==="GLOBAL");ripCertGrid.innerHTML=(CERTS[m]||CERTS.UAE).map((c,i)=>`<div class="rip-cert"><div class="rip-cert-top">${c.logoUrl?`<img src="${c.logoUrl}" class="rip-cert-logo-img" referrerpolicy="no-referrer" />`:`<b style="color:#f4cf6a">${c.title}</b>`}<span class="rip-ver">✓</span></div><b>${c.title}</b><button class="rip-cert-btn" onclick="ripOpenCert('${m}',${i})">View ↗</button></div>`).join("")}
+  let wdCursor=0,recentWd=[];
+  function maskWord(w){const s=String(w||"");return s.length<=2?(s[0]||"*")+"*":s[0]+"*".repeat(Math.min(4,s.length-2))+s[s.length-1]}
+  function mountAndPreloadCerts(){const all=[...CERTS.UAE,...CERTS.GLOBAL];certStage.innerHTML=all.map(c=>`<img id="img_${c.key}" src="${c.certUrl}" class="cert-full-img" fetchpriority="high" decoding="sync" referrerpolicy="no-referrer" />`).join("");all.forEach(c=>{if(c.logoUrl){const i=new Image();i.referrerPolicy="no-referrer";i.src=c.logoUrl}if(c.certUrl){const j=new Image();j.referrerPolicy="no-referrer";j.src=c.certUrl}})}
+  function certImgTag(c,cls){return c.logoUrl?`<img src="${c.logoUrl}" class="${cls}" referrerpolicy="no-referrer" />`:`<span class="rip-emblem-pill">${c.label}</span>`}
+  function ripSwitchCert(m){segUAE.classList.toggle("active",m==="UAE");segGlobal.classList.toggle("active",m==="GLOBAL");ripCertGrid.innerHTML=(CERTS[m]||CERTS.UAE).map((c,i)=>`<div class="rip-cert"><div class="rip-cert-top">${certImgTag(c,"rip-cert-logo-img")}<span class="rip-ver">✓</span></div><b>${c.title}</b><button class="rip-cert-btn" onclick="ripOpenCert('${m}',${i})">View ↗</button></div>`).join("")}
   function ripOpenCert(m,i){const c=(CERTS[m]||CERTS.UAE)[i];if(!c)return;certAuthLbl.textContent=c.auth;certTitleLbl.textContent=c.title;certRegLbl.textContent=c.reg;certExpLbl.textContent=c.exp;certAuditLbl.textContent=c.auditId;certPortalBtn.href=c.url;certStage.querySelectorAll(".cert-full-img").forEach(x=>x.classList.remove("active"));document.getElementById("img_"+c.key)?.classList.add("active");ripCertView.classList.add("open")}
+  function nextWithdrawalEntry(){const b=WD_POOL[wdCursor++%WD_POOL.length];return{name:`${maskWord(b.first)} ${maskWord(b.last)}`,amt:"₹"+b.amt.toLocaleString("en-IN"),mode:"Bank",utr:"UTR •••••"+Math.floor(1000+Math.random()*9000)}}
+  function initWithdrawals(){recentWd=Array.from({length:5},nextWithdrawalEntry);renderWithdrawals(true)}
+  function tickWithdrawals(){recentWd=[nextWithdrawalEntry(),...recentWd.slice(0,4)];renderWithdrawals(true)}
+  function renderWithdrawals(h){const t=recentWd[0];if(t){ripLiveText.innerHTML=`${t.name} • <span class="rip-live-amt">${t.amt}</span>`;ripLiveUtr.textContent=t.utr}if(ripRecentWdList)ripRecentWdList.innerHTML=recentWd.map((it,i)=>`<div class="rip-wd-row ${h&&i===0?'hot':''}"><span><b>${it.name}</b> • ${it.utr}</span><b>${it.amt}</b></div>`).join("")}
+  function ripToggleDD(){ripDD.classList.toggle("open")}
+  function ripScrollTo(id){document.getElementById(id)?.scrollIntoView({behavior:"smooth"})}
+  function ripToggleMask(){masked=!masked;refreshMember?.()}
+  function ripLogout(){localStorage.removeItem("rip_member_id");location.reload()}
+  mountAndPreloadCerts();ripSwitchCert("UAE");initWithdrawals();setInterval(tickWithdrawals,3000);
+</script>
+<style>
+  .inv-head{padding:14px 12px 8px;display:flex;justify-content:space-between;align-items:center}
+  .inv-head h2{margin:0;font-size:19px;font-weight:900;color:#f4cf6a}
+  .inv-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:0 12px 10px}
+  .inv-tab{border:1px solid rgba(244,207,106,.45);background:#041e15;color:#d6eae2;border-radius:999px;padding:8px 4px;font-size:11.5px;font-weight:800;cursor:pointer}
+  .inv-tab.active{background:linear-gradient(135deg,#f4cf6a,#c79325);color:#03150f;border-color:#f4cf6a}
+  .inv-list{display:flex;flex-direction:column;gap:12px;padding:0 12px 24px}
+  .inv-card{display:grid;grid-template-columns:1fr 30px;width:100%;background:#052219;border:1.5px solid #f4cf6a;border-radius:18px;overflow:hidden}
+  .inv-main{min-width:0}
+  .inv-img-wrap{position:relative;height:184px;background:#03160f;overflow:hidden}
+  .inv-img{width:100%;height:100%;object-fit:cover;display:block}
+  .inv-fb{position:absolute;inset:0;display:none;flex-direction:column;justify-content:space-between;padding:12px;background:radial-gradient(circle at 80% 20%,rgba(244,207,106,.22),transparent 55%),linear-gradient(160deg,#093b29,#031710)}
+  .inv-img-wrap.broken .inv-img{display:none}.inv-img-wrap.broken .inv-fb{display:flex}
+  .inv-tier{position:absolute;top:10px;left:10px;z-index:2;padding:4px 10px;border-radius:999px;font-size:10px;font-weight:900;text-transform:uppercase}
+  .tier-Silver{background:#cbd5e1;color:#0f172a}.tier-Gold{background:#f4cf6a;color:#03150f}.tier-Crown{background:#20e07d;color:#02140e}
+  .inv-dur{position:absolute;top:10px;right:10px;z-index:2;background:#02120d;border:1px solid #f4cf6a;color:#f4cf6a;padding:4px 9px;border-radius:999px;font-size:10px;font-weight:800}
+  .inv-proc{position:absolute;bottom:8px;left:10px;z-index:2;display:inline-flex;align-items:center;gap:5px;background:#02120d;border:1px solid #20e07d;color:#84f7bc;padding:4px 9px;border-radius:999px;font-size:9.5px;font-weight:800}
+  .inv-dot{width:6px;height:6px;border-radius:50%;background:#20e07d}
+  .inv-rail{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:10px 4px;background:#03160f;border-left:1px solid rgba(244,207,106,.45)}
+  .inv-rail-map,.inv-rail-work{writing-mode:vertical-rl;transform:rotate(180deg);font-size:8px;font-weight:900;color:#f4cf6a;white-space:nowrap}
+  .inv-rail-bar{width:3px;flex:1;margin:8px 0;background:linear-gradient(180deg,#20e07d,#f4cf6a,#20e07d);border-radius:999px}
+  .inv-body{padding:12px}.inv-title{font-size:15px;font-weight:900;margin:0;color:#fff}.inv-meta{font-size:10.5px;color:#b9d4c9;margin:3px 0 10px}
+  .inv-price-row{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:rgba(255,255,255,.06);border:1px solid rgba(244,207,106,.28);border-radius:12px;margin-bottom:8px}
+  .inv-price-row b{font-size:16px;color:#f4cf6a}
+  .inv-hl-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+  .inv-hl{border-radius:12px;padding:9px 8px;text-align:center}
+  .inv-hl-daily{background:rgba(32,224,125,.18);border:1.5px solid #20e07d}
+  .inv-hl-total{background:rgba(244,207,106,.18);border:1.5px solid #f4cf6a}
+  .inv-hl span{display:block;font-size:9.5px;font-weight:800;text-transform:uppercase}
+  .inv-hl-daily b{display:block;font-size:16px;color:#7bf5b6;margin-top:2px}
+  .inv-hl-total b{display:block;font-size:16px;color:#f4cf6a;margin-top:2px}
+</style>
+<section id="rip-invest" style="display:none;width:100%">
+  <div class="inv-head">
+    <div>
+      <h2>UAE Property Plans</h2>
+      <div style="font-size:11px;color:#b9d4c9">Silver ₹500–900 • Gold ₹1,151–2,451 • Crown ₹2,451+</div>
+    </div>
+    <span class="rip-ver" id="invCountBadge">11 Plans</span>
+  </div>
+  <div class="inv-tabs">
+    <button class="inv-tab active" data-tier="ALL" onclick="filterPlans('ALL')">All</button>
+    <button class="inv-tab" data-tier="Silver" onclick="filterPlans('Silver')">Silver</button>
+    <button class="inv-tab" data-tier="Gold" onclick="filterPlans('Gold')">Gold</button>
+    <button class="inv-tab" data-tier="Crown" onclick="filterPlans('Crown')">Crown</button>
+  </div>
+  <div class="inv-list" id="invPlansList"></div>
+</section>
+<script>
+  const PLANS = [
+    {id:1,tier:"Silver",map:"AJMAN",name:"Ajman One Phase 2",loc:"Al Rashidiya, Ajman",aed:"AED 316K",handover:"Q4 2026",price:500,daily:300,days:7,total:2100,crown:false,img:"https://images.unsplash.com/photo-1582407947304-fd86f028f716?auto=format&fit=crop&w=900&q=85"},
+    {id:2,tier:"Silver",map:"DIP",name:"Verdana Residence",loc:"Dubai Investments Park",aed:"AED 379K",handover:"Q1 2026",price:700,daily:500,days:7,total:3500,crown:false,img:"https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=900&q=85"},
+    {id:3,tier:"Silver",map:"JLT",name:"Golf Views Seven City",loc:"Jumeirah Lakes Towers",aed:"AED 460K",handover:"Q4 2026",price:900,daily:730,days:7,total:5110,crown:false,img:"https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=85"},
+    {id:4,tier:"Gold",map:"STUDIO",name:"Ghaff Land Residence",loc:"Dubai Studio City",aed:"AED 590K",handover:"Q2 2026",price:1151,daily:900,days:10,total:9000,crown:false,img:"https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=85"},
+    {id:5,tier:"Gold",map:"JVC",name:"Elitz by Danube 1",loc:"JVC District 11, Dubai",aed:"AED 650K",handover:"Q4 2026",price:1551,daily:1400,days:10,total:14000,crown:false,img:"https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=85"},
+    {id:6,tier:"Gold",map:"BUS BAY",name:"Binghatti Skyrise Tower A",loc:"Business Bay, Dubai",aed:"AED 1.25M",handover:"Q4 2026",price:2100,daily:1951,days:10,total:19510,crown:false,img:"https://images.unsplash.com/photo-1501183638710-841dd1904471?auto=format&fit=crop&w=900&q=85"},
+    {id:7,tier:"Crown",map:"YAS",name:"Vista Del Mar",loc:"Yas Island, Abu Dhabi",aed:"AED 1.23M",handover:"Q4 2026",price:2551,daily:2151,days:14,total:30114,crown:true,img:"https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=85"},
+    {id:8,tier:"Crown",map:"HABTOOR",name:"Al Habtoor Tower",loc:"Al Habtoor City, Dubai",aed:"AED 1.84M",handover:"Q4 2026",price:3100,daily:2751,days:15,total:41265,crown:true,img:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=85"},
+    {id:9,tier:"Crown",map:"SHARJAH",name:"Sharjah Garden City Villas",loc:"Sharjah, UAE",aed:"AED 2.0M",handover:"Q4 2026",price:3551,daily:3351,days:15,total:50265,crown:true,img:"https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=85"},
+    {id:10,tier:"Crown",map:"DOWNTOWN",name:"Baccarat Hotel & Residences",loc:"Downtown Dubai",aed:"AED 18M",handover:"Q4 2026",price:4100,daily:4001,days:15,total:60015,crown:true,img:"https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=900&q=85"},
+    {id:11,tier:"Crown",map:"PALM",name:"Palm Beach Towers 3",loc:"Palm Jumeirah, Dubai",aed:"AED Prime",handover:"Q4 2026",price:5100,daily:5151,days:15,total:77265,crown:true,img:"https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=900&q=85"}
+  ];
+  let activeTier = "ALL";
+  function jumpCorridor(t){ripTab("invest");filterPlans(t)}
   function filterPlans(t){activeTier=t;document.querySelectorAll(".inv-tab").forEach(b=>b.classList.toggle("active",b.dataset.tier===t));renderPlans()}
-  function renderPlans(){const list=activeTier==="ALL"?PLANS:PLANS.filter(p=>p.tier===activeTier);invCountBadge.textContent=list.length+" Plans";invPlansList.innerHTML=list.map(p=>`<div class="inv-card"><div><div class="inv-img-wrap"><img class="inv-img" src="${p.img}" referrerpolicy="no-referrer" onerror="this.src='${IMG_FB}'" /><span class="inv-tier">${p.tier}</span><span class="inv-dur">${p.days}d</span><span class="inv-proc">● Live</span></div><div class="inv-body"><h3 class="inv-title">${p.id}. ${p.name}</h3><div class="inv-meta">${p.loc} • ${p.aed}</div><div class="inv-price-row"><span>Invest</span><b>₹${p.price}</b></div><div class="inv-hl-grid"><div class="inv-hl"><span>Daily</span><b>₹${p.daily}</b></div><div class="inv-hl"><span>Total</span><b>₹${p.total}</b></div></div><button class="btn-gold" onclick="openInvestModal(${p.id})">Invest →</button></div></div><aside class="inv-rail"><span class="inv-rail-map">${p.map}</span><span class="inv-rail-bar"></span><span class="inv-rail-work">LIVE</span></aside></div>`).join("")}
-  function openInvestModal(id){const p=PLANS.find(x=>x.id===id);if(!p)return;ripModalTitle.textContent=p.name;ripModalBody.innerHTML=`Invest ₹${p.price} • Daily ₹${p.daily} • Total ₹${p.total}`;ripModalExtra.innerHTML=`<button class="btn-gold" onclick="activatePlanLocal(${p.id});ripModal.classList.remove('open')">Activate →</button>`;ripModal.classList.add("open")}
+  function renderPlans(){
+    const list = activeTier==="ALL" ? PLANS : PLANS.filter(p=>p.tier===activeTier);
+    invCountBadge.textContent = list.length + " Plans";
+    invPlansList.innerHTML = list.map(p=>`
+      <div class="inv-card">
+        <div class="inv-main">
+          <div class="inv-img-wrap">
+            <img class="inv-img" src="${p.img}" alt="${p.name}" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('.inv-img-wrap').classList.add('broken')" />
+            <div class="inv-fb"><b style="color:#f4cf6a">${p.name}</b><span style="font-size:11px;color:#b9d4c9">${p.loc} • ${p.aed}</span></div>
+            <span class="inv-tier tier-${p.tier}">${p.tier}</span>
+            <span class="inv-dur">${p.days}d</span>
+            <span class="inv-proc"><span class="inv-dot"></span>${p.crown?"Crown Unlock":"Connection Live"}</span>
+          </div>
+          <div class="inv-body">
+            <h3 class="inv-title">${p.id}. ${p.name}</h3>
+            <div class="inv-meta">${p.loc} • ${p.aed} • ${p.handover}</div>
+            <div class="inv-price-row"><span>Invest Amount</span><b>₹${p.price.toLocaleString("en-IN")}</b></div>
+            <div class="inv-hl-grid">
+              <div class="inv-hl inv-hl-daily"><span>Daily Income</span><b>₹${p.daily.toLocaleString("en-IN")}</b></div>
+              <div class="inv-hl inv-hl-total"><span>Total Income</span><b>₹${p.total.toLocaleString("en-IN")}</b></div>
+            </div>
+            <button class="btn-gold" onclick="openInvestModal(${p.id})">Invest Now →</button>
+          </div>
+        </div>
+        <aside class="inv-rail"><span class="inv-rail-map">${p.map}</span><span class="inv-rail-bar"></span><span class="inv-rail-work">LIVE</span></aside>
+      </div>`).join("");
+  }
+  function openInvestModal(id){
+    const p = PLANS.find(x=>x.id===id); if(!p)return;
+    ripModalTitle.textContent = p.name;
+    ripModalBody.innerHTML = `Invest ₹${p.price.toLocaleString("en-IN")} • Daily ₹${p.daily.toLocaleString("en-IN")} • Total ₹${p.total.toLocaleString("en-IN")}`;
+    ripModalExtra.innerHTML = `<button class="btn-gold" onclick="activatePlanLocal(${p.id});ripModal.classList.remove('open')">Activate Plan →</button>`;
+    ripModal.classList.add("open");
+  }
+  renderPlans();
+</script>
+<style>
+  .tm-kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  .tm-kpi{background:#031912;border:1px solid rgba(244,207,106,.38);border-radius:14px;padding:10px;text-align:center}
+  .tm-kpi span{display:block;font-size:10px;color:#b9d4c9;font-weight:700}
+  .tm-kpi b{display:block;font-size:18px;color:#f4cf6a;font-weight:900;margin-top:2px}
+  .tm-link-box{display:flex;align-items:center;gap:6px;background:#02140e;border:1px dashed #f4cf6a;border-radius:12px;padding:8px 10px;margin:8px 0;font-size:11px;overflow:hidden}
+  .tm-link-txt{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#f4cf6a;font-weight:700}
+  .tm-btn-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .tm-wa{background:#16a35a;color:#fff;border:0;border-radius:999px;padding:10px 12px;font-weight:900;font-size:12px;cursor:pointer}
+  .tm-lvl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+  .tm-lvl{background:#05261b;border:1.5px solid rgba(244,207,106,.55);border-radius:14px;padding:9px 6px;text-align:center}
+  .tm-lvl b{display:block;font-size:17px;color:#7bf5b6;font-weight:900}
+  .tm-lvl span{display:block;font-size:9.5px;color:#f4cf6a;font-weight:800;margin-top:2px}
+  .tm-lvl small{display:block;font-size:9px;color:#b9d4c9;margin-top:2px}
+  .tm-prog-wrap{height:9px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;margin:7px 0 4px}
+  .tm-prog-bar{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#20e07d,#f4cf6a);transition:width .4s ease}
+  .tm-filters{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+  .tm-fbtn{border:1px solid rgba(244,207,106,.45);background:#041e15;color:#d6eae2;border-radius:999px;padding:6px 11px;font-size:10.5px;font-weight:800;white-space:nowrap;cursor:pointer}
+  .tm-fbtn.active{background:linear-gradient(135deg,#f4cf6a,#c79325);color:#03150f}
+  .tm-member{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#031912;border:1px solid rgba(244,207,106,.3);border-radius:13px;padding:9px 10px}
+  .tm-m-left{display:flex;align-items:center;gap:8px;min-width:0}
+  .tm-m-av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#20e07d,#0c8f4f);color:#02140e;display:grid;place-items:center;font-weight:900;font-size:12px;flex-shrink:0}
+  .tm-note{font-size:10.5px;color:#b9d4c9;line-height:1.45;text-align:center;padding:4px 8px}
+</style>
+<section id="rip-team" style="display:none;width:100%" class="rip-pad">
+  <div class="rip-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <div>
+        <b style="color:#f4cf6a;font-size:15px">Team & Referral Desk</b>
+        <div style="font-size:10.5px;color:#b9d4c9">Auto-tracked via your unique invite link</div>
+      </div>
+      <span class="rip-ver" id="tmRankBadge">Partner</span>
+    </div>
+    <div class="tm-link-box">
+      <span class="tm-link-txt" id="tmInviteUrl">https://.../?ref=RIP000000</span>
+      <button class="rip-cta" style="padding:5px 10px;font-size:10.5px" onclick="ripCopyRef()">Copy</button>
+    </div>
+    <div class="tm-btn-row">
+      <button class="btn-gold" style="padding:10px;font-size:12px" onclick="ripCopyRef()">📋 Copy Invite Link</button>
+      <button class="tm-wa" onclick="ripShareWA()">📲 WhatsApp Share</button>
+    </div>
+  </div>
+
+  <div class="tm-kpi-grid">
+    <div class="tm-kpi"><span>Total Team</span><b id="tmTotal">0</b></div>
+    <div class="tm-kpi"><span>Active Investors</span><b id="tmActive" style="color:#7bf5b6">0</b></div>
+    <div class="tm-kpi"><span>Commission Earned</span><b id="tmComm">₹0.00</b></div>
+    <div class="tm-kpi"><span>Direct (Level 1)</span><b id="tmL1">0</b></div>
+  </div>
+
+  <div class="tm-lvl-grid">
+    <div class="tm-lvl"><b>10%</b><span>Level 1</span><small id="tmL1Sub">0 Members</small></div>
+    <div class="tm-lvl"><b>5%</b><span>Level 2</span><small id="tmL2Sub">0 Members</small></div>
+    <div class="tm-lvl"><b>2%</b><span>Level 3</span><small id="tmL3Sub">0 Members</small></div>
+  </div>
+
+  <div class="rip-box">
+    <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:800">
+      <span style="color:#f4cf6a">Milestone Progress</span>
+      <span id="tmProgLbl" style="color:#7bf5b6">0 / 10</span>
+    </div>
+    <div class="tm-prog-wrap"><div class="tm-prog-bar" id="tmProgBar"></div></div>
+    <div style="font-size:10px;color:#b9d4c9" id="tmNextRank">Add 10 members to unlock Senior Desk.</div>
+  </div>
+
+  <div class="tm-filters">
+    <button class="tm-fbtn active" data-tf="ALL" onclick="filterTeam('ALL')">All</button>
+    <button class="tm-fbtn" data-tf="L1" onclick="filterTeam('L1')">Level 1</button>
+    <button class="tm-fbtn" data-tf="L2" onclick="filterTeam('L2')">Level 2</button>
+    <button class="tm-fbtn" data-tf="L3" onclick="filterTeam('L3')">Level 3</button>
+    <button class="tm-fbtn" data-tf="ACTIVE" onclick="filterTeam('ACTIVE')">Active</button>
+  </div>
+
+  <div id="tmMemberList" style="display:flex;flex-direction:column;gap:7px"></div>
+  <div class="tm-note">Commission reflects only after verified plan activation & settlement rules.</div>
+</section>
+<script>
+  let teamRows = [], teamFilter = "ALL";
   function inviteUrl(){return `${location.origin}${location.pathname}?ref=${encodeURIComponent(member?.referral_code||"")}`}
-  function ripCopyRef(){navigator.clipboard?.writeText(inviteUrl());toast("Copied!")}
-  function ripShareWA(){window.open(`https://wa.me/?text=${encodeURIComponent(inviteUrl())}`,"_blank","noopener")}
+  function ripCopyRef(){navigator.clipboard?.writeText(inviteUrl());toast("Invite link copied!")}
+  function ripShareWA(){const msg=`Join RealtyInvestPro for Dubai & UAE property plans using my invite link:\n${inviteUrl()}`;window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`,"_blank","noopener")}
   function maskWord(w){const s=String(w||"");return s.length<=2?(s[0]||"*")+"*":s[0]+"*".repeat(Math.min(4,s.length-2))+s[s.length-1]}
   function maskName(n){return String(n||"Member").trim().split(/\s+/).slice(0,2).map(maskWord).join(" ")}
-  async function loadTeam(){if(!member?.referral_code)return;const c=member.referral_code.toUpperCase();const{data:l1}=await sb.from("members").select("id,full_name,referral_code,referred_by,total_invested,level,created_at").eq("referred_by",c);const L1=(l1||[]).map(x=>({...x,lvl:"L1"}));const c1=L1.map(x=>x.referral_code).filter(Boolean);let L2=[],L3=[];if(c1.length){const{data:l2}=await sb.from("members").select("id,full_name,referral_code,referred_by,total_invested,level,created_at").in("referred_by",c1);L2=(l2||[]).map(x=>({...x,lvl:"L2"}));const c2=L2.map(x=>x.referral_code).filter(Boolean);if(c2.length){const{data:l3}=await sb.from("members").select("id,full_name,referral_code,referred_by,total_invested,level,created_at").in("referred_by",c2);L3=(l3||[]).map(x=>({...x,lvl:"L3"}))}}teamRows=[...L1,...L2,...L3];ripTeamCount.textContent=tmTotal.textContent=teamRows.length;tmActive.textContent=teamRows.filter(x=>Number(x.total_
+  async function loadTeam(){
+    if(!member?.referral_code)return;
+    const c=member.referral_code.toUpperCase();
+    const{data:l1}=await sb.from("members").select("id,full_name,referral_code,referred_by,total_invested,level,created_at").eq("referred_by",c);
+    const L1=(l1||[]).map(x=>({...x,lvl:"L1"}));
+    const c1=L1.map(x=>x.referral_code).filter(Boolean);
+    let L2=[],L3=[];
+    if(c1.length){
+      const{data:l2}=await sb.from("members").select("id,full_name,referral_code,referred_by,total_invested,level,created_at").in("referred_by",c1);
+      L2=(l2||[]).map(x=>({...x,lvl:"L2"}));
+      const c2=L2.map(x=>x.referral_code).filter(Boolean);
+      if(c2.length){
+        const{data:l3}=await sb.from("members").select("id,full_name,referral_code,referred_by,total_invested,level,created_at").in("referred_by",c2);
+        L3=(l3||[]).map(x=>({...x,lvl:"L3"}));
+      }
+    }
+    teamRows=[...L1,...L2,...L3];
+    const act=teamRows.filter(x=>Number(x.total_invested||0)>0).length;
+    const comm=L1.reduce((s,x)=>s+Number(x.total_invested||0)*.10,0)+L2.reduce((s,x)=>s+Number(x.total_invested||0)*.05,0)+L3.reduce((s,x)=>s+Number(x.total_invested||0)*.02,0);
+    if(typeof ripTeamCount!=="undefined") ripTeamCount.textContent=teamRows.length;
+    tmTotal.textContent=teamRows.length; tmActive.textContent=act; tmL1.textContent=L1.length;
+    tmComm.textContent=fmt(comm);
+    tmL1Sub.textContent=`${L1.length} Members`; tmL2Sub.textContent=`${L2.length} Members`; tmL3Sub.textContent=`${L3.length} Members`;
+    const tgt=teamRows.length>=25?50:teamRows.length>=10?25:10;
+    tmRankBadge.textContent=teamRows.length>=25?"Crown Syndicate":teamRows.length>=10?"Senior Desk":"Partner";
+    tmProgLbl.textContent=`${teamRows.length} / ${tgt}`;
+    tmProgBar.style.width=Math.min(100,(teamRows.length/tgt)*100)+"%";
+    tmNextRank.textContent=teamRows.length>=25?"Crown Syndicate tier active.":`Add ${Math.max(0,tgt-teamRows.length)} more member(s) for next rank.`;
+    renderTeamList();
+  }
+  function filterTeam(f){teamFilter=f;document.querySelectorAll("[data-tf]").forEach(b=>b.classList.toggle("active",b.dataset.tf===f));renderTeamList()}
+  function renderTeamList(){
+    let rows=teamRows;
+    if(["L1","L2","L3"].includes(teamFilter))rows=teamRows.filter(r=>r.lvl===teamFilter);
+    if(teamFilter==="ACTIVE")rows=teamRows.filter(r=>Number(r.total_invested||0)>0);
+    if(!rows.length){tmMemberList.innerHTML=`<div class="rip-box" style="text-align:center;font-size:11.5px;color:#b9d4c9">No members in this view yet.</div>`;return}
+    tmMemberList.innerHTML=rows.map(r=>{
+      const mn=maskName(r.full_name),init=(r.full_name||"M")[0].toUpperCase(),inv=Number(r.total_invested||0);
+      const dt=r.created_at?new Date(r.created_at).toLocaleDateString("en-IN",{day:"2-digit",month:"short"}):"—";
+      const tier=inv>0?(r.level&&r.level!=="None"?r.level:"Active"):"Registered";
+      return `<div class="tm-member"><div class="tm-m-left"><span class="tm-m-av">${init}</span><div><b style="font-size:12px;color:#fff">${mn}</b><div style="font-size:9.5px;color:#9ad6b7">${r.lvl} • Joined ${dt}</div></div></div><div style="text-align:right"><span class="rip-ver">${tier}</span><div style="font-size:9.5px;color:#f4cf6a;font-weight:800;margin-top:2px">₹${inv.toLocaleString("en-IN")}</div></div></div>`;
+    }).join("");
+  }
+</script>
+<style>
+  .wl-hero{background:linear-gradient(135deg,#083626,#031912 65%,#0a402e);border:1.5px solid #f4cf6a;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:8px}
+  .wl-bal-row,.wl-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .wl-bal-box{background:#031912;border:1px solid rgba(244,207,106,.38);border-radius:13px;padding:10px}
+  .wl-bal-box span{display:block;font-size:10px;color:#b9d4c9;font-weight:700}
+  .wl-bal-box b{display:block;font-size:19px;color:#f4cf6a;font-weight:900;margin-top:2px}
+  .wl-tab{padding:11px;border-radius:12px;border:1.5px solid #f4cf6a;background:#041e15;color:#d6eae2;font-weight:800;font-size:12.5px;cursor:pointer}
+  .wl-tab.active{background:linear-gradient(135deg,#f4cf6a,#c79325);color:#03150f}
+  .wl-qr-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+  .wl-qr-btn{padding:8px 4px;border-radius:10px;border:1px solid rgba(244,207,106,.45);background:#041c14;color:#d6eae2;font-size:10.5px;font-weight:800;cursor:pointer}
+  .wl-qr-btn.active{background:#f4cf6a;color:#03150f;border-color:#f4cf6a}
+  .wl-qr-card{background:#fff;color:#052119;border:2px solid #f4cf6a;border-radius:16px;padding:12px;text-align:center;margin-bottom:10px}
+  .wl-qr-img{width:184px;height:184px;object-fit:contain;margin:0 auto 8px;display:block;border-radius:10px;background:#f8faf9}
+  .wl-upi-row,.wl-timer{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;border-radius:10px;font-size:11px;font-weight:800;margin-bottom:8px}
+  .wl-upi-row{background:#eef6f2;border:1px dashed #0c8f4f}
+  .wl-timer{background:rgba(244,207,106,.12);border:1px solid #f4cf6a;color:#f4cf6a}
+  .wl-amt-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+  .wl-chip{padding:8px 4px;border-radius:10px;border:1px solid #f4cf6a;background:#062319;color:#f4cf6a;font-size:11px;font-weight:800;cursor:pointer}
+  .wl-payout-card,.wl-net-box,.wl-hist-row{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#031912;border:1px solid rgba(244,207,106,.32);border-radius:12px;padding:9px 10px;font-size:11px;margin-bottom:8px}
+  .wl-hist-row{margin-bottom:0}
+  .wl-badge{padding:2px 7px;border-radius:999px;font-size:9px;font-weight:900;text-transform:uppercase}
+  .st-Pending{background:rgba(245,158,11,.2);color:#fcd34d;border:1px solid #f59e0b}
+  .st-Processing{background:rgba(244,207,106,.2);color:#f4cf6a;border:1px solid #f4cf6a}
+  .st-Settled{background:rgba(32,224,125,.2);color:#84f7bc;border:1px solid #20e07d}
+</style>
+<section id="rip-wallet" style="display:none;width:100%" class="rip-pad">
+  <div class="wl-hero">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <b style="color:#f4cf6a;font-size:16px">Wallet & Escrow Desk</b>
+        <div style="font-size:10.5px;color:#b9d4c9">UPI Deposit • UTR Sync • Bank Withdrawal</div>
+      </div>
+      <span class="rip-ver" id="wlSyncBadge">● Escrow Active</span>
+    </div>
+    <div class="wl-bal-row">
+      <div class="wl-bal-box"><span>Recharge Balance</span><b id="wlRecBal">₹0.00</b></div>
+      <div class="wl-bal-box"><span>Earning Balance</span><b id="wlEarnBal" style="color:#7bf5b6">₹0.00</b></div>
+    </div>
+  </div>
+
+  <div class="wl-tabs">
+    <button class="wl-tab active" id="wlTabAdd" onclick="wlSwitch('add')">+ Add Money (UPI)</button>
+    <button class="wl-tab" id="wlTabWd" onclick="wlSwitch('wd')">Withdraw</button>
+  </div>
+
+  <div id="wlAddPane" class="rip-box">
+    <div class="wl-qr-tabs">
+      <button class="wl-qr-btn active" data-qr="0" onclick="selectQr(0)">QR 1</button>
+      <button class="wl-qr-btn" data-qr="1" onclick="selectQr(1)">QR 2</button>
+      <button class="wl-qr-btn" data-qr="2" onclick="selectQr(2)">QR 3</button>
+    </div>
+    <div class="wl-timer"><span>⏱ Session Window</span><b id="wlTimerLbl">05:00</b></div>
+    <div class="wl-qr-card">
+      <img id="wlQrImg" class="wl-qr-img" src="https://ibb.co/FLTnS58q" alt="UPI QR" referrerpolicy="no-referrer" onerror="this.alt='QR Preview — Direct i.ibb.co link lagao'" />
+      <div id="wlQrLabel" style="font-size:11px;font-weight:800;margin-bottom:6px">QR 1 • Primary UPI</div>
+      <div class="wl-upi-row">
+        <span id="wlUpiId">realtyinvestpro@upi</span>
+        <button class="rip-btn-g" style="flex:0;padding:4px 9px;font-size:10px" onclick="copyUpi()">Copy</button>
+      </div>
+    </div>
+    <div class="wl-amt-chips">
+      <button class="wl-chip" onclick="wlAmt.value=500">₹500</button>
+      <button class="wl-chip" onclick="wlAmt.value=1151">₹1,151</button>
+      <button class="wl-chip" onclick="wlAmt.value=2451">₹2,451</button>
+      <button class="wl-chip" onclick="wlAmt.value=5100">₹5,100</button>
+    </div>
+    <input id="wlAmt" type="number" placeholder="Deposit Amount (Min ₹500)" />
+    <input id="wlUtr" placeholder="12-Digit UTR / Ref Number" maxlength="16" />
+    <button class="btn-gold" id="btnDeposit" onclick="submitDeposit()">Submit Deposit →</button>
+  </div>
+
+  <div id="wlWdPane" class="rip-box" style="display:none">
+    <div style="font-size:11.5px;color:#b9d4c9;margin-bottom:8px">Available: <b id="wlWdAvail" style="color:#7bf5b6">₹0.00</b></div>
+    <div class="wl-payout-card">
+      <div><b style="color:#f4cf6a">Saved Payout</b><div id="wlSavedPayout" style="font-size:10px;color:#b9d4c9">Not saved yet</div></div>
+      <button class="link-btn" onclick="togglePayoutEdit()">Edit</button>
+    </div>
+    <div id="wlPayoutForm">
+      <input id="wdName" placeholder="Account Holder Name" />
+      <input id="wdBank" placeholder="Bank Account or UPI ID" />
+      <input id="wdIfsc" placeholder="IFSC Code (Optional)" />
+    </div>
+    <input id="wdAmt" type="number" placeholder="Withdraw Amount (Min ₹300)" oninput="updateWdPreview()" />
+    <div class="wl-net-box"><span>Est. Net Receivable (5% Fee)</span><b id="wlNetLbl" style="color:#7bf5b6">₹0.00</b></div>
+    <button class="btn-gold" id="btnWithdraw" onclick="submitWithdraw()">Request Withdrawal →</button>
+    <div style="font-size:10px;color:#b9d4c9;margin-top:8px;text-align:center">Typical bank settlement takes 2–4 hours after tier verification.</div>
+  </div>
+
+  <div class="rip-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <b style="color:#f4cf6a;font-size:12.5px">Active Plans</b>
+      <span class="rip-ver" id="wlActCount">0 Active</span>
+    </div>
+    <div id="wlActivePlans" style="display:flex;flex-direction:column;gap:6px"></div>
+  </div>
+
+  <div class="rip-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <b style="color:#f4cf6a;font-size:12.5px">Wallet Ledger</b>
+      <span class="rip-ver">Filterable</span>
+    </div>
+    <div class="tm-filters" style="margin-bottom:8px">
+      <button class="tm-fbtn active" data-wf="ALL" onclick="filterWl('ALL')">All</button>
+      <button class="tm-fbtn" data-wf="Pending" onclick="filterWl('Pending')">Pending</button>
+      <button class="tm-fbtn" data-wf="Processing" onclick="filterWl('Processing')">Processing</button>
+      <button class="tm-fbtn" data-wf="Settled" onclick="filterWl('Settled')">Settled</button>
+    </div>
+    <div id="wlHistList" style="display:flex;flex-direction:column;gap:6px"></div>
+  </div>
+</section>
+<script>
+  const WL_QRS=[
+    {label:"QR 1 • Primary UPI",upi:"realtyinvestpro@upi",url:"https://ibb.co/FLTnS58q"},
+    {label:"QR 2 • Fast IMPS",upi:"rip.fastpay@upi",url:"https://ibb.co/FLTnS58q"},
+    {label:"QR 3 • VIP Desk",upi:"rip.vipdesk@upi",url:"https://ibb.co/FLTnS58q"}
+  ];
+  let wlFilter="ALL",wlBusy=false,wlSecLeft=300,wlTimerId=null;
+  let wlHist=JSON.parse(localStorage.getItem("rip_wl_hist")||"[]");
+  let wlActive=JSON.parse(localStorage.getItem("rip_wl_active")||"[]");
+  let wlPayout=JSON.parse(localStorage.getItem("rip_wl_payout")||"null");
+
+  function startWlTimer(){
+    clearInterval(wlTimerId);wlSecLeft=300;
+    const p=()=>{wlTimerLbl.textContent=`${String(Math.floor(wlSecLeft/60)).padStart(2,"0")}:${String(wlSecLeft%60).padStart(2,"0")}`};
+    p();wlTimerId=setInterval(()=>{wlSecLeft=wlSecLeft>0?wlSecLeft-1:300;p()},1000);
+  }
+  function selectQr(i){
+    const q=WL_QRS[i]||WL_QRS[0];
+    document.querySelectorAll(".wl-qr-btn").forEach(b=>b.classList.toggle("active",Number(b.dataset.qr)===i));
+    wlQrImg.src=q.url;wlQrLabel.textContent=q.label;wlUpiId.textContent=q.upi;startWlTimer();
+  }
+  function copyUpi(){navigator.clipboard?.writeText(wlUpiId.textContent);toast("UPI ID copied!")}
+  function wlSwitch(m){
+    wlTabAdd.classList.toggle("active",m==="add");wlTabWd.classList.toggle("active",m==="wd");
+    wlAddPane.style.display=m==="add"?"block":"none";wlWdPane.style.display=m==="wd"?"block":"none";
+    if(m==="wd")updateWdPreview();
+  }
+  function togglePayoutEdit(){wlPayoutForm.style.display=wlPayoutForm.style.display==="none"?"block":"none"}
+  function updateWdPreview(){const a=Number(wdAmt.value||0);wlNetLbl.textContent=fmt(a>0?a*.95:0)}
+  function maskAcct(v){const s=String(v||"");return s.length<=4?s:"••••"+s.slice(-4)}
+  function filterWl(f){wlFilter=f;document.querySelectorAll("[data-wf]").forEach(b=>b.classList.toggle("active",b.dataset.wf===f));renderWallet()}
+  function renderWallet(){
+    const rec=Number(member?.recharge_balance||0),earn=Number(member?.earning_balance||0);
+    wlRecBal.textContent=fmt(rec);wlEarnBal.textContent=fmt(earn);wlWdAvail.textContent=fmt(earn);
+    if(wlPayout){wlSavedPayout.textContent=`${wlPayout.name} • ${maskAcct(wlPayout.bank)}`;wdName.value=wlPayout.name||"";wdBank.value=wlPayout.bank||"";wdIfsc.value=wlPayout.ifsc||"";wlPayoutForm.style.display="none"}
+    wlActCount.textContent=wlActive.length+" Active";
+    if(typeof ripHomeActCount!=="undefined")ripHomeActCount.textContent=wlActive.length+" Active";
+    wlActivePlans.innerHTML=wlActive.length?wlActive.map(a=>`<div class="wl-hist-row"><span><b>${a.name}</b><br><span style="color:#9ad6b7;font-size:9.5px">${a.days} Days • Daily ₹${Number(a.daily).toLocaleString("en-IN")}</span></span><span class="wl-badge st-Settled">Active</span></div>`).join(""):`<div style="font-size:11px;color:#b9d4c9;text-align:center">No active plans yet.</div>`;
+    const rows=wlFilter==="ALL"?wlHist:wlHist.filter(h=>h.status===wlFilter);
+    wlHistList.innerHTML=rows.length?rows.slice(0,10).map(h=>`<div class="wl-hist-row"><span><b>${h.type}</b><br><span style="color:#9ad6b7;font-size:9.5px">${h.ref} • ${h.time}</span></span><div style="text-align:right"><b>₹${Number(h.amt).toLocaleString("en-IN")}</b><div><span class="wl-badge st-${h.status}">${h.status}</span></div></div></div>`).join(""):`<div style="font-size:11px;color:#b9d4c9;text-align:center">No records in this filter.</div>`;
+  }
+  async function syncLedger(row){
+    try{
+      if(member?.id){
+        const{error}=await sb.from("wallet_transactions").insert([{member_id:member.id,tx_type:row.type.toLowerCase(),amount:row.amt,reference:row.ref,status:row.status.toLowerCase()}]);
+        if(!error){wlSyncBadge.textContent="● Ledger Synced";return}
+      }
+    }catch(_){}
+    wlSyncBadge.textContent="● Local Queue";
+  }
+  async function submitDeposit(){
+    if(wlBusy)return;
+    const amt=Number(wlAmt.value||0),utr=wlUtr.value.trim();
+    if(amt<500)return toast("Minimum deposit ₹500 hai.");
+    if(!/^[A-Za-z0-9]{10,16}$/.test(utr))return toast("Valid 10–16 char UTR daalo.");
+    if(wlHist.some(x=>x.type==="Deposit"&&x.ref.replace(/^UTR\s*/i,"").toLowerCase()===utr.toLowerCase()))return toast("Ye UTR pehle hi submit ho chuka hai.");
+    wlBusy=true;btnDeposit.disabled=true;
+    const row={type:"Deposit",amt,ref:"UTR "+utr,status:"Pending",time:new Date().toLocaleDateString("en-IN",{day:"2-digit",month:"short"})};
+    wlHist.unshift(row);localStorage.setItem("rip_wl_hist",JSON.stringify(wlHist));
+    await syncLedger(row);wlAmt.value="";wlUtr.value="";renderWallet();
+    toast("Deposit request submitted!");wlBusy=false;btnDeposit.disabled=false;
+  }
+  async function submitWithdraw(){
+    if(wlBusy)return;
+    const amt=Number(wdAmt.value||0),earn=Number(member?.earning_balance||0);
+    const name=wdName.value.trim(),bank=wdBank.value.trim(),ifsc=wdIfsc.value.trim();
+    if(amt<300)return toast("Minimum withdrawal ₹300 hai.");
+    if(amt>earn)return toast("Insufficient earning balance.");
+    if(!name||bank.length<4)return toast("Name aur Bank/UPI details bharo.");
+    wlBusy=true;btnWithdraw.disabled=true;
+    wlPayout={name,bank,ifsc};localStorage.setItem("rip_wl_payout",JSON.stringify(wlPayout));
+    const row={type:"Withdraw",amt,ref:maskAcct(bank),status:"Processing",time:new Date().toLocaleDateString("en-IN",{day:"2-digit",month:"short"})};
+    wlHist.unshift(row);localStorage.setItem("rip_wl_hist",JSON.stringify(wlHist));
+    await syncLedger(row);wdAmt.value="";updateWdPreview();renderWallet();
+    toast("Withdrawal request placed!");wlBusy=false;btnWithdraw.disabled=false;
+  }
+  function activatePlanLocal(id){
+    const p=(typeof PLANS!=="undefined"?PLANS:[]).find(x=>x.id===id);if(!p)return;
+    wlActive.unshift({id:p.id,name:p.name,days:p.days,daily:p.daily,price:p.price});
+    localStorage.setItem("rip_wl_active",JSON.stringify(wlActive));
+    renderWallet();toast(`${p.name} activated!`);
+  }
+  renderWallet();
+</script>
+<style>
+  .acc-hero{background:linear-gradient(135deg,#083626,#031912 65%,#0a402e);border:1.5px solid #f4cf6a;border-radius:18px;padding:14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .acc-avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#20e07d,#0c8f4f);color:#02140e;display:grid;place-items:center;font-weight:900;font-size:20px;border:2px solid #f4cf6a;flex-shrink:0}
+  .acc-row{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:12px;background:#031912;border:1px solid rgba(244,207,106,.28);font-size:11.5px;margin-top:6px}
+  .acc-danger{width:100%;background:linear-gradient(135deg,#ff5c6c,#b82838);color:#fff;border:0;border-radius:999px;padding:12px 16px;font-weight:900;font-size:13px;cursor:pointer;margin-top:8px}
+  .chat-full{display:none;position:fixed;inset:0;z-index:200;background:#031912;flex-direction:column}
+  .chat-full.open{display:flex}
+  .chat-hd{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:#02120d;border-bottom:1.5px solid #f4cf6a}
+  .hd-led{display:inline-flex;align-items:center;gap:6px;font-size:10px;color:#20e07d;font-weight:800}
+  .hd-led-dot{width:7px;height:7px;border-radius:50%;background:#20e07d}
+  .hd-body{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+  .hd-card,.hd-ans,.hd-esc{background:#052219;border:1.5px solid #f4cf6a;border-radius:16px;padding:12px;font-size:12px}
+  .hd-langs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+  .hd-lang{border:1px solid #f4cf6a;background:#041e15;color:#fff;border-radius:10px;padding:7px 4px;font-size:10.5px;font-weight:800;cursor:pointer}
+  .hd-lang.active{background:#f4cf6a;color:#03150f}
+  .hd-opts{display:flex;flex-direction:column;gap:7px;margin-top:6px}
+  .hd-opt{background:#062b1f;border:1px solid #f4cf6a;color:#fff;border-radius:12px;padding:11px 12px;text-align:left;font-size:12px;font-weight:800;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+  .hd-human-btn{width:100%;background:#041e15;color:#f4cf6a;border:1.5px solid #f4cf6a;border-radius:999px;padding:11px 14px;font-weight:800;font-size:12px;cursor:pointer}
+</style>
+<section id="rip-account" style="display:none;width:100%" class="rip-pad">
+  <div class="acc-hero">
+    <div style="display:flex;align-items:center;gap:10px;min-width:0">
+      <div class="acc-avatar" id="accAvLbl">A</div>
+      <div style="min-width:0">
+        <b style="color:#f4cf6a;font-size:16px;display:block" id="accNameLbl">Member</b>
+        <div style="font-size:10.5px;color:#b9d4c9;overflow:hidden;text-overflow:ellipsis" id="accContactLbl">—</div>
+      </div>
+    </div>
+    <span class="rip-ver" id="accTierLbl">KYC Verified</span>
+  </div>
+
+  <div class="tm-kpi-grid">
+    <div class="tm-kpi"><span>Total Invested</span><b id="accInvLbl">₹0</b></div>
+    <div class="tm-kpi"><span>Active Plans</span><b id="accActLbl" style="color:#7bf5b6">0</b></div>
+    <div class="tm-kpi"><span>Team Size</span><b id="accTeamLbl">0</b></div>
+    <div class="tm-kpi"><span>Inviter Code</span><b id="accRefByLbl" style="font-size:13px">Direct</b></div>
+  </div>
+
+  <div class="rip-box">
+    <b style="color:#f4cf6a;font-size:13px">Profile, Payout & Referral</b>
+    <div class="acc-row"><span>Referral Code</span><b id="accRefLbl" style="color:#f4cf6a">—</b></div>
+    <div class="acc-row"><span>Saved Payout</span><b id="accPayoutLbl" style="color:#7bf5b6">Not saved yet</b></div>
+    <div class="acc-row"><span>Last Sync</span><b id="accSyncLbl">Just now</b></div>
+    <div class="tm-btn-row" style="margin-top:10px">
+      <button class="rip-btn-g" onclick="ripTab('wallet');wlSwitch('wd')">Edit Payout</button>
+      <button class="rip-btn-o" onclick="ripCopyRef()">Copy Invite</button>
+    </div>
+  </div>
+
+  <div class="rip-info-card">
+    <h3>Security & Session Controls</h3>
+    <p id="ripSecSummary">KYC Verified • Encrypted Session • UAE & Global Registry Links Active.</p>
+    <div class="tm-btn-row" style="margin-top:10px">
+      <button class="rip-btn-g" onclick="ripToggleMask()">Mask Balance</button>
+      <button class="rip-btn-o" onclick="ripOpenChat()">Help Desk</button>
+    </div>
+    <button class="acc-danger" onclick="ripLogout()">Logout Securely</button>
+  </div>
+</section>
+
+<div class="chat-full" id="chatFull">
+  <div class="chat-hd">
+    <button class="rip-pill" onclick="chatFull.classList.remove('open')">← Back</button>
+    <div style="text-align:center">
+      <b style="color:#f4cf6a;font-size:14px">Help Desk</b>
+      <div class="hd-led"><span class="hd-led-dot"></span><span>LED Active • Guided</span></div>
+    </div>
+    <span class="rip-ver" id="hdLangBadge">EN</span>
+  </div>
+  <div class="hd-body">
+    <div class="hd-card">
+      <b id="hdWelcomeTitle" style="font-size:14px;display:block">Welcome to RealtyInvestPro</b>
+      <div id="hdWelcomeSub" style="font-size:11px;color:#b9d4c9;margin-top:3px">Select your language (12 languages).</div>
+      <div class="hd-langs" id="hdLangGrid"></div>
+    </div>
+    <div class="hd-card">
+      <b style="color:#f4cf6a" id="hdTopicHdr">Select Support Option</b>
+      <div class="hd-opts" id="hdOptList"></div>
+    </div>
+    <div class="hd-ans" id="hdAnswerBox">Select a language and an option above to view your reply.</div>
+    <button class="hd-human-btn" onclick="unlockHumanDesk()">Need More Help? Human Support Desk →</button>
+    <div class="hd-esc" id="hdEscBox" style="display:none"></div>
+  </div>
+</div>
+<script>
+  const HD_COPY = {
+    EN:{w:"Welcome to RealtyInvestPro",s:"Select your language (12 languages).",hdr:"Choose Support Topic",utr:"Submit deposit amount & 12-digit UTR in Wallet. Duplicate UTRs are blocked.",wd:"Withdrawals settle via Bank Transfer in 2–4 hours after tier verification.",cert:"Open UAE/Global Certificates on Home (valid till 31-12-2045).",plan:"Silver ₹500–900, Gold ₹1,151–2,451, Crown ₹2,451+ are live in Invest.",team:"Share your ?ref= link from Team to sync Level 1 members."},
+    HI:{w:"RealtyInvestPro में स्वागत है",s:"12 भाषाओं में से चुनें।",hdr:"सहायता विकल्प चुनें",utr:"Wallet में राशि और 12-अंक का UTR भरें। डुप्लिकेट UTR ब्लॉक होता है।",wd:"टियर सत्यापन के बाद 2–4 घंटों में बैंक ट्रांसफर से निकासी।",cert:"Home पर UAE/Global सर्टिफिकेट देखें (31-12-2045 तक वैध)।",plan:"Silver ₹500–900, Gold ₹1,151–2,451, Crown ₹2,451+ प्लान लाइव हैं।",team:"Team से अपना ?ref= लिंक साझा करें।"},
+    HING:{w:"RealtyInvestPro mein swagat hai",s:"12 bhasha mein se chunein.",hdr:"Option Chunein",utr:"Wallet mein amount aur UTR daalein. Duplicate UTR block hota hai.",wd:"2–4 hours mein Bank Transfer settlement hota hai.",cert:"Home par certificate dekhein (31-12-2045 valid).",plan:"Silver ₹500–900, Gold ₹1,151–2,451, Crown ₹2,451+ live hain.",team:"Team se ?ref= link share karein."},
+    AR:{w:"مرحباً بكم",s:"اختر اللغة (12 لغة).",hdr:"اختر الموضوع",utr:"أدخل المبلغ و UTR في المحفظة.",wd:"التسوية خلال 2–4 ساعات.",cert:"صالح حتى 31-12-2045.",plan:"الخطط متاحة في Invest.",team:"شارك رابط ?ref=."},
+    BN:{w:"স্বাগতম",s:"১২টি ভাষা বেছে নিন।",hdr:"বিষয় বেছে নিন",utr:"Wallet-এ UTR দিন।",wd:"২–৪ ঘণ্টায় সেটেলমেন্ট।",cert:"৩১-১২-২০৪৫ পর্যন্ত বৈধ।",plan:"১১টি প্ল্যান লাইভ।",team:"?ref= লিংক শেয়ার করুন।"},
+    MR:{w:"स्वागत आहे",s:"१२ भाषांमधून निवडा.",hdr:"विषय निवडा",utr:"Wallet मध्ये UTR टाका.",wd:"२–४ तासांत बँक ट्रान्सफर.",cert:"३१-१२-২০४५ पर्यंत वैध.",plan:"११ प्लॅन उपलब्ध.",team:"?ref= लिंक शेअर करा."},
+    TA:{w:"வருக",s:"12 மொழிகளில் தேர்ந்தெடுக்கவும்.",hdr:"தலைப்பு",utr:"Wallet-இல் UTR உள்ளிடவும்.",wd:"2–4 மணிநேரத்தில் தீர்வு.",cert:"31-12-2045 வரை செல்லும்.",plan:"11 திட்டங்கள் நேரலை.",team:"?ref= இணைப்பைப் பகிரவும்."},
+    KN:{w:"ಸ್ವಾಗತ",s:"12 ಭಾಷೆ ಆಯ್ಕೆಮಾಡಿ.",hdr:"ವಿಷಯ",utr:"Wallet ನಲ್ಲಿ UTR ನಮೂದಿಸಿ.",wd:"2–4 ಗಂಟೆಗಳಲ್ಲಿ ಇತ್ಯರ್ಥ.",cert:"31-12-2045 ವರೆಗೆ ಮಾನ್ಯ.",plan:"11 ಯೋಜನೆಗಳು ಲೈವ್.",team:"?ref= ಲಿಂಕ್ ಹಂಚಿಕೊಳ್ಳಿ."},
+    TE:{w:"స్వాగతం",s:"12 భాషలు ఎంచుకోండి.",hdr:"అంశం",utr:"Wallet లో UTR నమోదు చేయండి.",wd:"2–4 గంటలలో సెటిల్మెంట్.",cert:"31-12-2045 వరకు చెల్లుబాటు.",plan:"11 ప్లాన్లు లైవ్.",team:"?ref= లింక్ షేర్ చేయండి."},
+    GU:{w:"સ્વાગત છે",s:"૧૨ ભાષા પસંદ કરો.",hdr:"વિષય",utr:"Wallet માં UTR દાખલ કરો.",wd:"૨–૪ કલાકમાં સેટલમેન્ટ.",cert:"૩૧-૧૨-૨૦૪૫ સુધી માન્ય.",plan:"૧૧ પ્લાન લાઇવ.",team:"?ref= લિંક શેર કરો."},
+    PA:{w:"ਸੁਆਗਤ ਹੈ",s:"12 ਭਾਸ਼ਾ ਚੁਣੋ।",hdr:"ਵਿਸ਼ਾ",utr:"Wallet ਵਿੱਚ UTR ਦਰਜ ਕਰੋ।",wd:"2–4 ਘੰਟਿਆਂ ਵਿੱਚ ਸੈਟਲਮੈਂਟ।",cert:"31-12-2045 ਤੱਕ ਵੈਧ।",plan:"11 ਪਲਾਨ ਲਾਈਵ।",team:"?ref= ਲਿੰਕ ਸਾਂਝਾ ਕਰੋ।"},
+    UR:{w:"خوش آمدید",s:"12 زبانیں منتخب کریں۔",hdr:"موضوع",utr:"Wallet میں UTR درج کریں۔",wd:"2–4 گھنٹوں میں سیٹلمنٹ۔",cert:"31-12-2045 تک مؤثر۔",plan:"11 پلانز لائیو۔",team:"?ref= لنک شیئر کریں۔"}
+  };
+  let hdLang = localStorage.getItem("rip_lang") || "EN";
+
+  function renderAccount(){
+    const m = member || {};
+    const name = m.full_name || "Member";
+    accAvLbl.textContent = (name[0] || "A").toUpperCase();
+    accNameLbl.textContent = name;
+    accContactLbl.textContent = `${m.email || "—"} • ${m.mobile || "—"}`;
+    accTierLbl.textContent = (m.level && m.level !== "None") ? m.level : "KYC Verified";
+    accInvLbl.textContent = "₹" + Number(m.total_invested || 0).toLocaleString("en-IN");
+    accActLbl.textContent = String((typeof wlActive !== "undefined" ? wlActive.length : 0));
+    accTeamLbl.textContent = String((typeof teamRows !== "undefined" ? teamRows.length : 0));
+    accRefByLbl.textContent = m.referred_by || "Direct";
+    accRefLbl.textContent = m.referral_code || "—";
+    accPayoutLbl.textContent = (typeof wlPayout !== "undefined" && wlPayout) ? `${wlPayout.name} • ${maskAcct(wlPayout.bank)}` : "Not saved yet";
+    accSyncLbl.textContent = new Date().toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"});
+  }
+  function ripOpenChat(){hdEscBox.style.display="none";renderHelpDesk();chatFull.classList.add("open")}
+  function setHdLang(c){hdLang=c;renderHelpDesk()}
+  function renderHelpDesk(){
+    const c = HD_COPY[hdLang] || HD_COPY.EN;
+    hdLangBadge.textContent = hdLang;
+    hdWelcomeTitle.textContent = c.w; hdWelcomeSub.textContent = c.s; hdTopicHdr.textContent = c.hdr;
+    hdLangGrid.innerHTML = (typeof LANGS !== "undefined" ? LANGS : []).map(l =>
+      `<button class="hd-lang ${l.code===hdLang?'active':''}" onclick="setHdLang('${l.code}')">${l.code}</button>`
+    ).join("");
+    const opts = [["utr","Deposit & UTR"],["wd","Withdrawal"],["cert","Certificates"],["plan","Plans"],["team","Team"]];
+    hdOptList.innerHTML = opts.map(([k,t]) =>
+      `<button class="hd-opt" onclick="pickHdOpt('${k}')"><span>${t}</span><span>→</span></button>`
+    ).join("");
+  }
+  function pickHdOpt(k){const c=HD_COPY[hdLang]||HD_COPY.EN;hdAnswerBox.textContent=c[k]||c.utr}
+  function unlockHumanDesk(){
+    hdEscBox.style.display="block";
+    hdEscBox.innerHTML=`<b style="color:#f4cf6a">Human Specialist Ticket</b><br>ID: <b>RIP-HD-${Math.floor(1e5+Math.random()*9e5)}</b> • <button class="link-btn" onclick="toast('Human support ticket logged.')">Confirm</button>`;
+  }
+  function ripTab(t){
+    if(typeof ripDD!=="undefined") ripDD.classList.remove("open");
+    document.querySelectorAll(".rip-nav button").forEach(b=>b.classList.toggle("active",b.dataset.nav===t));
+    ["home","invest","team","wallet","account"].forEach(s=>{
+      const el=document.getElementById("rip-"+s);
+      if(el) el.style.display = s===t ? "block" : "none";
+    });
+    window.scrollTo({top:0,behavior:"instant"});
+    if(t==="account") renderAccount();
+    if(t==="invest" && typeof renderPlans==="function") renderPlans();
+    if(t==="team" && typeof loadTeam==="function") loadTeam();
+    if(t==="wallet" && typeof renderWallet==="function"){renderWallet();selectQr(0);}
+  }
+  renderAccount();
+</script>
