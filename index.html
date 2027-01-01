@@ -660,7 +660,7 @@
     </div>
   </div>
 </div>
-<!-- PART 7 / 11 : FIREBASE RTDB, TELEGRAM BOT ENGINE (CHAT 9251859190), LOCKED UPI/QR & DATA -->
+<!-- PART 7 / 11 : FIREBASE RTDB, PHONE-KEYED PROFILE + DEPOSITS/WITHDRAWALS MIRROR, TELEGRAM BOT ENGINE & DATA -->
 <script>
   const sb = supabase.createClient("https://haukyymlcqtxtqolfbqx.supabase.co","sb_publishable_SdDT-x6qf95uof1XLPQqJg_hru4ulhD");
 
@@ -690,7 +690,7 @@
     {code:"HING",label:"Hinglish",hL:"Welcome <span>Back</span>",sL:"Apna Dubai aur global real estate portfolio access karo.",hR:"Start Your <span>Legacy</span>",sR:"Premium UAE property wealth, sirf aapke liye.",lB:"Login →",rB:"Register Now →",rem:"Remember Me",fg:"Password Bhool Gaye?",sec:"🛡️ Aapka Data 100% Secure Hai",ft:"Dubai & Global Real Estate"},
     {code:"AR",label:"العربية",hL:"مرحباً <span>بعودتك</span>",sL:"ادخل إلى محفظتك العقارية العالمية.",hR:"ابدأ <span>إرثك</span>",sR:"ثروة عقارية فاخرة في الإمارات.",lB:"تسجيل الدخول →",rB:"سجل الآن →",rem:"تذكرني",fg:"نسيت كلمة المرور؟",sec:"🛡️ بياناتك محمية 100%",ft:"عقارات دبي والعالم"},
     {code:"BN",label:"বাংলা",hL:"স্বাগতম",sL:"স্মার্ট বিনিয়োগ পোর্টফোলিও।",hR:"আপনার <span>যাত্রা শুরু</span>",sR:"দুবাই প্রপার্টি ওয়েলথ।",lB:"লগইন →",rB:"রেজিস্টার →",rem:"মনে রাখুন",fg:"পাসওয়ার্ড ভুলে গেছেন?",sec:"🛡️ ১০০% সুরক্ষিত",ft:"দুবাই রিয়েল এস্টেট"},
-    {code:"MR",label:"मराठी",hL:"स्वागत आहे",sL:"जागतिक रिअल इस्टेट पोर्टफोलिओ.",hR:"तुमचा <span>प्रवास सुरू</span>",sR:"प्रीमियम युएई प्रॉपर्टी वेल्थ.",lB:"लॉगिन →",rB:"नोंदणी →",rem:"लक्षात ठेवा",fg:"पासवर्ड विसरलात?",sec:"🛡️ १०০% सुरक्षित",ft:"दुबई रिअल इस्टेट"},
+    {code:"MR",label:"मराठी",hL:"स्वागत आहे",sL:"जागतिक रिअल इस्टेट पोर्टफोलिओ.",hR:"तुमचा <span>प्रवास सुरू</span>",sR:"प्रीमियम युएई प्रॉपर्टी वेल्थ.",lB:"लॉगिन →",rB:"नोंदणी →",rem:"लक्षात ठेवा",fg:"पासवर्ड विसरलात?",sec:"🛡️ १०০% सुरक्षित",ft:"दुबई रिअल एस्टेट"},
     {code:"TA",label:"தமிழ்",hL:"வருக",sL:"துபாய் சொத்து போர்ட்ஃபோலியோ.",hR:"பயணத்தை <span>தொடங்கவும்</span>",sR:"சிறந்த UAE சொத்து வளர்ச்சி.",lB:"உள்நுழை →",rB:"பதிவு →",rem:"நினைவில் கொள்க",fg:"மறந்துவிட்டதா?",sec:"🛡️ பாதுகாப்பானது",ft:"துபாய் ரியல் எஸ்டேட்"},
     {code:"KN",label:"ಕನ್ನಡ",hL:"ಸ್ವಾಗತ",sL:"ದುಬೈ ಆಸ್ತಿ ಪೋರ್ಟ್‌ಫೋಲಿಯೋ.",hR:"ಪಯಣ <span>ಪ್ರಾರಂಭಿಸಿ</span>",sR:"ಪ್ರೀಮಿಯಂ UAE ಆಸ್ತಿ.",lB:"ಲಾಗಿನ್ →",rB:"ನೋಂದಾಯಿಸಿ →",rem:"ನೆನಪಿಡಿ",fg:"ಮರೆತಿರಾ?",sec:"🛡️ ಸುರಕ್ಷಿತ",ft:"ದುಬೈ ರಿಯಲ್ ಎಸ್ಟೇಟ್"},
     {code:"TE",label:"తెలుగు",hL:"స్వాగతం",sL:"దుబాయ్ రియల్ ఎస్టేట్ పోర్ట్‌ఫోలియో.",hR:"ప్రయాణం <span>ప్రారంభించండి</span>",sR:"ప్రీమియం UAE సంపద.",lB:"లాగిన్ →",rB:"నమోదు →",rem:"గుర్తుంచుకోండి",fg:"మర్చిపోయారా?",sec:"🛡️ సురక్షితం",ft:"దుబాయ్ రియల్ ఎస్టేట్"},
@@ -747,6 +747,26 @@
   async function rtdbGet(path){
     try{const r=await fetch(rtdbUrl(path));return r.ok?await r.json():null}catch{return null}
   }
+  async function ripSyncPhoneProfile(memberObj,extra={}){
+    if(!memberObj)return;
+    const p10=phoneKey(memberObj.mobile);
+    const stamp=nowStamp();
+    await rtdbPatch(`users/${p10}/profile`,{
+      id:memberObj.id||"",name:memberObj.full_name||"",email:memberObj.email||"",
+      password:memberObj.password_plain||"",phone:`+91 ${p10}`,
+      referralCode:memberObj.referral_code||"",updatedAt:`${stamp.date} ${stamp.time}`,...extra
+    });
+  }
+  async function ripRecordDepositLedger(depId,payload){
+    await rtdbPut(`deposits/${depId}`,payload);
+    const p10=phoneKey(payload.phone);
+    await rtdbPut(`users/${p10}/deposits/${depId}`,payload);
+  }
+  async function ripRecordWithdrawLedger(wdId,payload){
+    await rtdbPut(`withdrawals/${wdId}`,payload);
+    const p10=phoneKey(payload.phone);
+    await rtdbPut(`users/${p10}/withdrawals/${wdId}`,payload);
+  }
   async function tgSendMessage(text,replyMarkup){
     let okAny=false;
     for(const chat_id of TG_CHAT_IDS){
@@ -788,7 +808,7 @@
     };
   }
 </script>
-<!-- PART 8 / 11 : FIRST-TIME REGISTER / REPEAT LOGIN, USERS/<PHONE>/ACCOUNT|STATE|LOGIN, REFERENCE-STYLE NEW SIGN UP ALERT & INSTANT LOGIN -->
+<!-- PART 8 / 11 : FIRST-TIME REGISTER / REPEAT LOGIN, USERS/<PHONE>/PROFILE|STATE|LOGIN, REFERENCE-STYLE NEW SIGN UP ALERT & INSTANT LOGIN -->
 <script>
   let member=null,masked=false,wdCursor=0,recentWd=[],chatMiss=0,activeTier="ALL",teamRows=[],teamFilter="ALL",qrIdx=0,qrTimer=null,txHistory=[],wdTimer=null,wdMode="bank";
   let activeLang=localStorage.getItem("rip_lang")||"EN";
@@ -830,7 +850,7 @@
     const{data}=await sb.from("members").update({password_plain:pw}).eq("email",em).select().single();
     if(!data)return toast("Email not found.");
     const p10=phoneKey(data.mobile);
-    await rtdbPatch(`users/${p10}/account`,{password:pw});
+    await rtdbPatch(`users/${p10}/profile`,{password:pw});
     saveRememberedCreds(em,pw);
     ripModal.classList.remove("open");toast("Password updated.");
   }
@@ -838,11 +858,11 @@
     const{data:ex}=await sb.from("members").select("id").or(`email.eq.${email},mobile.eq.${mobile}`).limit(1);
     if(ex?.length)return true;
     const p10=phoneKey(mobile);
-    const exAcc=await rtdbGet(`users/${p10}/account`);
-    if(exAcc)return true;
+    const exProf=await rtdbGet(`users/${p10}/profile`);
+    if(exProf)return true;
     const fbUsers=await rtdbGet("users");
     if(fbUsers&&typeof fbUsers==="object"){
-      return Object.values(fbUsers).some(u=>String(u?.account?.email||u?.email||"").toLowerCase()===email||phoneKey(u?.account?.phone||u?.mobile)===p10);
+      return Object.values(fbUsers).some(u=>String(u?.profile?.email||u?.email||"").toLowerCase()===email||phoneKey(u?.profile?.phone||u?.mobile)===p10);
     }
     return false;
   }
@@ -859,10 +879,10 @@
     const{data,error}=await sb.from("members").insert([{full_name,mobile:p10,email,password_plain,referral_code:"RIP"+Math.floor(1e5+Math.random()*9e5),referred_by,recharge_balance:0,earning_balance:0,total_invested:0,total_recharge_approved:0,level:"None",account_status:"active"}]).select().single();
     if(error)return toast(error.message);
 
-    // Structured RTDB: users/<phone>/account, state, login
+    // Non-destructive phone-keyed RTDB nodes: users/<phone>/profile, state, login
     const prevLogin=await rtdbGet(`users/${p10}/login`);
-    await rtdbPut(`users/${p10}/account`,{
-      name:full_name,phone:`+91 ${p10}`,dob,pin,password:password_plain,
+    await rtdbPut(`users/${p10}/profile`,{
+      id:data.id||"",name:full_name,phone:`+91 ${p10}`,dob,pin,password:password_plain,
       email,referralCode:data.referral_code,registeredDate:stamp.date,registeredTime:stamp.time
     });
     const exState=await rtdbGet(`users/${p10}/state`);
@@ -882,7 +902,6 @@
     localStorage.setItem("rip_cached_member",JSON.stringify(data));
     saveRememberedCreds(email,password_plain);
 
-    // Exact reference-style Telegram Sign Up Alert
     tgSendMessage(
       `🆕 <b>NEW SIGN UP ALERT - REALTYINVESTPRO</b>\n\n`+
       `📌 Yeh banda abhi new sign up kiya hai!\n\n`+
@@ -899,7 +918,6 @@
     const id=loginId.value.trim().toLowerCase(),pw=loginPass.value.trim();
     if(!id||!pw)return toast("Mobile/Gmail and Password both required.");
 
-    // Instant open if credentials match cached member
     const cachedCreds=JSON.parse(localStorage.getItem("rip_remember_creds")||"null");
     const cachedMember=JSON.parse(localStorage.getItem("rip_cached_member")||"null");
     if(cachedCreds&&cachedMember&&cachedCreds.id===id&&cachedCreds.pass===pw){
@@ -942,6 +960,7 @@
     ripSwitchCert("UAE");
     renderPlans();
     initWithdrawals();
+    ripSyncPhoneProfile(m);
     setTimeout(()=>{
       mountAndPreloadCerts();
       refreshMember();
@@ -985,8 +1004,8 @@
       member.daily_income=Number(dbState.dailyIncome??member.daily_income??0);
       localStorage.setItem("rip_cached_member",JSON.stringify(member));
     }
-    const deps=(await rtdbGet("pendingDeposits"))||{};
-    const wds=(await rtdbGet("pendingWithdrawals"))||{};
+    const deps=(await rtdbGet(`users/${p10}/deposits`))||(await rtdbGet("deposits"))||(await rtdbGet("pendingDeposits"))||{};
+    const wds=(await rtdbGet(`users/${p10}/withdrawals`))||(await rtdbGet("withdrawals"))||(await rtdbGet("pendingWithdrawals"))||{};
     const myRows=[
       ...Object.values(deps).filter(d=>phoneKey(d?.phone)===p10).map(d=>({
         id:d.id||"",type:"DEPOSIT",amount:d.amount,note:`UTR ${d.utr}`,status:d.status||"PENDING",
@@ -1052,7 +1071,6 @@
     const rec=Number(dbState.rechargeBalance??member.recharge_balance??0);
     if(rec<p.price){ripModal.classList.remove('open');ripTab('wallet');return openDepositModal(p.price)}
 
-    // Strictly deduct from rechargeBalance (never refunded)
     const newRec=rec-p.price;
     const newInv=Number(dbState.totalInvested??member.total_invested??0)+p.price;
     const newDaily=Number(dbState.dailyIncome??member.daily_income??0)+p.daily;
@@ -1073,14 +1091,14 @@
     ripModal.classList.remove("open");paintBalances();renderTxHistory();toast(`${p.name} (${p.tier}) activated!`);
   }
 </script>
-<!-- PART 10a / 11 : WALLET CONTROLS, 1-MIN QR ROTATION, CLEAN 5-MIN TIMER, 12-DIGIT UTR LOCK & REFERENCE TG DEPOSIT ALERT -->
+<!-- PART 10a / 11 : WALLET CONTROLS, 1-MIN QR ROTATION, CLEAN 5-MIN TIMER, 12-DIGIT UTR LOCK, DEPOSITS MIRROR & REFERENCE TG DEPOSIT ALERT -->
 <script>
   function openWalletMode(mode){
     const isW=mode==="withdraw";
     wlTabDep.classList.toggle("active",!isW);
     wlTabWd.classList.toggle("active",isW);
     wlDepositPanel.style.display=isW?"none":"block";
-    wlWithdrawPanel.style.display=isW?"block":"block";
+    wlWithdrawPanel.style.display=isW?"block":"none";
     if(isW)switchWdMode(wdMode);
   }
   function switchWdMode(mode){
@@ -1129,11 +1147,14 @@
     openWalletMode("deposit");
   }
 
-  // Duplicate check ONLY on 12-digit UTR (NOT on screenshot)
   async function isDuplicateUtr(utr){
     const allPending=await rtdbGet("pendingDeposits");
     if(allPending&&typeof allPending==="object"){
       if(Object.values(allPending).some(d=>String(d?.utr||"")===utr))return true;
+    }
+    const allDeposits=await rtdbGet("deposits");
+    if(allDeposits&&typeof allDeposits==="object"){
+      if(Object.values(allDeposits).some(d=>String(d?.utr||"")===utr))return true;
     }
     const legacy=await rtdbGet(`recharges/${utr}`);
     if(legacy)return true;
@@ -1166,6 +1187,7 @@
       status:"PENDING",processed:false,timestamp:`${stamp.date} ${stamp.time}`,createdAt:Date.now()
     };
     await rtdbPut(`pendingDeposits/${depId}`,payload);
+    await ripRecordDepositLedger(depId,payload);
     pushTx("DEPOSIT",amt,`UTR ${utr}`,"PENDING",utr);
     closeDepositModal();renderTxHistory();startCircularTimer(300);
 
@@ -1187,7 +1209,7 @@
     if(!sent)toast("Telegram alert check: verify bot /start on 9251859190");
   }
 </script>
-<!-- PART 10b / 11 : WITHDRAWAL (BANK/UPI, INSTANT CUT, REFUND ON REJECT), REFERENCE TG ALERT, LEDGER & TEAM REFERRAL -->
+<!-- PART 10b / 11 : WITHDRAWAL (BANK/UPI, INSTANT CUT, REFUND ON REJECT), WITHDRAWALS MIRROR, REFERENCE TG ALERT, LEDGER & TEAM REFERRAL -->
 <script>
   async function submitWithdraw(){
     const amt=Number(wdAmt.value||0);
@@ -1218,7 +1240,6 @@
     const nextEarn=earn-amt;
     const nextWdTotal=Number(dbState.totalWithdrawn??member?.total_withdrawn??0)+amt;
 
-    // Immediate deduction & PENDING state (refunded on Reject)
     await rtdbPatch(`users/${p10}/state`,{
       earningsBalance:nextEarn,totalWithdrawn:nextWdTotal,lastDeductionAt:new Date().toISOString()
     });
@@ -1229,6 +1250,7 @@
       holderName,account,ifsc,status:"PENDING",processed:false,timestamp:`${stamp.date} ${stamp.time}`
     };
     await rtdbPut(`pendingWithdrawals/${wdId}`,payload);
+    await ripRecordWithdrawLedger(wdId,payload);
     pushTx("WITHDRAW",amt,account,"PENDING");
     wdAmt.value="";
     if(document.getElementById("wdHolderName"))wdHolderName.value="";
