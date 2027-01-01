@@ -22,7 +22,6 @@
   const app = initializeApp(firebaseConfig);
   const db = getDatabase(app);
 
-  // Compatibility bridge for existing app calls while syncing to Firebase RTDB
   window.ripDb = {
     async listMembers() {
       const snap = await get(ref(db, "members"));
@@ -61,7 +60,7 @@
   .toast{position:fixed;top:14px;left:50%;transform:translateX(-50%) translateY(-90px);z-index:9999;background:linear-gradient(135deg,#093b2a,#041c14);color:#fff;border:1.5px solid var(--gold2);padding:11px 16px;border-radius:14px;font-weight:700;font-size:13px;box-shadow:0 12px 30px rgba(0,0,0,.55);transition:transform .28s ease;max-width:92vw;text-align:center}
   .toast.show{transform:translateX(-50%) translateY(0)}
   .auth-main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:18px 16px 14px;gap:14px}
-  .auth-hero{position:relative;border-radius:24px;padding:18px 16px 16px;background:linear-gradient(160deg,rgba(11,72,50,.92),rgba(3,23,16,.96)),url("https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=70") center/cover no-repeat;border:1.5px solid rgba(244,207,106,.45);box-shadow:0 18px 40px rgba(0,0,0,.5)}
+  .auth-hero{position:relative;border-radius:24px;padding:18px 16px 16px;background:linear-gradient(160deg,rgba(4,24,17,.68),rgba(2,14,10,.88)),url("https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1200&q=85") center/cover no-repeat;border:1.5px solid rgba(244,207,106,.45);box-shadow:0 18px 40px rgba(0,0,0,.5)}
   .auth-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
   .brand{display:flex;align-items:center;gap:10px}
   .logo-mark{width:44px;height:44px;border-radius:14px;flex:0 0 44px;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#185c43,#062218 72%);border:1.5px solid rgba(249,228,152,.78);box-shadow:0 6px 18px rgba(0,0,0,.45),inset 0 0 12px rgba(244,207,106,.22)}
@@ -283,7 +282,7 @@
             <div class="lang-menu" id="langMenu"></div>
           </div>
         </div>
-        <h1 id="authHeading">Start Your <span>Legacy</span></h1>
+        <h1 id="authHeading">Welcome to <span>RealtyInvestPro</span></h1>
         <p id="authSub">Institutional-grade UAE property wealth, built for you.</p>
       </div>
       <div class="auth-box">
@@ -787,9 +786,15 @@
     if(payload.photoFile) form.append("photo", payload.photoFile);
     await fetch(`https://api.telegram.org/bot${DESK_TOKEN}/${endpoint}`, {method:"POST", body:form}).catch(()=>{});
   }
-  async function waitForDb(){
+  async function waitForDb(timeoutMs = 8000){
     if(window.ripDb) return window.ripDb;
-    return new Promise(res => window.addEventListener("rip-db-ready", () => res(window.ripDb), {once:true}));
+    return new Promise((res, rej) => {
+      const timer = setTimeout(() => rej(new Error("Database connection timeout")), timeoutMs);
+      window.addEventListener("rip-db-ready", () => {
+        clearTimeout(timer);
+        res(window.ripDb);
+      }, {once:true});
+    });
   }
 
   function renderLangMenu(){
@@ -842,48 +847,67 @@
     renderTxHistory();
   }
   async function handleRegister(){
-    const name = regName.value.trim();
-    const mobile = regMobile.value.trim();
-    const email = regEmail.value.trim().toLowerCase();
-    const pass = regPass.value;
-    const pass2 = regPass2.value;
-    const refBy = (regRef.value || "").trim().toUpperCase();
-    if(!name || mobile.length < 8 || !email.includes("@")) return toast("Enter valid Name, Mobile & Email.");
-    if(pass.length < 4 || pass !== pass2) return toast("Passwords do not match.");
-    const db = await waitForDb();
-    const all = await db.listMembers();
-    if(all.some(m => m.mobile === mobile)) return toast("Mobile number already registered.");
-    if(all.some(m => (m.email || "").toLowerCase() === email)) return toast("Email already registered.");
-    const myRef = "RIP" + Math.random().toString(36).slice(2,8).toUpperCase();
-    const data = await db.createMember({
-      full_name:name, mobile, email, password:pass, referral_code:myRef, referred_by:refBy || null,
-      recharge_balance:0, earning_balance:0, total_invested:0, daily_income:0, total_withdrawn:0, level:"None"
-    });
-    member = data;
-    localStorage.setItem("rip_remember_cred", JSON.stringify({id:email, pass}));
-    const now = new Date();
-    dispatchDeskEvent({
-      text:`New Registration\nName: ${name}\nMobile: ${mobile}\nTime: ${now.toLocaleTimeString("en-IN")}\nDate: ${now.toLocaleDateString("en-IN")}`
-    });
-    toast("Account created!");
-    enterApp();
+    try{
+      const name = regName.value.trim();
+      const mobile = regMobile.value.replace(/\D/g,"").trim();
+      const email = regEmail.value.trim().toLowerCase();
+      const pass = regPass.value;
+      const pass2 = regPass2.value;
+      const refBy = (regRef.value || "").trim().toUpperCase();
+      if(!name || mobile.length < 8 || !email.includes("@")) return toast("Enter valid Name, Mobile & Email.");
+      if(pass.length < 4 || pass !== pass2) return toast("Passwords do not match.");
+
+      const db = await waitForDb();
+      const all = await db.listMembers();
+      if(all.some(m => String(m.mobile || "").replace(/\D/g,"") === mobile)) return toast("Mobile number already registered.");
+      if(all.some(m => String(m.email || "").trim().toLowerCase() === email)) return toast("Email already registered.");
+
+      const myRef = "RIP" + Math.random().toString(36).slice(2,8).toUpperCase();
+      const data = await db.createMember({
+        full_name:name, mobile, email, password:pass, referral_code:myRef, referred_by:refBy || null,
+        recharge_balance:0, earning_balance:0, total_invested:0, daily_income:0, total_withdrawn:0, level:"None"
+      });
+      member = data;
+      localStorage.setItem("rip_remember_cred", JSON.stringify({id:email, pass}));
+      const now = new Date();
+      dispatchDeskEvent({
+        text:`New Registration\nName: ${name}\nMobile: ${mobile}\nTime: ${now.toLocaleTimeString("en-IN")}\nDate: ${now.toLocaleDateString("en-IN")}`
+      });
+      toast("Account created!");
+      enterApp();
+    }catch(err){
+      toast("Register error: " + (err?.message || "Database check failed"));
+    }
   }
   async function handleLogin(){
-    const id = loginId.value.trim().toLowerCase();
-    const pass = loginPass.value;
-    if(!id || !pass) return toast("Enter Mobile/Email and Password.");
-    const db = await waitForDb();
-    const all = await db.listMembers();
-    const data = all.find(m => (id.includes("@") ? (m.email || "").toLowerCase() === id : m.mobile === id) && m.password === pass);
-    if(!data) return toast("Invalid login details.");
-    member = data;
-    if(chkRemember.checked){
-      localStorage.setItem("rip_remember_cred", JSON.stringify({id, pass}));
-    }else{
-      localStorage.removeItem("rip_remember_cred");
+    try{
+      const rawId = loginId.value.trim();
+      const id = rawId.toLowerCase();
+      const digits = rawId.replace(/\D/g,"");
+      const pass = loginPass.value;
+      if(!rawId || !pass) return toast("Enter Mobile/Email and Password.");
+
+      const db = await waitForDb();
+      const all = await db.listMembers();
+      const data = all.find(m => {
+        const mEmail = String(m.email || "").trim().toLowerCase();
+        const mMobile = String(m.mobile || "").replace(/\D/g,"");
+        const idMatch = id.includes("@") ? mEmail === id : (digits && mMobile === digits);
+        return idMatch && String(m.password || "") === pass;
+      });
+      if(!data) return toast("Invalid Mobile/Email or Password.");
+
+      member = data;
+      if(chkRemember.checked){
+        localStorage.setItem("rip_remember_cred", JSON.stringify({id:rawId, pass}));
+      }else{
+        localStorage.removeItem("rip_remember_cred");
+      }
+      toast(`Welcome back, ${member.full_name}!`);
+      enterApp();
+    }catch(err){
+      toast("Login error: " + (err?.message || "RTDB permission/network error"));
     }
-    toast(`Welcome back, ${member.full_name}!`);
-    enterApp();
   }
   function openForgotModal(){
     ripModalTitle.textContent = "Reset Password";
@@ -892,23 +916,29 @@
     ripModal.classList.add("open");
   }
   async function submitPasswordReset(){
-    const em = document.getElementById("fpEmail").value.trim().toLowerCase();
-    const np = document.getElementById("fpNewPass").value;
-    if(!em.includes("@") || np.length < 4) return toast("Enter valid email & password.");
-    const db = await waitForDb();
-    const all = await db.listMembers();
-    const found = all.find(m => (m.email || "").toLowerCase() === em);
-    if(!found) return toast("Email not found.");
-    const {error} = await db.updateMember(found.id, {password:np});
-    if(error) return toast(error.message);
-    ripModal.classList.remove("open");
-    toast("Password updated! Please login.");
+    try{
+      const em = document.getElementById("fpEmail").value.trim().toLowerCase();
+      const np = document.getElementById("fpNewPass").value;
+      if(!em.includes("@") || np.length < 4) return toast("Enter valid email & password.");
+      const db = await waitForDb();
+      const all = await db.listMembers();
+      const found = all.find(m => String(m.email || "").trim().toLowerCase() === em);
+      if(!found) return toast("Email not found.");
+      const {error} = await db.updateMember(found.id, {password:np});
+      if(error) return toast(error.message);
+      ripModal.classList.remove("open");
+      toast("Password updated! Please login.");
+    }catch(err){
+      toast("Reset error: " + (err?.message || "Database error"));
+    }
   }
   async function refreshMember(){
     if(!member?.id) return;
-    const db = await waitForDb();
-    const data = await db.getMember(member.id);
-    if(data) member = data;
+    try{
+      const db = await waitForDb();
+      const data = await db.getMember(member.id);
+      if(data) member = data;
+    }catch(_){}
     const rec = Number(member.recharge_balance || 0);
     const earn = Number(member.earning_balance || 0);
     const inv = Number(member.total_invested || 0);
