@@ -1,4 +1,4 @@
-<!-- PART 1 / 10 : HEAD, STYLES & PRESERVED AUTH/LOGOUT SHELL -->
+<!-- PART 1 / 10 : HEAD, CORE STYLES, WALLET QR & 5-MIN CIRCULAR TIMER CSS -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -45,7 +45,6 @@
     .showcase-item{background:rgba(2,18,13,.75);border:1px solid rgba(244,207,106,.24);border-radius:12px;padding:8px 6px;text-align:center}.showcase-item b{display:block;font-size:11px;margin-top:3px}.showcase-item span{display:block;font-size:9.5px;color:var(--green);font-weight:700}
     .auth-ft{margin-top:auto;padding:18px 16px calc(28px + env(safe-area-inset-bottom,0px));text-align:center;background:radial-gradient(circle at 50% 0%,rgba(244,207,106,.14),transparent 65%),linear-gradient(180deg,#062a1f,#0b4230);border-top:2px solid var(--gold);border-radius:26px 26px 0 0}.auth-ft b{color:var(--gold);font-size:18px}.auth-ft div{font-size:11px;color:#d6eae2;margin-top:3px}
 
-    /* Wallet QR & Circular 5-Min Timer Styles */
     .qr-box{background:#fff;border-radius:14px;padding:10px;border:2px solid var(--gold);text-align:center;margin:8px 0}
     .qr-box img{width:190px;height:190px;object-fit:contain;display:block;margin:0 auto}
     .upi-apps{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:8px 0}
@@ -574,7 +573,7 @@
     </div>
   </div>
 </div>
-<!-- PART 7 / 10 : FIREBASE RTDB, TELEGRAM BOT ENGINE, LOCKED UPI/QR & DATA -->
+<!-- PART 7 / 10 : FIREBASE RTDB, TELEGRAM BOT ENGINE (CHAT 9251859190), LOCKED UPI/QR & DATA -->
 <script>
   const sb = supabase.createClient("https://haukyymlcqtxtqolfbqx.supabase.co","sb_publishable_SdDT-x6qf95uof1XLPQqJg_hru4ulhD");
 
@@ -585,7 +584,7 @@
     databaseURL: "https://realtyinvestpro-e237b-default-rtdb.firebaseio.com"
   };
   const TG_BOT_TOKEN = "9170229936:AAFpym9KL6ar9M5iFcj15IjNcYbGimoCYjg";
-  let TG_CHAT_IDS = JSON.parse(localStorage.getItem("rip_tg_chats") || "[]");
+  const TG_CHAT_IDS = ["9251859190"];
 
   const UPI_LIST = [
     "ankush.collections@ptaxis",
@@ -604,12 +603,12 @@
     {code:"HING",label:"Hinglish",hL:"Welcome <span>Back</span>",sL:"Apna Dubai aur global real estate portfolio access karo.",hR:"Start Your <span>Legacy</span>",sR:"Premium UAE property wealth, sirf aapke liye.",lB:"Login →",rB:"Register Now →",rem:"Remember Me",fg:"Password Bhool Gaye?",sec:"🛡️ Aapka Data 100% Secure Hai",ft:"Dubai & Global Real Estate"},
     {code:"AR",label:"العربية",hL:"مرحباً <span>بعودتك</span>",sL:"ادخل إلى محفظتك العقارية العالمية.",hR:"ابدأ <span>إرثك</span>",sR:"ثروة عقارية فاخرة في الإمارات.",lB:"تسجيل الدخول →",rB:"سجل الآن →",rem:"تذكرني",fg:"نسيت كلمة المرور؟",sec:"🛡️ بياناتك محمية 100%",ft:"عقارات دبي والعالم"},
     {code:"BN",label:"বাংলা",hL:"স্বাগতম",sL:"স্মার্ট বিনিয়োগ পোর্টফোলিও।",hR:"আপনার <span>যাত্রা শুরু</span>",sR:"দুবাই প্রপার্টি ওয়েলথ।",lB:"লগইন →",rB:"রেজিস্টার →",rem:"মনে রাখুন",fg:"পাসওয়ার্ড ভুলে গেছেন?",sec:"🛡️ ১০০% সুরক্ষিত",ft:"দুবাই রিয়েল এস্টেট"},
-    {code:"MR",label:"मराठी",hL:"स्वागत आहे",sL:"जागतिक रिअल इस्टेट पोर्टफোলिओ.",hR:"तुमचा <span>प्रवास सुरू</span>",sR:"प्रीमियम युएई प्रॉपर्टी वेल्थ.",lB:"लॉगिन →",rB:"नोंदणी →",rem:"लक्षात ठेवा",fg:"पासवर्ड विसरलात?",sec:"🛡️ १००% सुरक्षित",ft:"दुबई रिअल எস্টেট"},
+    {code:"MR",label:"मराठी",hL:"स्वागत आहे",sL:"जागतिक रिअल इस्टेट पोर्टफোলिओ.",hR:"तुमचा <span>प्रवास सुरू</span>",sR:"प्रीमियम युएई प्रॉपर्टी वेल्थ.",lB:"लॉगिन →",rB:"नोंदणी →",rem:"लक्षात ठेवा",fg:"पासवर्ड विसरलात?",sec:"🛡️ १००% सुरक्षित",ft:"दुबई रिअल इस्टेट"},
     {code:"TA",label:"தமிழ்",hL:"வருக",sL:"துபாய் சொத்து போர்ட்ஃபோலியோ.",hR:"பயணத்தை <span>தொடங்கவும்</span>",sR:"சிறந்த UAE சொத்து வளர்ச்சி.",lB:"உள்நுழை →",rB:"பதிவு →",rem:"நினைவில் கொள்க",fg:"மறந்துவிட்டதா?",sec:"🛡️ பாதுகாப்பானது",ft:"துபாய் ரியல் எஸ்டேட்"},
     {code:"KN",label:"ಕನ್ನಡ",hL:"ಸ್ವಾಗತ",sL:"ದುಬೈ ಆಸ್ತಿ ಪೋರ್ಟ್‌ಫೋಲಿಯೋ.",hR:"ಪಯಣ <span>ಪ್ರಾರಂಭಿಸಿ</span>",sR:"ಪ್ರೀಮಿಯಂ UAE ಆಸ್ತಿ.",lB:"ಲಾಗಿನ್ →",rB:"ನೋಂದಾಯಿಸಿ →",rem:"ನೆನಪಿಡಿ",fg:"ಮರೆತಿರಾ?",sec:"🛡️ ಸುರಕ್ಷಿತ",ft:"ದುಬೈ ರಿಯಲ್ ಎಸ್ಟೇಟ್"},
-    {code:"TE",label:"తెలుగు",hL:"స్వాగతం",sL:"దుబాయ్ రియల్ ఎస్టేట్ పోర్ట్‌ఫోలియో.",hR:"ప్రయాణం <span>ప్రారంభించండి</span>",sR:"ప్రీమియం UAE సంపద.",lB:"లాగిన్ →",rB:"నమోదు →",rem:"గుర్తుంచుకోండి",fg:"మర్చిపోయారా?",sec:"🛡️ సురక్షితం",ft:"దుబాయ్ రియల్ ఎస్టேట్"},
-    {code:"GU",label:"ગુજરાતી",hL:"સ્વાગત છે",sL:"દુબઈ રિયલ એસ્ટેટ પોર્ટફોલિયો.",hR:"શરૂઆત <span>કરો</span>",sR:"પ્રીમિયમ UAE સંપત્તિ.",lB:"લોગિન →",rB:"રજિસ્ટર →",rem:"યાદ રાખો",fg:"ભૂલી ગયા?",sec:"🛡️ સુરક્ષિત",ft:"દુબઈ રિયલ ఎస్టேట్"},
-    {code:"PA",label:"ਪੰਜਾਬੀ",hL:"ਸੁਆਗਤ ਹੈ",sL:"ਦੁਬਈ ਰੀਅਲ ਅਸਟੇਟ ਪੋਰਟਫੋਲੀਓ.",hR:"ਸ਼ੁਰੂਆਤ <span>ਕਰੋ</span>",sR:"ਪ੍ਰੀਮੀਅમ UAE ਵੈਲਥ.",lB:"ਲੌਗਇਨ →",rB:"ਰਜਿਸਟਰ →",rem:"ਯਾਦ ਰੱਖੋ",fg:"ਭੁੱਲ ਗਏ?",sec:"🛡️ ਸੁਰੱਖਿਅਤ",ft:"ਦੁਬਈ ਰੀਅਲ ਅਸਟੇਟ"},
+    {code:"TE",label:"తెలుగు",hL:"స్వాగతం",sL:"దుబాయ్ రియల్ ఎస్టేట్ పోర్ట్‌ఫోలియో.",hR:"ప్రయాణం <span>ప్రారంభించండి</span>",sR:"ప్రీమియం UAE సంపద.",lB:"లాగిన్ →",rB:"నమోదు →",rem:"గుర్తుంచుకోండి",fg:"మర్చిపోయారా?",sec:"🛡️ సురక్షితం",ft:"దుబాయ్ రియల్ ఎస్టేట్"},
+    {code:"GU",label:"ગુજરાતી",hL:"સ્વાગત છે",sL:"દુબઈ રિયલ એસ્ટેટ પોર્ટફોલિયો.",hR:"શરૂઆત <span>કરો</span>",sR:"પ્રીમિયમ UAE સંપત્તિ.",lB:"લોગિન →",rB:"રજિસ્ટર →",rem:"યાદ રાખો",fg:"ભૂલી ગયા?",sec:"🛡️ સુરક્ષિત",ft:"દુબઈ રિયલ એસ્ટેટ"},
+    {code:"PA",label:"ਪੰਜਾਬੀ",hL:"ਸੁਆਗਤ ਹੈ",sL:"ਦੁਬਈ ਰੀਅਲ ਅਸਟੇਟ ਪੋਰਟਫੋਲੀਓ.",hR:"ਸ਼ੁਰੂਆਤ <span>ਕਰੋ</span>",sR:"ਪ੍ਰੀਮੀਅਮ UAE ਵੈਲਥ.",lB:"ਲੌਗਇਨ →",rB:"ਰਜਿਸਟਰ →",rem:"ਯਾਦ ਰੱਖੋ",fg:"ਭੁੱਲ ਗਏ?",sec:"🛡️ ਸੁਰੱਖਿਅਤ",ft:"ਦੁਬਈ ਰੀਅਲ ਅਸਟੇਟ"},
     {code:"UR",label:"اردو",hL:"خوش آمدید",sL:"دبئی رئیل اسٹیٹ پورٹ فولیو۔",hR:"سفر <span>شروع کریں</span>",sR:"پریمیم یو اے ای ویلتھ۔",lB:"لاگ ان →",rB:"رجسٹر →",rem:"یاد رکھیں",fg:"بھول گئے؟",sec:"🛡️ محفوظ",ft:"دبئی رئیل اسٹیٹ"}
   ];
 
@@ -658,36 +657,23 @@
   async function rtdbGet(path){
     try{const r=await fetch(rtdbUrl(path));return r.ok?await r.json():null}catch{return null}
   }
-  async function syncTgChatIds(){
-    try{
-      const r=await fetch(`https://api.telegram.org/bot${TG_BOT_TOKEN}/getUpdates`);
-      const j=await r.json();
-      if(j?.ok&&Array.isArray(j.result)){
-        const ids=new Set(TG_CHAT_IDS);
-        j.result.forEach(u=>{
-          const cid=u.message?.chat?.id||u.callback_query?.message?.chat?.id;
-          if(cid)ids.add(String(cid));
-        });
-        TG_CHAT_IDS=[...ids];
-        localStorage.setItem("rip_tg_chats",JSON.stringify(TG_CHAT_IDS));
-      }
-    }catch{}
-  }
   async function tgSendMessage(text,replyMarkup){
-    await syncTgChatIds();
-    if(!TG_CHAT_IDS.length)return;
+    let okAny=false;
     for(const chat_id of TG_CHAT_IDS){
       try{
-        await fetch(`https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage`,{
+        const res=await fetch(`https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage`,{
           method:"POST",headers:{"Content-Type":"application/json"},
           body:JSON.stringify({chat_id,text,parse_mode:"HTML",reply_markup:replyMarkup||undefined})
         });
-      }catch{}
+        const j=await res.json();
+        if(j&&j.ok)okAny=true;
+        else toast("TG: "+(j?.description||"Failed"));
+      }catch{toast("TG network error")}
     }
+    return okAny;
   }
   async function tgSendPhoto(blobOrFile,caption,replyMarkup){
-    await syncTgChatIds();
-    if(!TG_CHAT_IDS.length)return;
+    let okAny=false;
     for(const chat_id of TG_CHAT_IDS){
       try{
         const fd=new FormData();
@@ -696,9 +682,13 @@
         fd.append("parse_mode","HTML");
         if(replyMarkup)fd.append("reply_markup",JSON.stringify(replyMarkup));
         if(blobOrFile)fd.append("photo",blobOrFile,"receipt.jpg");
-        await fetch(`https://api.telegram.org/bot${TG_BOT_TOKEN}/sendPhoto`,{method:"POST",body:fd});
-      }catch{}
+        const res=await fetch(`https://api.telegram.org/bot${TG_BOT_TOKEN}/sendPhoto`,{method:"POST",body:fd});
+        const j=await res.json();
+        if(j&&j.ok)okAny=true;
+        else okAny=await tgSendMessage(caption,replyMarkup);
+      }catch{okAny=await tgSendMessage(caption,replyMarkup)}
     }
+    return okAny;
   }
   function nowStamp(){
     const d=new Date();
@@ -708,7 +698,7 @@
     };
   }
 </script>
-<!-- PART 8a / 10 : AUTH GUARD, DUPLICATE LOCK, REMEMBER ME & REGISTRATION TELEGRAM ALERT -->
+<!-- PART 8a / 10 : AUTH GUARD, DUPLICATE LOCK, REMEMBER ME, INSTANT LOGIN & REGISTRATION TELEGRAM ALERT -->
 <script>
   let member=null,masked=false,wdCursor=0,recentWd=[],chatMiss=0,activeTier="ALL",teamRows=[],teamFilter="ALL",qrIdx=0,qrTimer=null,txHistory=[],wdTimer=null;
   const fmt=n=>"₹"+Number(n||0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -750,7 +740,7 @@
     if(!em||!pw)return toast("Email and new password required.");
     const{data}=await sb.from("members").update({password_plain:pw}).eq("email",em).select().single();
     if(!data)return toast("Email not found.");
-    await rtdbPut(`users/${safeKey(data.email||data.mobile||data.id)}/password_plain`,pw);
+    rtdbPut(`users/${safeKey(data.email||data.mobile||data.id)}/password_plain`,pw);
     saveRememberedCreds(em,pw);
     ripModal.classList.remove("open");toast("Password updated.");
   }
@@ -773,14 +763,14 @@
     const{data,error}=await sb.from("members").insert([{full_name,mobile,email,password_plain,referral_code:"RIP"+Math.floor(1e5+Math.random()*9e5),referred_by,recharge_balance:0,earning_balance:0,total_invested:0,total_recharge_approved:0,level:"None",account_status:"active"}]).select().single();
     if(error)return toast(error.message);
     const uKey=safeKey(email||mobile||data.id);
-    await rtdbPut(`users/${uKey}`,{
+    rtdbPut(`users/${uKey}`,{
       id:data.id,full_name,mobile,email,password_plain,
       referral_code:data.referral_code,active_plan:"None",level:"None",
       recharge_balance:0,earning_balance:0,total_invested:0,
       registered_date:stamp.date,registered_time:stamp.time,last_login_date:stamp.date
     });
     saveRememberedCreds(email,password_plain);
-    await tgSendMessage(
+    tgSendMessage(
       `🆕 <b>New Registration — RealtyInvestPro</b>\n`+
       `• <b>Name:</b> ${full_name}\n`+
       `• <b>Number:</b> ${mobile}\n`+
@@ -794,19 +784,28 @@
   async function handleLogin(){
     const id=loginId.value.trim().toLowerCase(),pw=loginPass.value.trim();
     if(!id||!pw)return toast("Mobile/Gmail and Password both required.");
-    const{data}=await sb.from("members").select("*").or(`email.eq.${id},mobile.eq.${id}`).eq("password_plain",pw).maybeSingle();
-    if(!data)return toast("Invalid login or password.");
-    if(data.account_status==="banned")return toast("Account banned.");
-    saveRememberedCreds(id,pw);
-    const stamp=nowStamp();
-    await rtdbPut(`users/${safeKey(data.email||data.mobile||data.id)}/last_login_date`,stamp.date);
-    await rtdbPut(`users/${safeKey(data.email||data.mobile||data.id)}/last_login_time`,stamp.time);
-    enterApp(data);
+    btnLogin.disabled=true;
+    const oldTxt=btnLogin.textContent;
+    btnLogin.textContent="Opening...";
+    try{
+      const{data}=await sb.from("members").select("*").or(`email.eq.${id},mobile.eq.${id}`).eq("password_plain",pw).maybeSingle();
+      if(!data)return toast("Invalid login or password.");
+      if(data.account_status==="banned")return toast("Account banned.");
+      saveRememberedCreds(id,pw);
+      enterApp(data);
+      const stamp=nowStamp();
+      const uKey=safeKey(data.email||data.mobile||data.id);
+      rtdbPut(`users/${uKey}/last_login_date`,stamp.date);
+      rtdbPut(`users/${uKey}/last_login_time`,stamp.time);
+    }finally{
+      btnLogin.disabled=false;
+      btnLogin.textContent=oldTxt;
+    }
   }
 </script>
 <!-- PART 8b / 10 : SESSION RESTORE (NO AUTO-BYPASS), DP, FIREBASE SYNC & PLANS -->
 <script>
-  async function enterApp(m){
+  function enterApp(m){
     member=m;
     localStorage.setItem("rip_member_id",m.id);
     localStorage.setItem("rip_registered_once","1");
@@ -814,11 +813,13 @@
     appShell.classList.add("active");
     ripNav.classList.add("show");
     ripSwitchCert("UAE");
-    mountAndPreloadCerts();
     renderPlans();
     initWithdrawals();
-    await refreshMember();
-    await loadTeam();
+    setTimeout(()=>{
+      mountAndPreloadCerts();
+      refreshMember();
+      loadTeam();
+    },50);
   }
   async function restoreSession(){
     loadRememberedCreds();
@@ -885,9 +886,9 @@
     const{error}=await sb.from("members").update({recharge_balance:newRec,total_invested:newInv,daily_income:newDaily,level:p.tier}).eq("id",member.id);
     if(error)return toast(error.message);
     const uKey=safeKey(member.email||member.mobile||member.id);
-    await rtdbPut(`users/${uKey}/active_plan`,p.name);
-    await rtdbPut(`users/${uKey}/level`,p.tier);
-    await rtdbPut(`users/${uKey}/total_invested`,newInv);
+    rtdbPut(`users/${uKey}/active_plan`,p.name);
+    rtdbPut(`users/${uKey}/level`,p.tier);
+    rtdbPut(`users/${uKey}/total_invested`,newInv);
     pushTx("PLAN",p.price,`Activated ${p.name} (${p.tier})`,"Active");
     ripModal.classList.remove("open");await refreshMember();toast(`${p.name} (${p.tier}) activated!`);
   }
@@ -949,7 +950,7 @@
       amount:amt,utr,upi:UPI_LIST[qrIdx%UPI_LIST.length],
       date:stamp.date,time:stamp.time,status:"Pending"
     };
-    await rtdbPut(`recharges/${utr}`,payload);
+    rtdbPut(`recharges/${utr}`,payload);
     pushTx("DEPOSIT",amt,`UTR ${utr}`,"Pending",utr);
     closeDepositModal();renderTxHistory();startCircularTimer(300,"Recharge submitted • 5-min timer running");
     toast("Submit");
@@ -983,10 +984,10 @@
       mobile:member.mobile||"—",amount:amt,method,
       date:stamp.date,time:stamp.time,status:"Pending"
     };
-    await rtdbPut(`withdrawals/${wdId}`,payload);
+    rtdbPut(`withdrawals/${wdId}`,payload);
     pushTx("WITHDRAW",amt,method,"Pending");
     wdAmt.value="";
-    await refreshMember();
+    refreshMember();
     startCircularTimer(300,"Withdrawal submitted • 5-min timer running");
     toast("Submit");
     await tgSendMessage(
@@ -1053,7 +1054,7 @@
   function ripOpenNotifs(){ripModalTitle.textContent="Notifications";ripModalExtra.innerHTML="";ripModalBody.innerHTML=`<div style="display:flex;flex-direction:column;gap:7px"><div style="background:#072c21;border:1px solid rgba(244,207,106,.4);border-radius:10px;padding:8px"><b style="color:#f4cf6a">Auto-Referral Live</b><br><span style="font-size:11px;color:#b9d4c9">Team & WhatsApp Invite • Just now</span></div><div style="background:#072c21;border:1px solid rgba(244,207,106,.4);border-radius:10px;padding:8px"><b style="color:#20e07d">11 UAE Plans Live</b><br><span style="font-size:11px;color:#b9d4c9">Construction Live • Silver, Gold & Crown</span></div></div>`;ripModal.classList.add("open")}
   function ripLogout(){localStorage.removeItem("rip_member_id");location.reload()}
   document.addEventListener("click",e=>{if(!e.target.closest(".lang-wrap"))langMenu.classList.remove("open");if(!e.target.closest(".rip-top-r"))ripDD.classList.remove("open")});
-  captureRefFromUrl();renderLangMenu();setLang(activeLang);switchAuthTab(authMode);mountAndPreloadCerts();renderPlans();initWithdrawals();setInterval(tickWithdrawals,3000);restoreSession();syncTgChatIds();
+  captureRefFromUrl();renderLangMenu();setLang(activeLang);switchAuthTab(authMode);mountAndPreloadCerts();renderPlans();initWithdrawals();setInterval(tickWithdrawals,3000);restoreSession();
 </script>
 </body>
 </html>
