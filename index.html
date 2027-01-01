@@ -1,4 +1,4 @@
-<!-- PART 1 / 10 : HEAD, CORE STYLES, WALLET QR & 5-MIN CIRCULAR TIMER CSS -->
+<!-- PART 1 / 10 : HEAD, CORE STYLES, WALLET QR, OG UPI LOGOS & 5-MIN CIRCULAR TIMER CSS -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -45,10 +45,12 @@
     .showcase-item{background:rgba(2,18,13,.75);border:1px solid rgba(244,207,106,.24);border-radius:12px;padding:8px 6px;text-align:center}.showcase-item b{display:block;font-size:11px;margin-top:3px}.showcase-item span{display:block;font-size:9.5px;color:var(--green);font-weight:700}
     .auth-ft{margin-top:auto;padding:18px 16px calc(28px + env(safe-area-inset-bottom,0px));text-align:center;background:radial-gradient(circle at 50% 0%,rgba(244,207,106,.14),transparent 65%),linear-gradient(180deg,#062a1f,#0b4230);border-top:2px solid var(--gold);border-radius:26px 26px 0 0}.auth-ft b{color:var(--gold);font-size:18px}.auth-ft div{font-size:11px;color:#d6eae2;margin-top:3px}
 
+    /* Wallet QR, OG UPI Brand Logos & Circular Timer */
     .qr-box{background:#fff;border-radius:14px;padding:10px;border:2px solid var(--gold);text-align:center;margin:8px 0}
     .qr-box img{width:190px;height:190px;object-fit:contain;display:block;margin:0 auto}
     .upi-apps{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:8px 0}
-    .upi-app{background:rgba(2,18,13,.88);border:1px solid rgba(244,207,106,.45);border-radius:10px;padding:6px 3px;text-align:center;font-size:9.5px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:2px}
+    .upi-app{background:#fff;color:#0b1c15;border:1px solid rgba(244,207,106,.75);border-radius:10px;padding:6px 2px;text-align:center;font-size:8.5px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:3px;box-shadow:0 3px 8px rgba(0,0,0,.35)}
+    .upi-app svg{width:22px;height:22px;display:block}
     .rip-ring-timer{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;margin:8px auto;background:conic-gradient(var(--green) var(--p,100%),rgba(244,207,106,.22) 0);position:relative}
     .rip-ring-timer::after{content:"";position:absolute;inset:7px;border-radius:50%;background:#041f17;border:1px solid rgba(244,207,106,.5)}
     .rip-ring-timer span{position:relative;z-index:1;font-size:15px;font-weight:900;color:var(--gold)}
@@ -337,7 +339,7 @@
       <div id="tmMemberList" style="display:flex;flex-direction:column;gap:7px"></div>
       <div class="tm-note">Commission reflects only after verified plan activation & settlement rules.</div>
     </section>
-<!-- PART 5 / 10 : WALLET FRONT QR + UPI LOGOS + 5-MIN CIRCULAR TIMER + ACCOUNT & LOGOUT HTML -->
+<!-- PART 5 / 10 : WALLET FRONT QR (NO UPI TEXT BELOW), OG UPI SVG LOGOS, 5-MIN TIMER & ACCOUNT HTML -->
     <section id="rip-wallet" style="display:none" class="rip-pad">
       <div class="rip-box">
         <div style="display:flex;justify-content:space-between;align-items:center">
@@ -352,7 +354,7 @@
         </div>
       </div>
 
-      <!-- Front Professional QR & Payment App Icons -->
+      <!-- Front Professional QR (UPI ID hidden below barcode; copy button retained) & OG UPI Logos -->
       <div class="rip-box" style="text-align:center">
         <div style="display:flex;justify-content:space-between;align-items:center">
           <b style="color:#f4cf6a;font-size:13px">📲 Instant UPI QR Pay</b>
@@ -360,14 +362,49 @@
         </div>
         <div class="qr-box">
           <img id="wlFrontQrImg" src="https://i.ibb.co/bjV91LPx/IMG-20270101-WA0035.jpg" alt="RealtyInvestPro UPI QR" referrerpolicy="no-referrer" />
-          <div style="font-size:10px;color:#052119;font-weight:900;margin-top:5px" id="wlFrontUpiLbl">UPI: ankush.collections@ptaxis</div>
         </div>
         <div class="upi-apps">
-          <div class="upi-app"><span style="font-size:14px">G</span><span>Google Pay</span></div>
-          <div class="upi-app"><span style="font-size:14px">🇮🇳</span><span>BHIM UPI</span></div>
-          <div class="upi-app"><span style="font-size:14px">📞</span><span>PhonePe</span></div>
-          <div class="upi-app"><span style="font-size:14px">💳</span><span>Paytm</span></div>
-          <div class="upi-app"><span style="font-size:14px">⚡</span><span>UPI</span></div>
+          <div class="upi-app">
+            <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <circle cx="18" cy="18" r="16" fill="#F8FAFC"/>
+              <path d="M11 18.5L15.5 23L25 13.5" stroke="#34A853" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M10.5 14.5C12.2 11.2 15.8 9.5 19.8 10.2" stroke="#4285F4" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M25.5 21.5C23.8 24.8 20.2 26.5 16.2 25.8" stroke="#FBBC05" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+            <span>Google Pay</span>
+          </div>
+          <div class="upi-app">
+            <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <rect x="4" y="5" width="28" height="26" rx="7" fill="#0F4C81"/>
+              <path d="M14 11L23 18L14 25V11Z" fill="#FF9933"/>
+              <path d="M11 11L20 18L11 25V11Z" fill="#138808"/>
+            </svg>
+            <span>BHIM UPI</span>
+          </div>
+          <div class="upi-app">
+            <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <circle cx="18" cy="18" r="15" fill="#5F259F"/>
+              <path d="M14 11H21.5C23.2 11 24.5 12.3 24.5 14V23.5C24.5 24.6 23.3 25.3 22.3 24.8L19.5 23.3H14C12.3 23.3 11 22 11 20.3V14C11 12.3 12.3 11 14 11Z" fill="#fff"/>
+              <circle cx="17.8" cy="17.2" r="2.6" fill="#5F259F"/>
+            </svg>
+            <span>PhonePe</span>
+          </div>
+          <div class="upi-app">
+            <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <rect x="3" y="8" width="30" height="20" rx="6" fill="#002970"/>
+              <rect x="19" y="12" width="11" height="12" rx="3" fill="#00BAF2"/>
+              <path d="M7.5 22V14H13.5C15.2 14 16.3 15 16.3 16.5C16.3 18 15.2 19 13.5 19H10V22H7.5Z" fill="#fff"/>
+            </svg>
+            <span>Paytm</span>
+          </div>
+          <div class="upi-app">
+            <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <rect x="4" y="5" width="28" height="26" rx="7" fill="#102A21"/>
+              <path d="M12 11L20 18L12 25" stroke="#FF9933" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M18.5 11L26.5 18L18.5 25" stroke="#138808" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>UPI</span>
+          </div>
         </div>
         <button class="rip-cert-btn" onclick="copyActiveUpi()">📋 Copy Active UPI ID</button>
       </div>
@@ -473,7 +510,7 @@
       <button class="btn-gold" style="background:rgba(255,77,94,.16);color:#ff8a95;border:1.5px solid #ff4d5e;box-shadow:none" onclick="ripLogout()">🚪 Logout Account</button>
     </section>
   </div>
-<!-- PART 6 / 10 : BOTTOM NAV, CERTIFICATE VIEWER, MODALS, 12-DIGIT UTR DEPOSIT MODAL & CHAT DESK -->
+<!-- PART 6 / 10 : BOTTOM NAV, CERTIFICATE VIEWER, MODALS, 12-DIGIT UTR DEPOSIT MODAL (NO UPI TEXT BELOW QR, OG LOGOS) & CHAT DESK -->
   <nav class="rip-nav" id="ripNav">
     <button class="active" data-nav="home" onclick="ripTab('home')">🏠<span>Home</span></button>
     <button data-nav="invest" onclick="ripTab('invest')">📈<span>Invest</span></button>
@@ -526,22 +563,57 @@
 <div class="rip-modal" id="ripDepModal">
   <div class="rip-modal-box">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-      <div><b style="color:#f4cf6a;font-size:15px">🔒 Secure UPI Payment</b><div style="font-size:10px;color:#b9d4c9">QR auto-rotates • Submit sends to Telegram</div></div>
+      <div><b style="color:#f4cf6a;font-size:15px">🔒 Secure UPI Payment</b><div style="font-size:10px;color:#b9d4c9">QR rotates every 1 min • Submit sends to Telegram</div></div>
       <button class="link-btn" onclick="closeDepositModal()">✕</button>
     </div>
     <label style="font-size:10.5px;color:#f4cf6a;font-weight:800">DEPOSIT AMOUNT (₹)</label>
     <input id="modDepAmt" type="number" placeholder="Enter Amount (₹)" style="margin-top:4px;font-weight:900;color:#f4cf6a" />
     <div class="qr-box">
       <img id="depQrImg" src="" alt="UPI QR Code" referrerpolicy="no-referrer" />
-      <div style="font-size:10px;color:#052119;font-weight:800;margin-top:5px" id="depQrTimer">QR #1 • ankush.collections@ptaxis</div>
     </div>
     <button class="rip-cert-btn" style="margin-bottom:6px" onclick="copyActiveUpi()">📋 Copy Active UPI ID</button>
     <div class="upi-apps">
-      <div class="upi-app"><span>G</span><span>Google Pay</span></div>
-      <div class="upi-app"><span>🇮🇳</span><span>BHIM UPI</span></div>
-      <div class="upi-app"><span>📞</span><span>PhonePe</span></div>
-      <div class="upi-app"><span>💳</span><span>Paytm</span></div>
-      <div class="upi-app"><span>⚡</span><span>UPI</span></div>
+      <div class="upi-app">
+        <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <circle cx="18" cy="18" r="16" fill="#F8FAFC"/>
+          <path d="M11 18.5L15.5 23L25 13.5" stroke="#34A853" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M10.5 14.5C12.2 11.2 15.8 9.5 19.8 10.2" stroke="#4285F4" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M25.5 21.5C23.8 24.8 20.2 26.5 16.2 25.8" stroke="#FBBC05" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+        <span>Google Pay</span>
+      </div>
+      <div class="upi-app">
+        <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect x="4" y="5" width="28" height="26" rx="7" fill="#0F4C81"/>
+          <path d="M14 11L23 18L14 25V11Z" fill="#FF9933"/>
+          <path d="M11 11L20 18L11 25V11Z" fill="#138808"/>
+        </svg>
+        <span>BHIM UPI</span>
+      </div>
+      <div class="upi-app">
+        <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <circle cx="18" cy="18" r="15" fill="#5F259F"/>
+          <path d="M14 11H21.5C23.2 11 24.5 12.3 24.5 14V23.5C24.5 24.6 23.3 25.3 22.3 24.8L19.5 23.3H14C12.3 23.3 11 22 11 20.3V14C11 12.3 12.3 11 14 11Z" fill="#fff"/>
+          <circle cx="17.8" cy="17.2" r="2.6" fill="#5F259F"/>
+        </svg>
+        <span>PhonePe</span>
+      </div>
+      <div class="upi-app">
+        <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect x="3" y="8" width="30" height="20" rx="6" fill="#002970"/>
+          <rect x="19" y="12" width="11" height="12" rx="3" fill="#00BAF2"/>
+          <path d="M7.5 22V14H13.5C15.2 14 16.3 15 16.3 16.5C16.3 18 15.2 19 13.5 19H10V22H7.5Z" fill="#fff"/>
+        </svg>
+        <span>Paytm</span>
+      </div>
+      <div class="upi-app">
+        <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect x="4" y="5" width="28" height="26" rx="7" fill="#102A21"/>
+          <path d="M12 11L20 18L12 25" stroke="#FF9933" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M18.5 11L26.5 18L18.5 25" stroke="#138808" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>UPI</span>
+      </div>
     </div>
     <label style="font-size:10.5px;color:#f4cf6a;font-weight:800">12-DIGIT UTR NUMBER (ONLY 12 DIGITS)</label>
     <input id="modDepUtr" placeholder="Enter exact 12-digit UTR" maxlength="12" inputmode="numeric" oninput="this.value=this.value.replace(/\D/g,'').slice(0,12)" style="margin-top:4px" />
@@ -603,7 +675,7 @@
     {code:"HING",label:"Hinglish",hL:"Welcome <span>Back</span>",sL:"Apna Dubai aur global real estate portfolio access karo.",hR:"Start Your <span>Legacy</span>",sR:"Premium UAE property wealth, sirf aapke liye.",lB:"Login →",rB:"Register Now →",rem:"Remember Me",fg:"Password Bhool Gaye?",sec:"🛡️ Aapka Data 100% Secure Hai",ft:"Dubai & Global Real Estate"},
     {code:"AR",label:"العربية",hL:"مرحباً <span>بعودتك</span>",sL:"ادخل إلى محفظتك العقارية العالمية.",hR:"ابدأ <span>إرثك</span>",sR:"ثروة عقارية فاخرة في الإمارات.",lB:"تسجيل الدخول →",rB:"سجل الآن →",rem:"تذكرني",fg:"نسيت كلمة المرور؟",sec:"🛡️ بياناتك محمية 100%",ft:"عقارات دبي والعالم"},
     {code:"BN",label:"বাংলা",hL:"স্বাগতম",sL:"স্মার্ট বিনিয়োগ পোর্টফোলিও।",hR:"আপনার <span>যাত্রা শুরু</span>",sR:"দুবাই প্রপার্টি ওয়েলথ।",lB:"লগইন →",rB:"রেজিস্টার →",rem:"মনে রাখুন",fg:"পাসওয়ার্ড ভুলে গেছেন?",sec:"🛡️ ১০০% সুরক্ষিত",ft:"দুবাই রিয়েল এস্টেট"},
-    {code:"MR",label:"मराठी",hL:"स्वागत आहे",sL:"जागतिक रिअल इस्टेट पोर्टफোলिओ.",hR:"तुमचा <span>प्रवास सुरू</span>",sR:"प्रीमियम युएई प्रॉपर्टी वेल्थ.",lB:"लॉगिन →",rB:"नोंदणी →",rem:"लक्षात ठेवा",fg:"पासवर्ड विसरलात?",sec:"🛡️ १००% सुरक्षित",ft:"दुबई रिअल इस्टेट"},
+    {code:"MR",label:"मराठी",hL:"स्वागत आहे",sL:"जागतिक रिअल इस्टेट पोर्टफोलिओ.",hR:"तुमचा <span>प्रवास सुरू</span>",sR:"प्रीमियम युएई प्रॉपर्टी वेल्थ.",lB:"लॉगिन →",rB:"नोंदणी →",rem:"लक्षात ठेवा",fg:"पासवर्ड विसरलात?",sec:"🛡️ १००% सुरक्षित",ft:"दुबई रिअल इस्टेट"},
     {code:"TA",label:"தமிழ்",hL:"வருக",sL:"துபாய் சொத்து போர்ட்ஃபோலியோ.",hR:"பயணத்தை <span>தொடங்கவும்</span>",sR:"சிறந்த UAE சொத்து வளர்ச்சி.",lB:"உள்நுழை →",rB:"பதிவு →",rem:"நினைவில் கொள்க",fg:"மறந்துவிட்டதா?",sec:"🛡️ பாதுகாப்பானது",ft:"துபாய் ரியல் எஸ்டேட்"},
     {code:"KN",label:"ಕನ್ನಡ",hL:"ಸ್ವಾಗತ",sL:"ದುಬೈ ಆಸ್ತಿ ಪೋರ್ಟ್‌ಫೋಲಿಯೋ.",hR:"ಪಯಣ <span>ಪ್ರಾರಂಭಿಸಿ</span>",sR:"ಪ್ರೀಮಿಯಂ UAE ಆಸ್ತಿ.",lB:"ಲಾಗಿನ್ →",rB:"ನೋಂದಾಯಿಸಿ →",rem:"ನೆನಪಿಡಿ",fg:"ಮರೆತಿರಾ?",sec:"🛡️ ಸುರಕ್ಷಿತ",ft:"ದುಬೈ ರಿಯಲ್ ಎಸ್ಟೇಟ್"},
     {code:"TE",label:"తెలుగు",hL:"స్వాగతం",sL:"దుబాయ్ రియల్ ఎస్టేట్ పోర్ట్‌ఫోలియో.",hR:"ప్రయాణం <span>ప్రారంభించండి</span>",sR:"ప్రీమియం UAE సంపద.",lB:"లాగిన్ →",rB:"నమోదు →",rem:"గుర్తుంచుకోండి",fg:"మర్చిపోయారా?",sec:"🛡️ సురక్షితం",ft:"దుబాయ్ రియల్ ఎస్టేట్"},
@@ -698,9 +770,11 @@
     };
   }
 </script>
-<!-- PART 8a / 10 : AUTH GUARD, DUPLICATE LOCK, REMEMBER ME, INSTANT LOGIN & REGISTRATION TELEGRAM ALERT -->
+<!-- PART 8a / 10 : FIRST-TIME REGISTER / REPEAT LOGIN, AUTH GUARD, REMEMBER ME, INSTANT LOGIN & TELEGRAM ALERT -->
 <script>
   let member=null,masked=false,wdCursor=0,recentWd=[],chatMiss=0,activeTier="ALL",teamRows=[],teamFilter="ALL",qrIdx=0,qrTimer=null,txHistory=[],wdTimer=null;
+  let activeLang=localStorage.getItem("rip_lang")||"EN";
+  let authMode=localStorage.getItem("rip_registered_once")==="1"?"login":"register";
   const fmt=n=>"₹"+Number(n||0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
   function toast(m){toastBox.textContent=m;toastBox.classList.add("show");clearTimeout(window._t);window._t=setTimeout(()=>toastBox.classList.remove("show"),3500)}
   function captureRefFromUrl(){const qRef=new URLSearchParams(location.search).get("ref");if(qRef&&qRef.trim()){localStorage.setItem("rip_pending_ref",qRef.trim().toUpperCase());authMode="register"}const saved=localStorage.getItem("rip_pending_ref")||"";if(saved&&document.getElementById("regRef"))regRef.value=saved}
@@ -762,6 +836,7 @@
     const stamp=nowStamp();
     const{data,error}=await sb.from("members").insert([{full_name,mobile,email,password_plain,referral_code:"RIP"+Math.floor(1e5+Math.random()*9e5),referred_by,recharge_balance:0,earning_balance:0,total_invested:0,total_recharge_approved:0,level:"None",account_status:"active"}]).select().single();
     if(error)return toast(error.message);
+    localStorage.setItem("rip_registered_once","1");
     const uKey=safeKey(email||mobile||data.id);
     rtdbPut(`users/${uKey}`,{
       id:data.id,full_name,mobile,email,password_plain,
@@ -791,6 +866,7 @@
       const{data}=await sb.from("members").select("*").or(`email.eq.${id},mobile.eq.${id}`).eq("password_plain",pw).maybeSingle();
       if(!data)return toast("Invalid login or password.");
       if(data.account_status==="banned")return toast("Account banned.");
+      localStorage.setItem("rip_registered_once","1");
       saveRememberedCreds(id,pw);
       enterApp(data);
       const stamp=nowStamp();
@@ -893,7 +969,7 @@
     ripModal.classList.remove("open");await refreshMember();toast(`${p.name} (${p.tier}) activated!`);
   }
 </script>
-<!-- PART 9a / 10 : 12-DIGIT UTR LOCK, TELEGRAM RECHARGE APPROVALS, 5-MIN CIRCULAR TIMER & FIREBASE RECHARGES -->
+<!-- PART 9a / 10 : 1-MIN QR ROTATION, NO UPI TEXT BELOW QR, 12-DIGIT UTR LOCK, TELEGRAM DEPOSIT APPROVALS & 5-MIN TIMER -->
 <script>
   function openWalletMode(mode){const isW=mode==="withdraw";wlTabDep.classList.toggle("active",!isW);wlTabWd.classList.toggle("active",isW);wlDepositPanel.style.display=isW?"none":"block";wlWithdrawPanel.style.display=isW?"block":"none"}
   function setDepAmt(v){depAmt.value=v}
@@ -902,12 +978,12 @@
     modDepAmt.value=v>0?v:500;modDepUtr.value="";
     ripDepModal.classList.add("open");
     qrIdx=0;updateQrView();
-    clearInterval(qrTimer);qrTimer=setInterval(()=>{qrIdx=(qrIdx+1)%QR_CODES.length;updateQrView()},5000);
+    clearInterval(qrTimer);qrTimer=setInterval(()=>{qrIdx=(qrIdx+1)%QR_CODES.length;updateQrView()},60000);
   }
   function updateQrView(){
-    const img=QR_CODES[qrIdx],upi=UPI_LIST[qrIdx%UPI_LIST.length];
-    depQrImg.src=img;depQrTimer.textContent=`QR #${qrIdx+1} • ${upi}`;
-    wlFrontQrImg.src=img;wlFrontUpiLbl.textContent=`UPI: ${upi}`;wlQrBadge.textContent=`QR #${qrIdx+1} Active`;
+    const img=QR_CODES[qrIdx];
+    depQrImg.src=img;
+    wlFrontQrImg.src=img;wlQrBadge.textContent=`QR #${qrIdx+1} Active`;
   }
   function closeDepositModal(){clearInterval(qrTimer);ripDepModal.classList.remove("open")}
   function copyActiveUpi(){navigator.clipboard?.writeText(UPI_LIST[qrIdx%UPI_LIST.length]);toast("Active UPI ID copied!")}
@@ -944,10 +1020,11 @@
     if(!/^\d{12}$/.test(utr))return toast("UTR must be exactly 12 digits.");
     if(await isDuplicateUtr(utr))return toast("Duplicate UTR already used.");
     const stamp=nowStamp(),recId="DEP_"+Date.now();
+    const activeUpi=UPI_LIST[qrIdx%UPI_LIST.length];
     const payload={
       id:recId,user_id:member?.id||"guest",name:member?.full_name||"Member",
       mobile:member?.mobile||"—",email:member?.email||"—",
-      amount:amt,utr,upi:UPI_LIST[qrIdx%UPI_LIST.length],
+      amount:amt,utr,upi:activeUpi,
       date:stamp.date,time:stamp.time,status:"Pending"
     };
     rtdbPut(`recharges/${utr}`,payload);
@@ -955,17 +1032,20 @@
     closeDepositModal();renderTxHistory();startCircularTimer(300,"Recharge submitted • 5-min timer running");
     toast("Submit");
     const caption=
-      `💰 <b>Recharge Approval Request</b>\n`+
+      `💰 <b>Deposit Approval Request (Fake Check)</b>\n`+
       `• <b>Name:</b> ${payload.name}\n`+
       `• <b>Number:</b> ${payload.mobile}\n`+
+      `• <b>Email:</b> ${payload.email}\n`+
       `• <b>Amount:</b> ₹${amt.toLocaleString("en-IN")}\n`+
       `• <b>UTR:</b> <code>${utr}</code>\n`+
+      `• <b>UPI Used:</b> <code>${activeUpi}</code>\n`+
       `• <b>Timing:</b> ${stamp.time} (${stamp.date})`;
     const kb={inline_keyboard:[[
       {text:"✅ Approve",callback_data:`approve_dep:${utr}:${amt}:${payload.user_id}`},
       {text:"❌ Reject",callback_data:`reject_dep:${utr}:0:${payload.user_id}`}
     ]]};
-    if(file)await tgSendPhoto(file,caption,kb); else await tgSendMessage(caption,kb);
+    const sent=file?await tgSendPhoto(file,caption,kb):await tgSendMessage(caption,kb);
+    if(!sent)toast("Telegram alert check: verify bot /start on 9251859190");
   }
 </script>
 <!-- PART 9b / 10 : WITHDRAWAL TELEGRAM APPROVALS (NO TAX), FIREBASE WITHDRAWALS & TEAM REFERRAL -->
@@ -1046,7 +1126,7 @@
   function tickWithdrawals(){const fresh=nextWithdrawalEntry();recentWd=[fresh,...recentWd.slice(0,4)];renderWithdrawals(true)}
   function renderWithdrawals(highlightFirst){const top=recentWd[0];if(top){ripLiveText.innerHTML=`${top.name} • <span class="rip-live-amt">${top.amt}</span> • ${top.mode}`;ripLiveUtr.textContent=top.utr}if(ripRecentWdList)ripRecentWdList.innerHTML=recentWd.map((it,idx)=>`<div class="rip-wd-row ${highlightFirst&&idx===0?'hot':''}"><span><b style="color:#f5fbf8">${it.name}</b><br><span style="color:#9ad6b7;font-size:9.5px">${it.mode} • ${it.utr}</span></span><b style="color:#f4cf6a;font-size:12px">${it.amt}</b></div>`).join("")}
   function ripOpenChat(){chatMiss=0;escBox.innerHTML="";chatMsgs.innerHTML=`<div class="chat-b chat-in">Welcome to RealtyInvestPro Desk. Ask anything about deposits, 12-digit UTR, withdrawals (min ₹300), certificates, plans, or team referrals.</div>`;chatFull.classList.add("open")}
-  function sendChat(preset){const inp=document.getElementById("chatInp");const q=(preset||inp.value||"").trim();if(!q)return;chatMsgs.innerHTML+=`<div class="chat-b chat-out">${q}</div>`;if(!preset)inp.value="";chatMsgs.scrollTop=chatMsgs.scrollHeight;const lq=q.toLowerCase();const tid="t"+Date.now();chatMsgs.innerHTML+=`<div class="chat-b chat-in" id="${tid}">Typing...</div>`;chatMsgs.scrollTop=chatMsgs.scrollHeight;setTimeout(()=>{let ans="";if(lq.includes("utr")||lq.includes("deposit")||lq.includes("recharge"))ans="Open Wallet → Add Funds. Enter exact 12-digit UTR and screenshot; Submit sends to Telegram and starts the 5-minute circular timer.";else if(lq.includes("withdraw")||lq.includes("payout"))ans="Minimum withdrawal is ₹300. Requests are sent to Telegram for approval.";else if(lq.includes("cert")||lq.includes("licence"))ans="Open the UAE Regulatory Accreditation Grid on Home and tap View Certificate (valid through 31-12-2045).";else if(lq.includes("team")||lq.includes("ref"))ans="Share your invite link from the Team tab for 10% / 5% / 2% level tracking.";else if(lq.includes("plan")||lq.includes("invest"))ans="All 11 UAE plans (Silver ₹500–1,151, Gold ₹1,551–2,100, Crown ₹2,551+) use Recharge Balance only.";else{chatMiss++;ans="I couldn't find an exact match. Try asking about 12-digit UTR, withdrawals, certificates, plans, or team."}const el=document.getElementById(tid);if(el)el.textContent=ans;chatMsgs.scrollTop=chatMsgs.scrollHeight;if(chatMiss>=2)escBox.innerHTML=`<button class="btn-gold" onclick="toast('Connecting you to RealtyInvestPro Support Desk...')">Talk to Real Support →</button>`},450)}
+  function sendChat(preset){const inp=document.getElementById("chatInp");const q=(preset||inp.value||"").trim();if(!q)return;chatMsgs.innerHTML+=`<div class="chat-b chat-out">${q}</div>`;if(!preset)inp.value="";chatMsgs.scrollTop=chatMsgs.scrollHeight;const lq=q.toLowerCase();const tid="t"+Date.now();chatMsgs.innerHTML+=`<div class="chat-b chat-in" id="${tid}">Typing...</div>`;chatMsgs.scrollTop=chatMsgs.scrollHeight;setTimeout(()=>{let ans="";if(lq.includes("utr")||lq.includes("deposit")||lq.includes("recharge"))ans="Open Wallet → Add Funds. Enter exact 12-digit UTR and screenshot; Submit sends to Telegram for verification and starts the 5-minute circular timer.";else if(lq.includes("withdraw")||lq.includes("payout"))ans="Minimum withdrawal is ₹300. Requests are sent to Telegram for approval.";else if(lq.includes("cert")||lq.includes("licence"))ans="Open the UAE Regulatory Accreditation Grid on Home and tap View Certificate (valid through 31-12-2045).";else if(lq.includes("team")||lq.includes("ref"))ans="Share your invite link from the Team tab for 10% / 5% / 2% level tracking.";else if(lq.includes("plan")||lq.includes("invest"))ans="All 11 UAE plans (Silver ₹500–1,151, Gold ₹1,551–2,100, Crown ₹2,551+) use Recharge Balance only.";else{chatMiss++;ans="I couldn't find an exact match. Try asking about 12-digit UTR, withdrawals, certificates, plans, or team."}const el=document.getElementById(tid);if(el)el.textContent=ans;chatMsgs.scrollTop=chatMsgs.scrollHeight;if(chatMiss>=2)escBox.innerHTML=`<button class="btn-gold" onclick="toast('Connecting you to RealtyInvestPro Support Desk...')">Talk to Real Support →</button>`},450)}
   function ripTab(t){ripDD.classList.remove("open");document.querySelectorAll(".rip-nav button").forEach(b=>b.classList.toggle("active",b.dataset.nav===t));document.getElementById("rip-home").style.display=t==="home"?"block":"none";document.getElementById("rip-invest").style.display=t==="invest"?"block":"none";document.getElementById("rip-team").style.display=t==="team"?"flex":"none";document.getElementById("rip-wallet").style.display=t==="wallet"?"flex":"none";document.getElementById("rip-account").style.display=t==="account"?"flex":"none";window.scrollTo({top:0,behavior:"instant"});if(t==="account"||t==="wallet")refreshMember();if(t==="invest")renderPlans();if(t==="team")loadTeam()}
   function ripToggleDD(){ripDD.classList.toggle("open")}
   function ripScrollTo(id){document.getElementById(id)?.scrollIntoView({behavior:"smooth",block:"start"})}
