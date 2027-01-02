@@ -1,4 +1,4 @@
-<!-- PART 1 / 11 : HEAD, CORE STYLES, WALLET QR, OG UPI LOGOS & 5-MIN CIRCULAR TIMER CSS -->
+<!-- PART 1 / 12 : HEAD, CORE STYLES, WALLET QR, OG UPI LOGOS & 5-MIN CIRCULAR TIMER CSS -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -44,8 +44,6 @@
     .showcase-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
     .showcase-item{background:rgba(2,18,13,.75);border:1px solid rgba(244,207,106,.24);border-radius:12px;padding:8px 6px;text-align:center}.showcase-item b{display:block;font-size:11px;margin-top:3px}.showcase-item span{display:block;font-size:9.5px;color:var(--green);font-weight:700}
     .auth-ft{margin-top:auto;padding:18px 16px calc(28px + env(safe-area-inset-bottom,0px));text-align:center;background:radial-gradient(circle at 50% 0%,rgba(244,207,106,.14),transparent 65%),linear-gradient(180deg,#062a1f,#0b4230);border-top:2px solid var(--gold);border-radius:26px 26px 0 0}.auth-ft b{color:var(--gold);font-size:18px}.auth-ft div{font-size:11px;color:#d6eae2;margin-top:3px}
-
-    /* Wallet QR, OG UPI Brand Logos & Circular Timer */
     .qr-box{background:#fff;border-radius:14px;padding:10px;border:2px solid var(--gold);text-align:center;margin:8px 0}
     .qr-box img{width:190px;height:190px;object-fit:contain;display:block;margin:0 auto}
     .upi-apps{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:8px 0}
@@ -55,7 +53,7 @@
     .rip-ring-timer::after{content:"";position:absolute;inset:7px;border-radius:50%;background:#041f17;border:1px solid rgba(244,207,106,.5)}
     .rip-ring-timer span{position:relative;z-index:1;font-size:15px;font-weight:900;color:var(--gold)}
   </style>
-<!-- PART 2 / 11 : APP SHELL STYLES, CERTIFICATES, INVEST, TEAM, WALLET & ACCOUNT CSS -->
+<!-- PART 2 / 12 : APP SHELL STYLES, CERTIFICATES, INVEST, TEAM, WALLET & ACCOUNT CSS -->
   <style>
     .rip-shell{display:none;min-height:100dvh;padding-bottom:84px;background:radial-gradient(circle at 50% 0%,#0d4732 0%,#031912 45%,#02110c 100%)}.rip-shell.active{display:block}
     .rip-live-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 12px;background:linear-gradient(90deg,#031b13,#073323,#031b13);border-bottom:1px solid rgba(244,207,106,.45);font-size:10.5px;font-weight:700}
@@ -131,7 +129,7 @@
     .acc-menu-btn{width:100%;display:flex;justify-content:space-between;align-items:center;background:rgba(2,18,13,.75);border:1px solid rgba(244,207,106,.32);color:#f5fbf8;border-radius:12px;padding:11px 12px;font-size:12.5px;font-weight:800;cursor:pointer}
   </style>
 </head>
-<!-- PART 3 / 11 : BODY OPEN, AUTH SCREEN (WITH DOB & PIN), REMEMBER ME & PRESERVED HEADER / LOGOUT DROPDOWN -->
+<!-- PART 3 / 12 : BODY OPEN, AUTH SCREEN, REMEMBER ME & PRESERVED HEADER / LOGOUT DROPDOWN -->
 <body>
 <div class="toast" id="toastBox"></div>
 <div class="app">
@@ -231,7 +229,7 @@
         </div>
       </div>
     </header>
-<!-- PART 4 / 11 : HOME SECTION, INVEST SECTION & TEAM SECTION HTML -->
+<!-- PART 4 / 12 : HOME SECTION, INVEST SECTION & TEAM SECTION HTML -->
     <section id="rip-home">
       <div class="rip-hero">
         <h1>Invest Smart.<br><span>Grow Global.</span></h1>
@@ -288,7 +286,6 @@
         <div class="rip-info-card"><h3>Our Mission</h3><p>Make real estate investing effortless, secure, and accessible through verified UAE property yields and instant portfolio visibility.</p></div>
       </div>
     </section>
-
     <section id="rip-invest" style="display:none">
       <div class="inv-head">
         <div><h2>UAE Property Plans</h2><div style="font-size:11px;color:#b9d4c9">Silver (₹500–1,151) • Gold (₹1,551–2,100) • Crown (₹2,551+)</div></div>
@@ -302,7 +299,6 @@
       </div>
       <div class="inv-list" id="invPlansList"></div>
     </section>
-
     <section id="rip-team" style="display:none" class="rip-pad">
       <div class="rip-box">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
@@ -341,7 +337,7 @@
       <div id="tmMemberList" style="display:flex;flex-direction:column;gap:7px"></div>
       <div class="tm-note">Commission reflects only after verified plan activation & settlement rules.</div>
     </section>
-<!-- PART 5 / 11 : WALLET FRONT QR (NO UPI TEXT BELOW), OG UPI SVG LOGOS, BANK/UPI WITHDRAWAL FORM, CLEAN 5-MIN TIMER & ACCOUNT HTML -->
+<!-- PART 5 / 12 : WALLET QR, OG UPI LOGOS, BANK/UPI WITHDRAWAL, 05:00 TIMER & ACCOUNT HTML -->
     <section id="rip-wallet" style="display:none" class="rip-pad">
       <div class="rip-box">
         <div style="display:flex;justify-content:space-between;align-items:center">
@@ -355,86 +351,30 @@
           <button class="rip-btn-o" style="background:rgba(2,18,13,.9);color:#f4cf6a;border:1.5px solid #f4cf6a;border-radius:999px;font-weight:900;font-size:12.5px" onclick="openWalletMode('withdraw')">↓ Withdraw</button>
         </div>
       </div>
-
-      <!-- Front Professional QR (UPI ID hidden below barcode; copy button retained) & OG UPI Logos -->
       <div class="rip-box" style="text-align:center">
-        <div style="display:flex;justify-content:space-between;align-items:center">
-          <b style="color:#f4cf6a;font-size:13px">📲 Instant UPI QR Pay</b>
-          <span class="rip-ver" id="wlQrBadge">QR #1 Active</span>
-        </div>
-        <div class="qr-box">
-          <img id="wlFrontQrImg" src="https://i.ibb.co/bjV91LPx/IMG-20270101-WA0035.jpg" alt="RealtyInvestPro UPI QR" referrerpolicy="no-referrer" />
-        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center"><b style="color:#f4cf6a;font-size:13px">📲 Instant UPI QR Pay</b><span class="rip-ver" id="wlQrBadge">QR #1 Active</span></div>
+        <div class="qr-box"><img id="wlFrontQrImg" src="https://i.ibb.co/bjV91LPx/IMG-20270101-WA0035.jpg" alt="RealtyInvestPro UPI QR" referrerpolicy="no-referrer" /></div>
         <div class="upi-apps">
-          <div class="upi-app">
-            <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
-              <circle cx="18" cy="18" r="16" fill="#F8FAFC"/>
-              <path d="M11 18.5L15.5 23L25 13.5" stroke="#34A853" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M10.5 14.5C12.2 11.2 15.8 9.5 19.8 10.2" stroke="#4285F4" stroke-width="2.6" stroke-linecap="round"/>
-              <path d="M25.5 21.5C23.8 24.8 20.2 26.5 16.2 25.8" stroke="#FBBC05" stroke-width="2.6" stroke-linecap="round"/>
-            </svg>
-            <span>Google Pay</span>
-          </div>
-          <div class="upi-app">
-            <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
-              <rect x="4" y="5" width="28" height="26" rx="7" fill="#0F4C81"/>
-              <path d="M14 11L23 18L14 25V11Z" fill="#FF9933"/>
-              <path d="M11 11L20 18L11 25V11Z" fill="#138808"/>
-            </svg>
-            <span>BHIM UPI</span>
-          </div>
-          <div class="upi-app">
-            <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
-              <circle cx="18" cy="18" r="15" fill="#5F259F"/>
-              <path d="M14 11H21.5C23.2 11 24.5 12.3 24.5 14V23.5C24.5 24.6 23.3 25.3 22.3 24.8L19.5 23.3H14C12.3 23.3 11 22 11 20.3V14C11 12.3 12.3 11 14 11Z" fill="#fff"/>
-              <circle cx="17.8" cy="17.2" r="2.6" fill="#5F259F"/>
-            </svg>
-            <span>PhonePe</span>
-          </div>
-          <div class="upi-app">
-            <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
-              <rect x="3" y="8" width="30" height="20" rx="6" fill="#002970"/>
-              <rect x="19" y="12" width="11" height="12" rx="3" fill="#00BAF2"/>
-              <path d="M7.5 22V14H13.5C15.2 14 16.3 15 16.3 16.5C16.3 18 15.2 19 13.5 19H10V22H7.5Z" fill="#fff"/>
-            </svg>
-            <span>Paytm</span>
-          </div>
-          <div class="upi-app">
-            <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
-              <rect x="4" y="5" width="28" height="26" rx="7" fill="#102A21"/>
-              <path d="M12 11L20 18L12 25" stroke="#FF9933" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M18.5 11L26.5 18L18.5 25" stroke="#138808" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <span>UPI</span>
-          </div>
+          <div class="upi-app"><svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="16" fill="#F8FAFC"/><path d="M11 18.5L15.5 23L25 13.5" stroke="#34A853" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Google Pay</span></div>
+          <div class="upi-app"><svg viewBox="0 0 36 36" fill="none"><rect x="4" y="5" width="28" height="26" rx="7" fill="#0F4C81"/><path d="M14 11L23 18L14 25V11Z" fill="#FF9933"/></svg><span>BHIM UPI</span></div>
+          <div class="upi-app"><svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="15" fill="#5F259F"/><circle cx="17.8" cy="17.2" r="4" fill="#fff"/></svg><span>PhonePe</span></div>
+          <div class="upi-app"><svg viewBox="0 0 36 36" fill="none"><rect x="3" y="8" width="30" height="20" rx="6" fill="#002970"/><rect x="19" y="12" width="11" height="12" rx="3" fill="#00BAF2"/></svg><span>Paytm</span></div>
+          <div class="upi-app"><svg viewBox="0 0 36 36" fill="none"><rect x="4" y="5" width="28" height="26" rx="7" fill="#102A21"/><path d="M12 11L20 18L12 25" stroke="#FF9933" stroke-width="3.2"/></svg><span>UPI</span></div>
         </div>
         <button class="rip-cert-btn" onclick="copyActiveUpi()">📋 Copy Active UPI ID</button>
       </div>
-
-      <!-- Clean 5-Minute Circular Seconds Timer + Back Option Only -->
       <div class="rip-box" id="wlTimerCard" style="display:none;text-align:center">
-        <div class="rip-ring-timer" id="wlCircleTimer" style="--p:100%">
-          <span id="wlTimerText">05:00</span>
-        </div>
+        <div class="rip-ring-timer" id="wlCircleTimer" style="--p:100%"><span id="wlTimerText">05:00</span></div>
         <button type="button" class="rip-cert-btn" style="margin-top:8px" onclick="backFromTimer()">← Back</button>
       </div>
-
       <div class="rip-g2">
-        <div class="rip-box" style="padding:10px">
-          <div style="font-size:10px;color:#b9d4c9;font-weight:700">TOTAL DEPOSITED</div>
-          <div style="font-size:16px;font-weight:900;color:#7bf5b6;margin-top:2px" id="wlTotalDep">₹0.00</div>
-        </div>
-        <div class="rip-box" style="padding:10px">
-          <div style="font-size:10px;color:#b9d4c9;font-weight:700">TOTAL WITHDRAWN</div>
-          <div style="font-size:16px;font-weight:900;color:#f4cf6a;margin-top:2px" id="wlTotalWd">₹0.00</div>
-        </div>
+        <div class="rip-box" style="padding:10px"><div style="font-size:10px;color:#b9d4c9;font-weight:700">TOTAL DEPOSITED</div><div style="font-size:16px;font-weight:900;color:#7bf5b6;margin-top:2px" id="wlTotalDep">₹0.00</div></div>
+        <div class="rip-box" style="padding:10px"><div style="font-size:10px;color:#b9d4c9;font-weight:700">TOTAL WITHDRAWN</div><div style="font-size:16px;font-weight:900;color:#f4cf6a;margin-top:2px" id="wlTotalWd">₹0.00</div></div>
       </div>
-
       <div class="rip-seg">
         <button class="active" id="wlTabDep" onclick="openWalletMode('deposit')">Deposit (UTR)</button>
         <button id="wlTabWd" onclick="openWalletMode('withdraw')">Withdraw (Min ₹300)</button>
       </div>
-
       <div id="wlDepositPanel" class="rip-box">
         <b style="color:#f4cf6a;font-size:14px">Add Funds to Recharge Balance</b>
         <div style="font-size:10.5px;color:#b9d4c9;margin:3px 0 8px">Plans activate only using Recharge Balance (1:1 credited on approval).</div>
@@ -447,7 +387,6 @@
         <input id="depAmt" type="number" placeholder="Enter Deposit Amount (₹)" />
         <button class="btn-gold" onclick="openDepositModal(document.getElementById('depAmt').value)">Proceed to QR Payment →</button>
       </div>
-
       <div id="wlWithdrawPanel" class="rip-box" style="display:none">
         <b style="color:#f4cf6a;font-size:14px">Withdraw Earning Balance</b>
         <div style="font-size:10.5px;color:#b9d4c9;margin:3px 0 8px">Minimum withdrawal: <b style="color:#7bf5b6">₹300</b></div>
@@ -469,37 +408,22 @@
         </div>
         <button class="btn-gold" onclick="submitWithdraw()">Submit Withdrawal →</button>
       </div>
-
       <div class="rip-box">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-          <b style="color:#f4cf6a;font-size:12.5px">Transaction History</b>
-          <span class="rip-ver">Live Ledger</span>
-        </div>
-        <div id="wlHistoryList" style="display:flex;flex-direction:column;gap:6px">
-          <div style="text-align:center;font-size:11px;color:#b9d4c9">No transactions yet.</div>
-        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="color:#f4cf6a;font-size:12.5px">Transaction History</b><span class="rip-ver">Live Ledger</span></div>
+        <div id="wlHistoryList" style="display:flex;flex-direction:column;gap:6px"><div style="text-align:center;font-size:11px;color:#b9d4c9">No transactions yet.</div></div>
       </div>
     </section>
-
     <section id="rip-account" style="display:none" class="rip-pad">
       <div class="rip-box">
         <div class="acc-hero">
-          <label class="acc-dp-wrap" id="accDpWrap" title="Tap to change DP">
-            <img id="accDpImg" src="" alt="DP" />
-            <span id="accDpInit" style="font-size:26px;font-weight:900;color:#f4cf6a">A</span>
-            <input type="file" id="accDpInput" accept="image/*" style="display:none" onchange="handleDpUpload(event)" />
-          </label>
+          <label class="acc-dp-wrap" id="accDpWrap" title="Tap to change DP"><img id="accDpImg" src="" alt="DP" /><span id="accDpInit" style="font-size:26px;font-weight:900;color:#f4cf6a">A</span><input type="file" id="accDpInput" accept="image/*" style="display:none" onchange="handleDpUpload(event)" /></label>
           <div style="min-width:0;flex:1">
             <div style="font-size:17px;font-weight:900;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" id="accName">Member</div>
-            <div style="display:flex;align-items:center;gap:6px;margin-top:4px;flex-wrap:wrap">
-              <span class="rip-ver">● Active Account</span>
-              <span class="rip-ver" id="accTierBadge" style="background:rgba(244,207,106,.18);border-color:#f4cf6a;color:#f4cf6a">Member</span>
-            </div>
+            <div style="display:flex;align-items:center;gap:6px;margin-top:4px;flex-wrap:wrap"><span class="rip-ver">● Active Account</span><span class="rip-ver" id="accTierBadge" style="background:rgba(244,207,106,.18);border-color:#f4cf6a;color:#f4cf6a">Member</span></div>
             <div style="font-size:10px;color:#b9d4c9;margin-top:4px">Tap photo to update DP • Ref: <b id="accRefCode" style="color:#f4cf6a">—</b></div>
           </div>
         </div>
       </div>
-
       <div class="rip-box">
         <b style="color:#f4cf6a;font-size:13px;display:block;margin-bottom:4px">Personal Details</b>
         <div class="acc-row"><span style="color:#b9d4c9">Full Name</span><b id="accDetailName">—</b></div>
@@ -507,13 +431,11 @@
         <div class="acc-row"><span style="color:#b9d4c9">Email / Gmail</span><b id="accDetailEmail" style="font-size:11px">—</b></div>
         <div class="acc-row"><span style="color:#b9d4c9">Account Status</span><b style="color:#7bf5b6">Active • Verified</b></div>
       </div>
-
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px">
         <div class="tm-kpi"><span>Invested</span><b id="accInv" style="font-size:14px">₹0</b></div>
         <div class="tm-kpi"><span>Returns</span><b id="accEarn" style="font-size:14px;color:#7bf5b6">₹0</b></div>
         <div class="tm-kpi"><span>Team</span><b id="accTeam" style="font-size:14px">0</b></div>
       </div>
-
       <div class="rip-box" style="display:flex;flex-direction:column;gap:7px">
         <button class="acc-menu-btn" onclick="ripTab('wallet')"><span>💳 Wallet & Transactions</span><span>→</span></button>
         <button class="acc-menu-btn" onclick="ripTab('team')"><span>👥 My Team & Referral Link</span><span>→</span></button>
@@ -521,11 +443,10 @@
         <button class="acc-menu-btn" onclick="openForgotModal()"><span>🔐 Reset / Change Password</span><span>→</span></button>
         <button class="acc-menu-btn" onclick="ripOpenChat()"><span>💬 Customer Support Desk</span><span style="color:#7bf5b6">● Online</span></button>
       </div>
-
       <button class="btn-gold" style="background:rgba(255,77,94,.16);color:#ff8a95;border:1.5px solid #ff4d5e;box-shadow:none" onclick="ripLogout()">🚪 Logout Account</button>
     </section>
   </div>
-<!-- PART 6 / 11 : BOTTOM NAV, CERTIFICATE VIEWER, MODALS, 12-DIGIT UTR DEPOSIT MODAL (NO UPI TEXT BELOW QR, OG LOGOS) & CHAT DESK -->
+<!-- PART 6 / 12 : BOTTOM NAV, CERTIFICATE VIEWER, MODALS, 12-DIGIT UTR DEPOSIT MODAL & CHAT DESK -->
   <nav class="rip-nav" id="ripNav">
     <button class="active" data-nav="home" onclick="ripTab('home')">🏠<span>Home</span></button>
     <button data-nav="invest" onclick="ripTab('invest')">📈<span>Invest</span></button>
@@ -534,39 +455,22 @@
     <button data-nav="account" onclick="ripTab('account')">👤<span>Account</span></button>
   </nav>
 </div>
-
 <div class="rip-cert-view" id="ripCertView">
   <div style="max-width:410px;margin:0 auto">
-    <div style="display:flex;justify-content:space-between;align-items:center">
-      <button class="rip-pill" onclick="ripCertView.classList.remove('open')">← Back</button>
-      <span class="rip-ver">✓ Verified Document</span>
-    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center"><button class="rip-pill" onclick="ripCertView.classList.remove('open')">← Back</button><span class="rip-ver">✓ Verified Document</span></div>
     <div class="cert-frame">
-      <div style="margin-bottom:8px">
-        <div id="certAuthLbl" style="font-size:9.5px;font-weight:900;color:#f4cf6a;letter-spacing:.8px;text-transform:uppercase"></div>
-        <div id="certTitleLbl" style="font-size:15.5px;font-weight:900;color:#fff;margin-top:2px"></div>
-      </div>
+      <div style="margin-bottom:8px"><div id="certAuthLbl" style="font-size:9.5px;font-weight:900;color:#f4cf6a;letter-spacing:.8px;text-transform:uppercase"></div><div id="certTitleLbl" style="font-size:15.5px;font-weight:900;color:#fff;margin-top:2px"></div></div>
       <div class="cert-stage" id="certStage"></div>
-      <div class="cert-meta-bar">
-        <div><b id="certRegLbl" style="color:#f4cf6a"></b><br><span id="certExpLbl" style="color:#b9d4c9"></span></div>
-        <span class="rip-ver">✓ Verified</span>
-      </div>
+      <div class="cert-meta-bar"><div><b id="certRegLbl" style="color:#f4cf6a"></b><br><span id="certExpLbl" style="color:#b9d4c9"></span></div><span class="rip-ver">✓ Verified</span></div>
     </div>
     <a id="certPortalBtn" href="#" target="_blank" rel="noopener" class="btn-gold" style="display:block;text-align:center;text-decoration:none;margin-top:10px">Verify on Official Portal ↗</a>
     <div class="cert-trust-strip"><div class="cert-trust-pill">🔒 Encrypted View</div><div class="cert-trust-pill">🏛️ Authority Ref</div><div class="cert-trust-pill">✓ Active Status</div></div>
     <div class="cert-extra-card">
       <b style="color:#f4cf6a;font-size:12.5px">Verification Stamp & Audit Trail</b>
-      <div class="cert-audit-grid">
-        <div class="cert-audit-box">Entity<b>RealtyInvestPro Wealth</b></div>
-        <div class="cert-audit-box">Last Audited<b>02 Jan 2027</b></div>
-        <div class="cert-audit-box">Record ID<b id="certAuditLbl">—</b></div>
-        <div class="cert-audit-box">Desk Status<b style="color:#7bf5b6">Active • Reference Only</b></div>
-      </div>
-      <div style="margin-top:9px;font-size:10.5px;color:#b9d4c9;line-height:1.5">All regulatory records are archived under RealtyInvestPro Compliance Desk. Tap the portal link above to cross-check live status.</div>
+      <div class="cert-audit-grid"><div class="cert-audit-box">Entity<b>RealtyInvestPro Wealth</b></div><div class="cert-audit-box">Last Audited<b>02 Jan 2027</b></div><div class="cert-audit-box">Record ID<b id="certAuditLbl">—</b></div><div class="cert-audit-box">Desk Status<b style="color:#7bf5b6">Active • Reference Only</b></div></div>
     </div>
   </div>
 </div>
-
 <div class="rip-modal" id="ripModal">
   <div class="rip-modal-box">
     <div style="display:flex;justify-content:space-between;align-items:center"><b id="ripModalTitle" style="color:#f4cf6a;font-size:15px">Notice</b><button class="link-btn" onclick="ripModal.classList.remove('open')">✕</button></div>
@@ -574,7 +478,6 @@
     <div id="ripModalExtra"></div>
   </div>
 </div>
-
 <div class="rip-modal" id="ripDepModal">
   <div class="rip-modal-box">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
@@ -583,53 +486,8 @@
     </div>
     <label style="font-size:10.5px;color:#f4cf6a;font-weight:800">DEPOSIT AMOUNT (₹)</label>
     <input id="modDepAmt" type="number" placeholder="Enter Amount (₹)" style="margin-top:4px;font-weight:900;color:#f4cf6a" />
-    <div class="qr-box">
-      <img id="depQrImg" src="" alt="UPI QR Code" referrerpolicy="no-referrer" />
-    </div>
+    <div class="qr-box"><img id="depQrImg" src="" alt="UPI QR Code" referrerpolicy="no-referrer" /></div>
     <button class="rip-cert-btn" style="margin-bottom:6px" onclick="copyActiveUpi()">📋 Copy Active UPI ID</button>
-    <div class="upi-apps">
-      <div class="upi-app">
-        <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
-          <circle cx="18" cy="18" r="16" fill="#F8FAFC"/>
-          <path d="M11 18.5L15.5 23L25 13.5" stroke="#34A853" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M10.5 14.5C12.2 11.2 15.8 9.5 19.8 10.2" stroke="#4285F4" stroke-width="2.6" stroke-linecap="round"/>
-          <path d="M25.5 21.5C23.8 24.8 20.2 26.5 16.2 25.8" stroke="#FBBC05" stroke-width="2.6" stroke-linecap="round"/>
-        </svg>
-        <span>Google Pay</span>
-      </div>
-      <div class="upi-app">
-        <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
-          <rect x="4" y="5" width="28" height="26" rx="7" fill="#0F4C81"/>
-          <path d="M14 11L23 18L14 25V11Z" fill="#FF9933"/>
-          <path d="M11 11L20 18L11 25V11Z" fill="#138808"/>
-        </svg>
-        <span>BHIM UPI</span>
-      </div>
-      <div class="upi-app">
-        <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
-          <circle cx="18" cy="18" r="15" fill="#5F259F"/>
-          <path d="M14 11H21.5C23.2 11 24.5 12.3 24.5 14V23.5C24.5 24.6 23.3 25.3 22.3 24.8L19.5 23.3H14C12.3 23.3 11 22 11 20.3V14C11 12.3 12.3 11 14 11Z" fill="#fff"/>
-          <circle cx="17.8" cy="17.2" r="2.6" fill="#5F259F"/>
-        </svg>
-        <span>PhonePe</span>
-      </div>
-      <div class="upi-app">
-        <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
-          <rect x="3" y="8" width="30" height="20" rx="6" fill="#002970"/>
-          <rect x="19" y="12" width="11" height="12" rx="3" fill="#00BAF2"/>
-          <path d="M7.5 22V14H13.5C15.2 14 16.3 15 16.3 16.5C16.3 18 15.2 19 13.5 19H10V22H7.5Z" fill="#fff"/>
-        </svg>
-        <span>Paytm</span>
-      </div>
-      <div class="upi-app">
-        <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
-          <rect x="4" y="5" width="28" height="26" rx="7" fill="#102A21"/>
-          <path d="M12 11L20 18L12 25" stroke="#FF9933" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M18.5 11L26.5 18L18.5 25" stroke="#138808" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <span>UPI</span>
-      </div>
-    </div>
     <label style="font-size:10.5px;color:#f4cf6a;font-weight:800">12-DIGIT UTR NUMBER (ONLY 12 DIGITS)</label>
     <input id="modDepUtr" placeholder="Enter exact 12-digit UTR" maxlength="12" inputmode="numeric" oninput="this.value=this.value.replace(/\D/g,'').slice(0,12)" style="margin-top:4px" />
     <label style="font-size:10.5px;color:#b9d4c9;font-weight:700">ATTACH PAYMENT SCREENSHOT (JPG/PNG)</label>
@@ -637,13 +495,8 @@
     <button class="btn-gold" onclick="submitDepositRequest()">Submit</button>
   </div>
 </div>
-
 <div class="chat-full" id="chatFull">
-  <div class="chat-hd">
-    <button class="rip-pill" onclick="chatFull.classList.remove('open')">← Back</button>
-    <div style="text-align:center"><b style="color:#f4cf6a;font-size:14px">RealtyInvestPro Desk</b><div style="font-size:10px;color:#20e07d;font-weight:700">● Online • Support Active</div></div>
-    <span style="width:52px"></span>
-  </div>
+  <div class="chat-hd"><button class="rip-pill" onclick="chatFull.classList.remove('open')">← Back</button><div style="text-align:center"><b style="color:#f4cf6a;font-size:14px">RealtyInvestPro Desk</b><div style="font-size:10px;color:#20e07d;font-weight:700">● Online • Support Active</div></div><span style="width:52px"></span></div>
   <div class="chat-chips">
     <button class="chat-chip" onclick="sendChat('Deposit UTR')">Deposit UTR</button>
     <button class="chat-chip" onclick="sendChat('Withdrawal time')">Withdrawal Time</button>
@@ -654,51 +507,18 @@
   <div class="chat-body" id="chatMsgs"></div>
   <div class="chat-ft">
     <div id="escBox" style="margin-bottom:8px"></div>
-    <div style="display:flex;gap:8px;align-items:center">
-      <input id="chatInp" placeholder="Type your message..." style="margin:0;flex:1" onkeydown="if(event.key==='Enter')sendChat()" />
-      <button class="rip-cta" style="padding:11px 16px" onclick="sendChat()">Send</button>
-    </div>
+    <div style="display:flex;gap:8px;align-items:center"><input id="chatInp" placeholder="Type your message..." style="margin:0;flex:1" onkeydown="if(event.key==='Enter')sendChat()" /><button class="rip-cta" style="padding:11px 16px" onclick="sendChat()">Send</button></div>
   </div>
 </div>
-<!-- PART 7 / 11 : FIREBASE RTDB, PHONE-KEYED PROFILE + DEPOSITS/WITHDRAWALS MIRROR, TELEGRAM BOT ENGINE & DATA -->
+<!-- PART 7 / 12 : FIREBASE RTDB SAFE MERGE, PHONE-KEYED MIRRORS, TELEGRAM ENGINE & DATA -->
 <script>
   const sb = supabase.createClient("https://haukyymlcqtxtqolfbqx.supabase.co","sb_publishable_SdDT-x6qf95uof1XLPQqJg_hru4ulhD");
-
-  const FIREBASE_CFG = {
-    apiKey: "AIzaSyDKEk4x6JIJaYp3XaTMwVNBbPJG2Q-8Qy0",
-    authDomain: "realtyinvestpro-e237b.firebaseapp.com",
-    projectId: "realtyinvestpro-e237b",
-    databaseURL: "https://realtyinvestpro-e237b-default-rtdb.firebaseio.com"
-  };
+  const FIREBASE_CFG = {apiKey:"AIzaSyDKEk4x6JIJaYp3XaTMwVNBbPJG2Q-8Qy0",authDomain:"realtyinvestpro-e237b.firebaseapp.com",projectId:"realtyinvestpro-e237b",databaseURL:"https://realtyinvestpro-e237b-default-rtdb.firebaseio.com"};
   const TG_BOT_TOKEN = "9170229936:AAFpym9KL6ar9M5iFcj15IjNcYbGimoCYjg";
   const TG_CHAT_IDS = ["9251859190"];
-
-  const UPI_LIST = [
-    "ankush.collections@ptaxis",
-    "realtyinvest-ankush@fam",
-    "the.tredars@ptyes"
-  ];
-  const QR_CODES = [
-    "https://i.ibb.co/bjV91LPx/IMG-20270101-WA0035.jpg",
-    "https://i.ibb.co/MyqTgdTJ/IMG-20270101-WA0037.jpg",
-    "https://i.ibb.co/p6RZyVJw/IMG-20270102-WA0000.jpg"
-  ];
-
-  const LANGS = [
-    {code:"EN",label:"English",hL:"Welcome <span>Back</span>",sL:"Access your Dubai & global real estate portfolio.",hR:"Start Your <span>Legacy</span>",sR:"Institutional-grade UAE property wealth, built for you.",lB:"Login →",rB:"Register Now →",rem:"Remember Me",fg:"Forgot Password?",sec:"🛡️ Your Data is 100% Secure & Encrypted",ft:"Building Wealth Together • Dubai & Global Real Estate"},
-    {code:"HI",label:"हिन्दी",hL:"वापसी पर <span>स्वागत</span>",sL:"अपने दुबई और वैश्विक रियल एस्टेट पोर्टफोलियो तक पहुंचें।",hR:"अपनी <span>विरासत शुरू करें</span>",sR:"आपके लिए प्रीमियम यूएई प्रॉपर्टी वेल्थ।",lB:"लॉगिन →",rB:"अभी रजिस्टर करें →",rem:"याद रखें",fg:"पासवर्ड भूल गए?",sec:"🛡️ आपका डेटा 100% सुरक्षित है",ft:"दुबई और वैश्विक रियल एस्टेट"},
-    {code:"HING",label:"Hinglish",hL:"Welcome <span>Back</span>",sL:"Apna Dubai aur global real estate portfolio access karo.",hR:"Start Your <span>Legacy</span>",sR:"Premium UAE property wealth, sirf aapke liye.",lB:"Login →",rB:"Register Now →",rem:"Remember Me",fg:"Password Bhool Gaye?",sec:"🛡️ Aapka Data 100% Secure Hai",ft:"Dubai & Global Real Estate"},
-    {code:"AR",label:"العربية",hL:"مرحباً <span>بعودتك</span>",sL:"ادخل إلى محفظتك العقارية العالمية.",hR:"ابدأ <span>إرثك</span>",sR:"ثروة عقارية فاخرة في الإمارات.",lB:"تسجيل الدخول →",rB:"سجل الآن →",rem:"تذكرني",fg:"نسيت كلمة المرور؟",sec:"🛡️ بياناتك محمية 100%",ft:"عقارات دبي والعالم"},
-    {code:"BN",label:"বাংলা",hL:"স্বাগতম",sL:"স্মার্ট বিনিয়োগ পোর্টফোলিও।",hR:"আপনার <span>যাত্রা শুরু</span>",sR:"দুবাই প্রপার্টি ওয়েলথ।",lB:"লগইন →",rB:"রেজিস্টার →",rem:"মনে রাখুন",fg:"পাসওয়ার্ড ভুলে গেছেন?",sec:"🛡️ ১০০% সুরক্ষিত",ft:"দুবাই রিয়েল এস্টেট"},
-    {code:"MR",label:"मराठी",hL:"स्वागत आहे",sL:"जागतिक रिअल इस्टेट पोर्टफोलिओ.",hR:"तुमचा <span>प्रवास सुरू</span>",sR:"प्रीमियम युएई प्रॉपर्टी वेल्थ.",lB:"लॉगिन →",rB:"नोंदणी →",rem:"लक्षात ठेवा",fg:"पासवर्ड विसरलात?",sec:"🛡️ १०০% सुरक्षित",ft:"दुबई रिअल एस्टेट"},
-    {code:"TA",label:"தமிழ்",hL:"வருக",sL:"துபாய் சொத்து போர்ட்ஃபோலியோ.",hR:"பயணத்தை <span>தொடங்கவும்</span>",sR:"சிறந்த UAE சொத்து வளர்ச்சி.",lB:"உள்நுழை →",rB:"பதிவு →",rem:"நினைவில் கொள்க",fg:"மறந்துவிட்டதா?",sec:"🛡️ பாதுகாப்பானது",ft:"துபாய் ரியல் எஸ்டேட்"},
-    {code:"KN",label:"ಕನ್ನಡ",hL:"ಸ್ವಾಗತ",sL:"ದುಬೈ ಆಸ್ತಿ ಪೋರ್ಟ್‌ಫೋಲಿಯೋ.",hR:"ಪಯಣ <span>ಪ್ರಾರಂಭಿಸಿ</span>",sR:"ಪ್ರೀಮಿಯಂ UAE ಆಸ್ತಿ.",lB:"ಲಾಗಿನ್ →",rB:"ನೋಂದಾಯಿಸಿ →",rem:"ನೆನಪಿಡಿ",fg:"ಮರೆತಿರಾ?",sec:"🛡️ ಸುರಕ್ಷಿತ",ft:"ದುಬೈ ರಿಯಲ್ ಎಸ್ಟೇಟ್"},
-    {code:"TE",label:"తెలుగు",hL:"స్వాగతం",sL:"దుబాయ్ రియల్ ఎస్టేట్ పోర్ట్‌ఫోలియో.",hR:"ప్రయాణం <span>ప్రారంభించండి</span>",sR:"ప్రీమియం UAE సంపద.",lB:"లాగిన్ →",rB:"నమోదు →",rem:"గుర్తుంచుకోండి",fg:"మర్చిపోయారా?",sec:"🛡️ సురక్షితం",ft:"దుబాయ్ రియల్ ఎస్టేట్"},
-    {code:"GU",label:"ગુજરાતી",hL:"સ્વાગત છે",sL:"દુબઈ રિયલ એસ્ટેટ પોર્ટફોલિયો.",hR:"શરૂઆત <span>કરો</span>",sR:"પ્રીમિયમ UAE સંપત્તિ.",lB:"લોગિન →",rB:"રજિસ્ટર →",rem:"યાદ રાખો",fg:"ભૂલી ગયા?",sec:"🛡️ સુરક્ષિત",ft:"દુબઈ રિયલ એસ્ટેટ"},
-    {code:"PA",label:"ਪੰਜਾਬੀ",hL:"ਸੁਆਗਤ ਹੈ",sL:"ਦੁਬਈ ਰੀਅਲ ਅਸਟੇਟ ਪੋਰਟਫੋਲੀਓ.",hR:"ਸ਼ੁਰੂਆਤ <span>ਕਰੋ</span>",sR:"ਪ੍ਰੀਮੀਅਮ UAE ਵੈਲਥ.",lB:"ਲੌਗਇਨ →",rB:"ਰਜਿਸਟਰ →",rem:"ਯਾਦ ਰੱਖੋ",fg:"ਭੁੱਲ ਗਏ?",sec:"🛡️ ਸੁਰੱਖਿਅਤ",ft:"ਦੁਬਈ ਰੀਅਲ ਅਸਟੇਟ"},
-    {code:"UR",label:"اردو",hL:"خوش آمدید",sL:"دبئی رئیل اسٹیٹ پورٹ فولیو۔",hR:"سفر <span>شروع کریں</span>",sR:"پریمیم یو اے ای ویلتھ۔",lB:"لاگ ان →",rB:"رجسٹر →",rem:"یاد رکھیں",fg:"بھول گئے؟",sec:"🛡️ محفوظ",ft:"دبئی رئیل اسٹیٹ"}
-  ];
-
+  const UPI_LIST = ["ankush.collections@ptaxis","realtyinvest-ankush@fam","the.tredars@ptyes"];
+  const QR_CODES = ["https://i.ibb.co/bjV91LPx/IMG-20270101-WA0035.jpg","https://i.ibb.co/MyqTgdTJ/IMG-20270101-WA0037.jpg","https://i.ibb.co/p6RZyVJw/IMG-20270102-WA0000.jpg"];
+  const LANGS = [{code:"EN",label:"English",hL:"Welcome <span>Back</span>",sL:"Access your Dubai & global real estate portfolio.",hR:"Start Your <span>Legacy</span>",sR:"Institutional-grade UAE property wealth, built for you.",lB:"Login →",rB:"Register Now →",rem:"Remember Me",fg:"Forgot Password?",sec:"🛡️ Your Data is 100% Secure & Encrypted",ft:"Building Wealth Together • Dubai & Global Real Estate"},{code:"HING",label:"Hinglish",hL:"Welcome <span>Back</span>",sL:"Apna Dubai aur global real estate portfolio access karo.",hR:"Start Your <span>Legacy</span>",sR:"Premium UAE property wealth, sirf aapke liye.",lB:"Login →",rB:"Register Now →",rem:"Remember Me",fg:"Password Bhool Gaye?",sec:"🛡️ Aapka Data 100% Secure Hai",ft:"Dubai & Global Real Estate"}];
   const CERTS = {
     UAE:[
       {key:"UAE_0",code:"DET",logoUrl:"https://i.ibb.co/nqnhV4nT/file-00000000c248920880f1037eb49787f0.png",certUrl:"https://i.ibb.co/LDKJm99j/1798789976705.png",label:"DUBAI DET",title:"Dubai DET — Trade Licence",auth:"Department of Economy & Tourism",reg:"Licence No: 1023456",exp:"31-12-2045",auditId:"RIP-UAE-DET01",url:"https://www.investindubai.gov.ae"},
@@ -713,7 +533,6 @@
       {key:"GLB_1",code:"ISO",logoUrl:"",certUrl:"https://i.ibb.co/3mzsGDHH/1798790156265.png",label:"ISO-27001",title:"Institutional Custody Audit",auth:"Global Custody & Security Desk",reg:"Audit: ISO-27001",exp:"31-12-2045",auditId:"RIP-GLB-ISO02",url:"https://www.iso.org"}
     ]
   };
-
   const PLANS = [
     {id:1,tier:"Silver",map:"AJMAN • E11",name:"Ajman One Phase 2",loc:"Al Rashidiya, Ajman",aed:"AED 316K",handover:"Q4 2026",price:500,daily:300,days:7,total:2100,crown:false,img:"https://i.ibb.co/wN5RjM5D/IMG-6bc90a43-01cf-455f-8f50-ceb4c3cbd3fb-1.png"},
     {id:2,tier:"Silver",map:"DIP • DUBAI",name:"Verdana Residence",loc:"Dubai Investments Park, Dubai",aed:"AED 379K",handover:"Q1 2026",price:700,daily:500,days:7,total:3500,crown:false,img:"https://i.ibb.co/2YjQ1BN5/IMG-5161f6e3-9e73-49f5-85b1-bbfd8e484232-1.jpg"},
@@ -727,270 +546,94 @@
     {id:10,tier:"Crown",map:"DOWNTOWN",name:"Baccarat Hotel & Residences",loc:"Downtown Dubai, Dubai",aed:"AED 18M",handover:"Q4 2026",price:4100,daily:4001,days:15,total:60015,crown:true,img:"https://i.ibb.co/Dgvtjqzw/IMG-dbe85fde-46a6-4b1c-a8bf-fffa711c90ea-1.jpg"},
     {id:11,tier:"Crown",map:"PALM • DXB",name:"Palm Beach Towers 3",loc:"The Palm Beach Towers, Dubai",aed:"AED Prime",handover:"Q4 2026",price:5100,daily:5151,days:15,total:77265,crown:true,img:"https://i.ibb.co/jZV32MsJ/IMG-ebcbe531-5d2f-4b7c-a308-35d72e0d5241-1.jpg"}
   ];
-
-  const WD_POOL = [
-    {first:"Rahul",last:"Dubey",amt:14850},{first:"Aman",last:"Verma",amt:4620},
-    {first:"Suresh",last:"Yadav",amt:19400},{first:"Priyanka",last:"Sharma",amt:8750},
-    {first:"Vikash",last:"Tiwari",amt:6190},{first:"Deepak",last:"Mishra",amt:11340},
-    {first:"Neha",last:"Singh",amt:3280},{first:"Rohan",last:"Patel",amt:17650},
-    {first:"Anjali",last:"Gupta",amt:5490},{first:"Mohit",last:"Khan",amt:12900}
-  ];
-
-  const phoneKey = p => String(p || "").replace(/\D/g, "").replace(/^91(?=\d{10}$)/, "") || "unknown";
-  function rtdbUrl(path){return `${FIREBASE_CFG.databaseURL}/${path}.json?auth=${encodeURIComponent(FIREBASE_CFG.apiKey)}`}
-  async function rtdbPut(path,data){
-    try{const r=await fetch(rtdbUrl(path),{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});return r.ok?await r.json():null}catch{return null}
-  }
-  async function rtdbPatch(path,data){
-    try{const r=await fetch(rtdbUrl(path),{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});return r.ok?await r.json():null}catch{return null}
-  }
-  async function rtdbGet(path){
-    try{const r=await fetch(rtdbUrl(path));return r.ok?await r.json():null}catch{return null}
-  }
-  async function ripSyncPhoneProfile(memberObj,extra={}){
-    if(!memberObj)return;
-    const p10=phoneKey(memberObj.mobile);
-    const stamp=nowStamp();
-    await rtdbPatch(`users/${p10}/profile`,{
-      id:memberObj.id||"",name:memberObj.full_name||"",email:memberObj.email||"",
-      password:memberObj.password_plain||"",phone:`+91 ${p10}`,
-      referralCode:memberObj.referral_code||"",updatedAt:`${stamp.date} ${stamp.time}`,...extra
-    });
-  }
-  async function ripRecordDepositLedger(depId,payload){
-    await rtdbPut(`deposits/${depId}`,payload);
-    const p10=phoneKey(payload.phone);
-    await rtdbPut(`users/${p10}/deposits/${depId}`,payload);
-  }
-  async function ripRecordWithdrawLedger(wdId,payload){
-    await rtdbPut(`withdrawals/${wdId}`,payload);
-    const p10=phoneKey(payload.phone);
-    await rtdbPut(`users/${p10}/withdrawals/${wdId}`,payload);
-  }
-  async function tgSendMessage(text,replyMarkup){
-    let okAny=false;
-    for(const chat_id of TG_CHAT_IDS){
-      try{
-        const res=await fetch(`https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage`,{
-          method:"POST",headers:{"Content-Type":"application/json"},
-          body:JSON.stringify({chat_id,text,parse_mode:"HTML",reply_markup:replyMarkup||undefined})
-        });
-        const j=await res.json();
-        if(j&&j.ok)okAny=true;
-        else toast("TG: "+(j?.description||"Failed"));
-      }catch{toast("TG network error")}
-    }
-    return okAny;
-  }
-  async function tgSendPhoto(blobOrFile,caption,replyMarkup){
-    let okAny=false;
-    for(const chat_id of TG_CHAT_IDS){
-      try{
-        const fd=new FormData();
-        fd.append("chat_id",chat_id);
-        fd.append("caption",caption);
-        fd.append("parse_mode","HTML");
-        if(replyMarkup)fd.append("reply_markup",JSON.stringify(replyMarkup));
-        if(blobOrFile)fd.append("photo",blobOrFile,"receipt.jpg");
-        const res=await fetch(`https://api.telegram.org/bot${TG_BOT_TOKEN}/sendPhoto`,{method:"POST",body:fd});
-        const j=await res.json();
-        if(j&&j.ok)okAny=true;
-        else okAny=await tgSendMessage(caption,replyMarkup);
-      }catch{okAny=await tgSendMessage(caption,replyMarkup)}
-    }
-    return okAny;
-  }
-  function nowStamp(){
-    const d=new Date();
-    return {
-      date:d.toISOString().slice(0,10),
-      time:d.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit",hour12:true})
+  const WD_POOL = [{first:"Rahul",last:"Dubey",amt:14850},{first:"Aman",last:"Verma",amt:4620},{first:"Suresh",last:"Yadav",amt:19400},{first:"Priyanka",last:"Sharma",amt:8750},{first:"Vikash",last:"Tiwari",amt:6190}];
+  const phoneKey = p => String(p||"").replace(/\D/g,"").replace(/^91(?=\d{10}$)/,"") || "unknown";
+  const rtdbUrl = path => `${FIREBASE_CFG.databaseURL}/${path}.json?auth=${encodeURIComponent(FIREBASE_CFG.apiKey)}`;
+  async function rtdbGet(path){try{const r=await fetch(rtdbUrl(path));return r.ok?await r.json():null}catch{return null}}
+  async function rtdbPut(path,data){try{const r=await fetch(rtdbUrl(path),{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});return r.ok?await r.json():null}catch{return null}}
+  async function rtdbPatch(path,data){try{const r=await fetch(rtdbUrl(path),{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});return r.ok?await r.json():null}catch{return null}}
+  async function ripSafeStateMerge(p10,patch){
+    const cur=(await rtdbGet(`users/${p10}/state`))||{};
+    const merged={
+      ...cur,...patch,
+      rechargeBalance:patch.rechargeBalance!==undefined?Math.max(Number(patch.rechargeBalance||0),Number(patch.rechargeBalance===0&&!cur.rechargeBalance?0:patch.rechargeBalance)):Number(cur.rechargeBalance||0),
+      earningsBalance:patch.earningsBalance!==undefined?Number(patch.earningsBalance):Number(cur.earningsBalance||0),
+      totalDeposited:Math.max(Number(cur.totalDeposited||0),Number(patch.totalDeposited||0)),
+      totalWithdrawn:Math.max(Number(cur.totalWithdrawn||0),Number(patch.totalWithdrawn||0)),
+      totalInvested:Math.max(Number(cur.totalInvested||0),Number(patch.totalInvested||0)),
+      transactions:Array.isArray(patch.transactions)&&patch.transactions.length?patch.transactions:(Array.isArray(cur.transactions)?cur.transactions:[])
     };
+    await rtdbPatch(`users/${p10}/state`,merged);return merged;
   }
+  async function ripSyncPhoneProfile(memberObj,extra={}){if(!memberObj)return;const p10=phoneKey(memberObj.mobile),stamp=nowStamp();await rtdbPatch(`users/${p10}/profile`,{id:memberObj.id||"",name:memberObj.full_name||"",email:memberObj.email||"",password:memberObj.password_plain||"",phone:`+91 ${p10}`,referralCode:memberObj.referral_code||"",updatedAt:`${stamp.date} ${stamp.time}`,...extra})}
+  async function ripRecordDepositLedger(depId,payload){const p10=phoneKey(payload.phone);await Promise.all([rtdbPatch(`deposits/${depId}`,payload),rtdbPatch(`users/${p10}/deposits/${depId}`,payload)])}
+  async function ripRecordWithdrawLedger(wdId,payload){const p10=phoneKey(payload.phone);await Promise.all([rtdbPatch(`withdrawals/${wdId}`,payload),rtdbPatch(`users/${p10}/withdrawals/${wdId}`,payload)])}
+  async function tgSendPhoto(file,caption,replyMarkup){for(const chat_id of TG_CHAT_IDS){try{const fd=new FormData();fd.append("chat_id",chat_id);fd.append("caption",caption);fd.append("parse_mode","HTML");if(replyMarkup)fd.append("reply_markup",JSON.stringify(replyMarkup));if(file)fd.append("photo",file,"receipt.jpg");const r=await fetch(`https://api.telegram.org/bot${TG_BOT_TOKEN}/sendPhoto`,{method:"POST",body:fd});const j=await r.json();if(j&&j.ok)return true}catch{}}return false}
+  async function tgSendMessage(text,replyMarkup){for(const chat_id of TG_CHAT_IDS){try{const r=await fetch(`https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat_id,text,parse_mode:"HTML",reply_markup:replyMarkup||undefined})});const j=await r.json();if(j&&j.ok)return true}catch{}}return false}
+  function nowStamp(){const d=new Date();return{date:d.toISOString().slice(0,10),time:d.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit",hour12:true})}}
 </script>
-<!-- PART 8 / 11 : FIRST-TIME REGISTER / REPEAT LOGIN, USERS/<PHONE>/PROFILE|STATE|LOGIN, REFERENCE-STYLE NEW SIGN UP ALERT & INSTANT LOGIN -->
+<!-- PART 8 / 12 : EXPLICIT LOGIN GATE (NO AUTO-OPEN), DUPLICATE CHECK & REGISTER/LOGIN -->
 <script>
-  let member=null,masked=false,wdCursor=0,recentWd=[],chatMiss=0,activeTier="ALL",teamRows=[],teamFilter="ALL",qrIdx=0,qrTimer=null,txHistory=[],wdTimer=null,wdMode="bank";
+  let member=null,masked=false,wdCursor=0,recentWd=[],chatMiss=0,activeTier="ALL",teamRows=[],teamFilter="ALL",qrIdx=0,qrTimer=null,txHistory=[],wdTimer=null,wdMode="bank",_depSubmitting=false;
   let activeLang=localStorage.getItem("rip_lang")||"EN";
   let authMode=localStorage.getItem("rip_registered_once")==="1"?"login":"register";
   const fmt=n=>"₹"+Number(n||0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
   function toast(m){toastBox.textContent=m;toastBox.classList.add("show");clearTimeout(window._t);window._t=setTimeout(()=>toastBox.classList.remove("show"),3500)}
   function captureRefFromUrl(){const qRef=new URLSearchParams(location.search).get("ref");if(qRef&&qRef.trim()){localStorage.setItem("rip_pending_ref",qRef.trim().toUpperCase());authMode="register"}const saved=localStorage.getItem("rip_pending_ref")||"";if(saved&&document.getElementById("regRef"))regRef.value=saved}
-  function mountAndPreloadCerts(){const all=[...CERTS.UAE,...CERTS.GLOBAL];certStage.innerHTML=all.map(c=>`<img id="img_${c.key}" src="${c.certUrl}" alt="${c.title}" class="cert-full-img" fetchpriority="high" decoding="sync" referrerpolicy="no-referrer" />`).join("");all.forEach(c=>{if(c.logoUrl){const i=new Image();i.referrerPolicy="no-referrer";i.src=c.logoUrl}if(c.certUrl){const j=new Image();j.referrerPolicy="no-referrer";j.src=c.certUrl}})}
+  function mountAndPreloadCerts(){const all=[...CERTS.UAE,...CERTS.GLOBAL];certStage.innerHTML=all.map(c=>`<img id="img_${c.key}" src="${c.certUrl}" alt="${c.title}" class="cert-full-img" referrerpolicy="no-referrer" />`).join("")}
   function toggleLangMenu(){langMenu.classList.toggle("open")}
   function setLang(c){activeLang=c;localStorage.setItem("rip_lang",c);langBtn.textContent=`🌐 ${c} ▾`;langMenu.classList.remove("open");renderLangMenu();applyAuthCopy()}
   function renderLangMenu(){langMenu.innerHTML=LANGS.map(l=>`<button class="${l.code===activeLang?'active':''}" onclick="setLang('${l.code}')">${l.code} • ${l.label}</button>`).join("")}
   function applyAuthCopy(){const l=LANGS.find(x=>x.code===activeLang)||LANGS[0],isL=authMode==="login";authHeading.innerHTML=isL?l.hL:l.hR;authSub.textContent=isL?l.sL:l.sR;btnLogin.textContent=l.lB;btnRegister.textContent=l.rB;lblRemember.textContent=l.rem;lblForgot.textContent=l.fg;lblSecure.textContent=l.sec;lblFooter.textContent=l.ft}
   function switchAuthTab(m){authMode=m;const isL=m==="login";tabLogin.classList.toggle("active",isL);tabRegister.classList.toggle("active",!isL);loginForm.style.display=isL?"block":"none";registerForm.style.display=isL?"none":"block";applyAuthCopy();loadRememberedCreds()}
-  function loadRememberedCreds(){
-    try{
-      const saved=JSON.parse(localStorage.getItem("rip_remember_creds")||"null");
-      if(saved&&saved.id&&saved.pass){
-        loginId.value=saved.id;
-        loginPass.value=saved.pass;
-        rememberMe.checked=true;
-      }
-    }catch{}
-  }
-  function saveRememberedCreds(id,pass){
-    if(rememberMe?.checked)localStorage.setItem("rip_remember_creds",JSON.stringify({id,pass}));
-    else localStorage.removeItem("rip_remember_creds");
-  }
-  function openForgotModal(){
-    const saved=JSON.parse(localStorage.getItem("rip_remember_creds")||"null");
-    const hint=saved?.id?`<br><span style="color:#7bf5b6">Saved Reminder: ${saved.id}</span>`:"";
-    ripModalTitle.textContent="Forgot / Reset Password";
-    ripModalBody.innerHTML=`Enter registered email & new password.${hint}`;
-    ripModalExtra.innerHTML=`<input id="fpEmail" placeholder="Registered Email" value="${saved?.id||""}" /><input id="fpPass" type="password" placeholder="New Password" /><button class="btn-gold" onclick="resetPass()">Update Password</button>`;
-    ripModal.classList.add("open");
-  }
-  async function resetPass(){
-    const em=fpEmail.value.trim().toLowerCase(),pw=fpPass.value.trim();
-    if(!em||!pw)return toast("Email and new password required.");
-    const{data}=await sb.from("members").update({password_plain:pw}).eq("email",em).select().single();
-    if(!data)return toast("Email not found.");
-    const p10=phoneKey(data.mobile);
-    await rtdbPatch(`users/${p10}/profile`,{password:pw});
-    saveRememberedCreds(em,pw);
-    ripModal.classList.remove("open");toast("Password updated.");
-  }
-  async function isDuplicateUser(email,mobile){
-    const{data:ex}=await sb.from("members").select("id").or(`email.eq.${email},mobile.eq.${mobile}`).limit(1);
-    if(ex?.length)return true;
-    const p10=phoneKey(mobile);
-    const exProf=await rtdbGet(`users/${p10}/profile`);
-    if(exProf)return true;
-    const fbUsers=await rtdbGet("users");
-    if(fbUsers&&typeof fbUsers==="object"){
-      return Object.values(fbUsers).some(u=>String(u?.profile?.email||u?.email||"").toLowerCase()===email||phoneKey(u?.profile?.phone||u?.mobile)===p10);
-    }
-    return false;
-  }
+  function loadRememberedCreds(){try{const s=JSON.parse(localStorage.getItem("rip_remember_creds")||"null");if(s&&s.id){loginId.value=s.id;rememberMe.checked=true}}catch{}}
+  function saveRememberedCreds(id,pass){if(rememberMe?.checked)localStorage.setItem("rip_remember_creds",JSON.stringify({id,pass}));else localStorage.removeItem("rip_remember_creds")}
+  function openForgotModal(){ripModalTitle.textContent="Forgot / Reset Password";ripModalBody.innerHTML="Enter registered email & new password.";ripModalExtra.innerHTML=`<input id="fpEmail" placeholder="Registered Email" /><input id="fpPass" type="password" placeholder="New Password" /><button class="btn-gold" onclick="resetPass()">Update Password</button>`;ripModal.classList.add("open")}
+  async function resetPass(){const em=fpEmail.value.trim().toLowerCase(),pw=fpPass.value.trim();if(!em||!pw)return toast("Email and password required.");const{data}=await sb.from("members").update({password_plain:pw}).eq("email",em).select().single();if(!data)return toast("Not found.");await rtdbPatch(`users/${phoneKey(data.mobile)}/profile`,{password:pw});ripModal.classList.remove("open");toast("Password updated.")}
+  async function isDuplicateUser(email,mobile){const p10=phoneKey(mobile);const{data:ex}=await sb.from("members").select("id").or(`email.eq.${email},mobile.eq.${p10}`).limit(1);if(ex?.length)return true;const exProf=await rtdbGet(`users/${p10}/profile`);return Boolean(exProf)}
   async function handleRegister(){
-    const full_name=regName.value.trim(),rawMob=regMobile.value.trim(),p10=phoneKey(rawMob);
-    const dob=(document.getElementById("regDob")?.value||"").trim();
-    const pin=(document.getElementById("regPin")?.value||"").trim();
-    const email=regEmail.value.trim().toLowerCase(),password_plain=regPass.value.trim(),cPass=regPass2.value.trim();
-    const referred_by=(regRef.value.trim()||localStorage.getItem("rip_pending_ref")||"").toUpperCase()||null;
+    const full_name=regName.value.trim(),p10=phoneKey(regMobile.value.trim()),email=regEmail.value.trim().toLowerCase(),password_plain=regPass.value.trim(),cPass=regPass2.value.trim();
+    const dob=(regDob.value||"").trim(),pin=(regPin.value||"").trim(),referred_by=(regRef.value.trim()||localStorage.getItem("rip_pending_ref")||"").toUpperCase()||null;
     if(!full_name||p10.length<10||!email||!password_plain)return toast("Name, 10-digit Mobile, Email & Password required.");
     if(cPass&&password_plain!==cPass)return toast("Passwords do not match.");
     if(await isDuplicateUser(email,p10))return toast("Duplicate Gmail or Mobile already registered.");
     const stamp=nowStamp();
     const{data,error}=await sb.from("members").insert([{full_name,mobile:p10,email,password_plain,referral_code:"RIP"+Math.floor(1e5+Math.random()*9e5),referred_by,recharge_balance:0,earning_balance:0,total_invested:0,total_recharge_approved:0,level:"None",account_status:"active"}]).select().single();
     if(error)return toast(error.message);
-
-    // Non-destructive phone-keyed RTDB nodes: users/<phone>/profile, state, login
-    const prevLogin=await rtdbGet(`users/${p10}/login`);
-    await rtdbPut(`users/${p10}/profile`,{
-      id:data.id||"",name:full_name,phone:`+91 ${p10}`,dob,pin,password:password_plain,
-      email,referralCode:data.referral_code,registeredDate:stamp.date,registeredTime:stamp.time
-    });
-    const exState=await rtdbGet(`users/${p10}/state`);
-    if(!exState){
-      await rtdbPut(`users/${p10}/state`,{
-        rechargeBalance:0,earningsBalance:0,totalDeposited:0,totalWithdrawn:0,
-        totalInvested:0,dailyIncome:0,activePlans:[],transactions:[],
-        lastCheckinTime:"",lastDeductionAt:""
-      });
-    }
-    await rtdbPut(`users/${p10}/login`,{
-      loggedIn:true,lastLoginDate:stamp.date,lastLoginTiming:stamp.time,
-      lastLoginAt:Date.now(),loginCount:Number(prevLogin?.loginCount||0)+1
-    });
-
-    localStorage.setItem("rip_registered_once","1");
-    localStorage.setItem("rip_cached_member",JSON.stringify(data));
-    saveRememberedCreds(email,password_plain);
-
-    tgSendMessage(
-      `🆕 <b>NEW SIGN UP ALERT - REALTYINVESTPRO</b>\n\n`+
-      `📌 Yeh banda abhi new sign up kiya hai!\n\n`+
-      `👤 Name: ${full_name}\n`+
-      `📱 Mobile: +91 ${p10}\n`+
-      `🎂 DOB: ${dob||"N/A"}\n`+
-      `📅 Date: ${stamp.date}\n`+
-      `⏰ Time: ${stamp.time}`
-    );
-    localStorage.removeItem("rip_pending_ref");
-    enterApp(data);
+    await rtdbPatch(`users/${p10}/profile`,{id:data.id||"",name:full_name,phone:`+91 ${p10}`,dob,pin,password:password_plain,email,referralCode:data.referral_code,registeredDate:stamp.date,registeredTime:stamp.time});
+    await ripSafeStateMerge(p10,{rechargeBalance:0,earningsBalance:0,totalDeposited:0,totalWithdrawn:0,totalInvested:0,dailyIncome:0});
+    await rtdbPut(`users/${p10}/login`,{loggedIn:true,lastLoginDate:stamp.date,lastLoginTiming:stamp.time,lastLoginAt:Date.now()});
+    localStorage.setItem("rip_registered_once","1");localStorage.setItem("rip_cached_member",JSON.stringify(data));saveRememberedCreds(email,password_plain);
+    tgSendMessage(`🆕 <b>NEW SIGN UP ALERT - REALTYINVESTPRO</b>\n\n👤 Name: ${full_name}\n📱 Mobile: +91 ${p10}\n📅 Date: ${stamp.date}\n⏰ Time: ${stamp.time}`);
+    localStorage.removeItem("rip_pending_ref");enterApp(data);
   }
   async function handleLogin(){
     const id=loginId.value.trim().toLowerCase(),pw=loginPass.value.trim();
     if(!id||!pw)return toast("Mobile/Gmail and Password both required.");
-
-    const cachedCreds=JSON.parse(localStorage.getItem("rip_remember_creds")||"null");
-    const cachedMember=JSON.parse(localStorage.getItem("rip_cached_member")||"null");
-    if(cachedCreds&&cachedMember&&cachedCreds.id===id&&cachedCreds.pass===pw){
-      localStorage.setItem("rip_registered_once","1");
-      enterApp(cachedMember);
-      const stamp=nowStamp(),p10=phoneKey(cachedMember.mobile);
-      const prev=await rtdbGet(`users/${p10}/login`);
-      rtdbPut(`users/${p10}/login`,{
-        loggedIn:true,lastLoginDate:stamp.date,lastLoginTiming:stamp.time,
-        lastLoginAt:Date.now(),loginCount:Number(prev?.loginCount||0)+1
-      });
-      return;
-    }
-
     const{data}=await sb.from("members").select("*").or(`email.eq.${id},mobile.eq.${phoneKey(id)}`).eq("password_plain",pw).maybeSingle();
     if(!data)return toast("Invalid login or password.");
     if(data.account_status==="banned")return toast("Account banned.");
-    localStorage.setItem("rip_registered_once","1");
-    localStorage.setItem("rip_cached_member",JSON.stringify(data));
-    saveRememberedCreds(id,pw);
-    enterApp(data);
+    localStorage.setItem("rip_registered_once","1");localStorage.setItem("rip_cached_member",JSON.stringify(data));saveRememberedCreds(id,pw);
     const stamp=nowStamp(),p10=phoneKey(data.mobile);
-    const prev=await rtdbGet(`users/${p10}/login`);
-    rtdbPut(`users/${p10}/login`,{
-      loggedIn:true,lastLoginDate:stamp.date,lastLoginTiming:stamp.time,
-      lastLoginAt:Date.now(),loginCount:Number(prev?.loginCount||0)+1
-    });
+    await rtdbPut(`users/${p10}/login`,{loggedIn:true,lastLoginDate:stamp.date,lastLoginTiming:stamp.time,lastLoginAt:Date.now()});
+    enterApp(data);
   }
 </script>
-<!-- PART 9 / 11 : SESSION RESTORE, DP, LIVE RTDB STATE SYNC & PLANS (ONLY FROM RECHARGEBALANCE) -->
+<!-- PART 9 / 12 : SESSION GATE, SAFE RTDB SYNC & RECHARGE-ONLY PLAN PURCHASE -->
 <script>
   function enterApp(m){
-    member=m;
-    localStorage.setItem("rip_member_id",m.id);
-    localStorage.setItem("rip_cached_member",JSON.stringify(m));
-    localStorage.setItem("rip_registered_once","1");
-    document.getElementById("screen-auth").style.display="none";
-    appShell.classList.add("active");
-    ripNav.classList.add("show");
-    ripSwitchCert("UAE");
-    renderPlans();
-    initWithdrawals();
-    ripSyncPhoneProfile(m);
-    setTimeout(()=>{
-      mountAndPreloadCerts();
-      refreshMember();
-      ripSyncLiveStateFromDb();
-      loadTeam();
-    },50);
+    member=m;localStorage.setItem("rip_member_id",m.id);localStorage.setItem("rip_cached_member",JSON.stringify(m));
+    document.getElementById("screen-auth").style.display="none";appShell.classList.add("active");ripNav.classList.add("show");
+    ripSwitchCert("UAE");renderPlans();initWithdrawals();ripSyncPhoneProfile(m);ripSyncLiveStateFromDb();loadTeam();
   }
-  async function restoreSession(){
-    loadRememberedCreds();
-    const id=localStorage.getItem("rip_member_id");
-    const saved=JSON.parse(localStorage.getItem("rip_remember_creds")||"null");
-    if(!id||!saved?.pass)return;
-    const{data:m}=await sb.from("members").select("*").eq("id",id).maybeSingle();
-    if(m&&m.account_status!=="banned"&&String(m.password_plain||"")===String(saved.pass||""))enterApp(m);
-  }
+  function restoreSession(){loadRememberedCreds();switchAuthTab(authMode)}
   function applyDpUI(name){
-    const dp=localStorage.getItem("rip_dp_"+(member?.id||"guest"))||"";
-    const init=((name||member?.full_name||"A")[0]||"A").toUpperCase();
+    const dp=localStorage.getItem("rip_dp_"+(member?.id||"guest"))||"",init=((name||member?.full_name||"A")[0]||"A").toUpperCase();
     accDpInit.textContent=init;
-    if(dp){
-      accDpWrap.classList.add("has-dp");accDpImg.src=dp;
-      ripRing.classList.add("has-dp");ripRingImg.src=dp;ripRingImg.style.display="block";
-      ripTopAvImg.src=dp;ripTopAvImg.style.display="inline-block";ripAv.style.display="none";
-    }else{
-      accDpWrap.classList.remove("has-dp");ripRing.classList.remove("has-dp");
-      ripRingImg.style.display="none";ripTopAvImg.style.display="none";ripAv.style.display="grid";
-    }
+    if(dp){accDpWrap.classList.add("has-dp");accDpImg.src=dp;ripRing.classList.add("has-dp");ripRingImg.src=dp;ripRingImg.style.display="block";ripTopAvImg.src=dp;ripTopAvImg.style.display="inline-block";ripAv.style.display="none"}
+    else{accDpWrap.classList.remove("has-dp");ripRing.classList.remove("has-dp");ripRingImg.style.display="none";ripTopAvImg.style.display="none";ripAv.style.display="grid"}
   }
   function handleDpUpload(e){const f=e.target.files?.[0];if(!f)return;if(f.size>2*1024*1024)return toast("Max 2MB photo allowed.");const r=new FileReader();r.onload=()=>{localStorage.setItem("rip_dp_"+(member?.id||"guest"),r.result);applyDpUI();toast("Profile DP updated!")};r.readAsDataURL(f)}
-
   async function ripSyncLiveStateFromDb(){
     if(!member)return;
     const p10=phoneKey(member.mobile);
@@ -1004,25 +647,15 @@
       member.daily_income=Number(dbState.dailyIncome??member.daily_income??0);
       localStorage.setItem("rip_cached_member",JSON.stringify(member));
     }
-    const deps=(await rtdbGet(`users/${p10}/deposits`))||(await rtdbGet("deposits"))||(await rtdbGet("pendingDeposits"))||{};
-    const wds=(await rtdbGet(`users/${p10}/withdrawals`))||(await rtdbGet("withdrawals"))||(await rtdbGet("pendingWithdrawals"))||{};
-    const myRows=[
-      ...Object.values(deps).filter(d=>phoneKey(d?.phone)===p10).map(d=>({
-        id:d.id||"",type:"DEPOSIT",amount:d.amount,note:`UTR ${d.utr}`,status:d.status||"PENDING",
-        dt:String(d.timestamp||"").slice(0,6)||"Live"
-      })),
-      ...Object.values(wds).filter(w=>phoneKey(w?.phone)===p10).map(w=>({
-        id:w.id||"",type:"WITHDRAW",amount:w.amount,note:w.account||w.ifsc||"Bank/UPI",status:w.status||"PENDING",
-        dt:String(w.timestamp||"").slice(0,6)||"Live"
-      }))
+    const deps=(await rtdbGet(`users/${p10}/deposits`))||(await rtdbGet("deposits"))||{};
+    const wds=(await rtdbGet(`users/${p10}/withdrawals`))||(await rtdbGet("withdrawals"))||{};
+    const rows=[
+      ...Object.values(deps).filter(d=>phoneKey(d?.phone)===p10).map(d=>({id:d.id||"",type:"DEPOSIT",amount:d.amount,note:`UTR ${d.utr||""}`,utr:d.utr||"",status:d.status||"PENDING",dt:String(d.timestamp||"").slice(0,6)||"Live"})),
+      ...Object.values(wds).filter(w=>phoneKey(w?.phone)===p10).map(w=>({id:w.id||"",type:"WITHDRAW",amount:w.amount,note:w.account||w.ifsc||"Bank/UPI",status:w.status||"PENDING",dt:String(w.timestamp||"").slice(0,6)||"Live"}))
     ].sort((a,b)=>(b.id||"").localeCompare(a.id||""));
-    if(myRows.length){
-      localStorage.setItem("rip_tx_"+member.id,JSON.stringify(myRows.slice(0,25)));
-    }
-    paintBalances();
-    renderTxHistory();
+    if(rows.length)localStorage.setItem("rip_tx_"+member.id,JSON.stringify(rows.slice(0,25)));
+    paintBalances();renderTxHistory();
   }
-
   function paintBalances(){
     if(!member)return;
     const m=member,name=m.full_name||"Member",init=(name[0]||"A").toUpperCase(),tier=m.level&&m.level!=="None"?m.level:"Member";
@@ -1034,325 +667,129 @@
     ripPlanDaily.textContent="₹"+Number(m.daily_income||0).toLocaleString("en-IN");ripInvested.textContent="₹"+inv.toLocaleString("en-IN");
     ripPhone.textContent=m.mobile||"—";ripRefCode.textContent=m.referral_code||"—";tmInviteUrl.textContent=inviteUrl();
     wlTierPill.textContent=tier;wlTotalBal.textContent=fmt(rec+earn);wlRecBal.textContent=fmt(rec);wlEarnBal.textContent=fmt(earn);wlTotalDep.textContent=fmt(dep);wlTotalWd.textContent=fmt(m.total_withdrawn||0);
-    accName.textContent=name;accTierBadge.textContent=tier;accRefCode.textContent=m.referral_code||"—";
-    accDetailName.textContent=name;accDetailMobile.textContent=m.mobile||"—";accDetailEmail.textContent=m.email||"—";
-    accInv.textContent="₹"+inv.toLocaleString("en-IN");accEarn.textContent="₹"+earn.toLocaleString("en-IN");
+    accName.textContent=name;accTierBadge.textContent=tier;accRefCode.textContent=m.referral_code||"—";accDetailName.textContent=name;accDetailMobile.textContent=m.mobile||"—";accDetailEmail.textContent=m.email||"—";accInv.textContent="₹"+inv.toLocaleString("en-IN");accEarn.textContent="₹"+earn.toLocaleString("en-IN");
     applyDpUI(name);
   }
-
-  async function refreshMember(){
-    const id=localStorage.getItem("rip_member_id");if(!id)return;
-    const{data:m}=await sb.from("members").select("*").eq("id",id).maybeSingle();
-    if(!m||m.account_status==="banned")return ripLogout();
-    member=m;
-    await ripSyncLiveStateFromDb();
-  }
-  function certImgTag(c,cls){if(!c.logoUrl)return `<span class="rip-emblem-pill">${c.label||c.code}</span>`;return `<img src="${c.logoUrl}" alt="${c.title}" class="${cls}" referrerpolicy="no-referrer" onerror="this.outerHTML='<span class=\\'rip-emblem-pill\\'>${c.label||c.code}</span>'" />`}
+  async function refreshMember(){if(!member?.id)return;await ripSyncLiveStateFromDb()}
+  function certImgTag(c,cls){if(!c.logoUrl)return `<span class="rip-emblem-pill">${c.label||c.code}</span>`;return `<img src="${c.logoUrl}" alt="${c.title}" class="${cls}" referrerpolicy="no-referrer" />`}
   function ripSwitchCert(m){segUAE.classList.toggle("active",m==="UAE");segGlobal.classList.toggle("active",m==="GLOBAL");ripCertHeading.textContent=m==="UAE"?"🛡 UAE Regulatory Accreditation Grid":"🌐 Global Custody & Compliance Grid";ripCertGrid.innerHTML=(CERTS[m]||CERTS.UAE).map((c,i)=>`<div class="rip-cert"><div class="rip-cert-top">${certImgTag(c,"rip-cert-logo-img")}<span class="rip-ver">✓ Verified</span></div><b style="font-size:12px">${c.title}</b><div style="font-size:10px;color:#b9d4c9">${c.reg}<br>Expiry: ${c.exp}</div><button class="rip-cert-btn" onclick="ripOpenCert('${m}',${i})">View Certificate ↗</button></div>`).join("")}
-  function ripOpenCert(m,i){const c=(CERTS[m]||CERTS.UAE)[i];if(!c)return;if(!certStage.children.length)mountAndPreloadCerts();certAuthLbl.textContent=c.auth;certTitleLbl.textContent=c.title;certRegLbl.textContent=c.reg;certExpLbl.textContent=`Validity: Active • Exp ${c.exp}`;certAuditLbl.textContent=c.auditId;certPortalBtn.href=c.url;certStage.querySelectorAll(".cert-full-img").forEach(img=>img.classList.remove("active"));const target=document.getElementById("img_"+c.key);if(target){if(target.src!==c.certUrl)target.src=c.certUrl;target.classList.add("active")}ripCertView.scrollTop=0;ripCertView.classList.add("open")}
+  function ripOpenCert(m,i){const c=(CERTS[m]||CERTS.UAE)[i];if(!c)return;if(!certStage.children.length)mountAndPreloadCerts();certAuthLbl.textContent=c.auth;certTitleLbl.textContent=c.title;certRegLbl.textContent=c.reg;certExpLbl.textContent=`Validity: Active • Exp ${c.exp}`;certAuditLbl.textContent=c.auditId;certPortalBtn.href=c.url;certStage.querySelectorAll(".cert-full-img").forEach(img=>img.classList.remove("active"));const t=document.getElementById("img_"+c.key);if(t)t.classList.add("active");ripCertView.classList.add("open")}
   function filterPlans(tier){activeTier=tier;document.querySelectorAll(".inv-tab").forEach(b=>b.classList.toggle("active",b.dataset.tier===tier));renderPlans()}
-  function renderPlans(){const list=activeTier==="ALL"?PLANS:PLANS.filter(p=>p.tier===activeTier);invCountBadge.textContent=list.length+" Plans";invPlansList.innerHTML=list.map(p=>`<div class="inv-card"><div class="inv-main"><div class="inv-img-wrap"><img class="inv-img" src="${p.img}" alt="${p.name}" decoding="sync" referrerpolicy="no-referrer" onerror="this.closest('.inv-img-wrap').classList.add('broken')" /><div class="inv-fb"><div style="display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#f4cf6a;font-weight:800"><span>${p.aed}</span><span>Handover ${p.handover}</span></div><div><div style="font-size:16px;font-weight:900;color:#fff">${p.name}</div><div style="font-size:11px;color:#b9d4c9">${p.loc}</div></div><div style="font-size:10px;color:#84f7bc;font-weight:800">● Construction Live • In Process</div></div><span class="inv-tier tier-${p.tier}">${p.tier==="Crown"?"👑 ":p.tier==="Gold"?"★ ":"◆ "}${p.tier}</span><span class="inv-dur">${p.days} Days</span><span class="inv-proc"><span class="inv-dot"></span>Construction Live • In Process</span></div><div class="inv-body"><h3 class="inv-title">${p.id}. ${p.name}</h3><div class="inv-meta">${p.loc} • ${p.aed} • Handover ${p.handover}</div><div class="inv-price-row"><span>Invest Amount</span><b>₹${p.price.toLocaleString("en-IN")}</b></div><div class="inv-hl-grid"><div class="inv-hl inv-hl-daily"><span>Daily Income</span><b>₹${p.daily.toLocaleString("en-IN")}</b></div><div class="inv-hl inv-hl-total"><span>Total Income</span><b>₹${p.total.toLocaleString("en-IN")}</b></div></div><button class="btn-gold" onclick="openInvestModal(${p.id})">Invest Now →</button></div></div><aside class="inv-rail" aria-hidden="true"><span class="inv-rail-map">${p.map}</span><span class="inv-rail-bar"></span><span class="inv-rail-work">LIVE WORK</span></aside></div>`).join("")}
-  function openInvestModal(id){
-    const p=PLANS.find(x=>x.id===id);if(!p)return;
-    const rec=Number(member?.recharge_balance||0);
-    ripModalTitle.textContent=`${p.tier} Tier — ${p.name}`;
-    ripModalBody.innerHTML=`${p.loc} • ${p.aed}<br>Invest Amount: <b style="color:#f4cf6a">₹${p.price.toLocaleString("en-IN")}</b><br>Daily Income: <b style="color:#7bf5b6">₹${p.daily.toLocaleString("en-IN")}</b> × ${p.days} Days<br>Total Income: <b style="color:#f4cf6a">₹${p.total.toLocaleString("en-IN")}</b><br><span style="font-size:10.5px;color:#b9d4c9">Recharge Balance: <b>${fmt(rec)}</b> (Plan buys ONLY from rechargeBalance)</span>`;
-    if(rec>=p.price){
-      ripModalExtra.innerHTML=`<button class="btn-gold" onclick="activatePlan(${p.id})">Activate Plan from Recharge Balance →</button>`;
-    }else{
-      ripModalExtra.innerHTML=`<button class="btn-gold" onclick="ripModal.classList.remove('open');ripTab('wallet');openDepositModal(${p.price})">Pay ₹${p.price.toLocaleString("en-IN")} via UPI QR →</button>`;
-    }
-    ripModal.classList.add("open");
-  }
+  function renderPlans(){const list=activeTier==="ALL"?PLANS:PLANS.filter(p=>p.tier===activeTier);invCountBadge.textContent=list.length+" Plans";invPlansList.innerHTML=list.map(p=>`<div class="inv-card"><div class="inv-main"><div class="inv-img-wrap"><img class="inv-img" src="${p.img}" alt="${p.name}" referrerpolicy="no-referrer" onerror="this.closest('.inv-img-wrap').classList.add('broken')" /><div class="inv-fb"><div><div style="font-size:16px;font-weight:900;color:#fff">${p.name}</div><div style="font-size:11px;color:#b9d4c9">${p.loc}</div></div></div><span class="inv-tier tier-${p.tier}">${p.tier}</span><span class="inv-dur">${p.days} Days</span><span class="inv-proc"><span class="inv-dot"></span>Construction Live • In Process</span></div><div class="inv-body"><h3 class="inv-title">${p.id}. ${p.name}</h3><div class="inv-meta">${p.loc} • ${p.aed} • Handover ${p.handover}</div><div class="inv-price-row"><span>Invest Amount</span><b>₹${p.price.toLocaleString("en-IN")}</b></div><div class="inv-hl-grid"><div class="inv-hl inv-hl-daily"><span>Daily Income</span><b>₹${p.daily.toLocaleString("en-IN")}</b></div><div class="inv-hl inv-hl-total"><span>Total Income</span><b>₹${p.total.toLocaleString("en-IN")}</b></div></div><button class="btn-gold" onclick="openInvestModal(${p.id})">Invest Now →</button></div></div><aside class="inv-rail"><span class="inv-rail-map">${p.map}</span><span class="inv-rail-bar"></span><span class="inv-rail-work">LIVE WORK</span></aside></div>`).join("")}
+  function openInvestModal(id){const p=PLANS.find(x=>x.id===id);if(!p)return;const rec=Number(member?.recharge_balance||0);ripModalTitle.textContent=`${p.tier} Tier — ${p.name}`;ripModalBody.innerHTML=`Invest: <b style="color:#f4cf6a">₹${p.price.toLocaleString("en-IN")}</b> • Recharge Balance: <b>${fmt(rec)}</b> (Plans use Recharge Balance only)`;ripModalExtra.innerHTML=rec>=p.price?`<button class="btn-gold" onclick="activatePlan(${p.id})">Activate Plan →</button>`:`<button class="btn-gold" onclick="ripModal.classList.remove('open');ripTab('wallet');openDepositModal(${p.price})">Pay ₹${p.price.toLocaleString("en-IN")} via UPI QR →</button>`;ripModal.classList.add("open")}
   async function activatePlan(id){
     const p=PLANS.find(x=>x.id===id);if(!p||!member)return;
-    const p10=phoneKey(member.mobile);
-    const dbState=(await rtdbGet(`users/${p10}/state`))||{};
+    const p10=phoneKey(member.mobile),dbState=(await rtdbGet(`users/${p10}/state`))||{};
     const rec=Number(dbState.rechargeBalance??member.recharge_balance??0);
-    if(rec<p.price){ripModal.classList.remove('open');ripTab('wallet');return openDepositModal(p.price)}
-
-    const newRec=rec-p.price;
-    const newInv=Number(dbState.totalInvested??member.total_invested??0)+p.price;
-    const newDaily=Number(dbState.dailyIncome??member.daily_income??0)+p.daily;
+    if(rec<p.price){ripModal.classList.remove("open");ripTab("wallet");return openDepositModal(p.price)}
+    const newRec=rec-p.price,newInv=Number(dbState.totalInvested??member.total_invested??0)+p.price,newDaily=Number(dbState.dailyIncome??member.daily_income??0)+p.daily;
     const activePlans=Array.isArray(dbState.activePlans)?dbState.activePlans:[];
     activePlans.push({id:p.id,name:p.name,tier:p.tier,price:p.price,daily:p.daily,days:p.days,activatedAt:Date.now()});
-
     const transactions=Array.isArray(dbState.transactions)?dbState.transactions:[];
     transactions.unshift({type:"PLAN",amount:p.price,note:`Activated ${p.name}`,status:"Active",ts:Date.now()});
-
-    await rtdbPatch(`users/${p10}/state`,{
-      rechargeBalance:newRec,totalInvested:newInv,dailyIncome:newDaily,
-      activePlans,transactions:transactions.slice(0,50),lastDeductionAt:new Date().toISOString()
-    });
+    await rtdbPatch(`users/${p10}/state`,{rechargeBalance:newRec,totalInvested:newInv,dailyIncome:newDaily,activePlans,transactions:transactions.slice(0,50),lastDeductionAt:new Date().toISOString()});
     await sb.from("members").update({recharge_balance:newRec,total_invested:newInv,daily_income:newDaily,level:p.tier}).eq("id",member.id);
-
     member.recharge_balance=newRec;member.total_invested=newInv;member.daily_income=newDaily;member.level=p.tier;
     pushTx("PLAN",p.price,`Activated ${p.name} (${p.tier})`,"Active");
-    ripModal.classList.remove("open");paintBalances();renderTxHistory();toast(`${p.name} (${p.tier}) activated!`);
+    ripModal.classList.remove("open");paintBalances();renderTxHistory();toast(`${p.name} activated!`);
   }
 </script>
-<!-- PART 10a / 11 : WALLET CONTROLS, 1-MIN QR ROTATION, CLEAN 5-MIN TIMER, 12-DIGIT UTR LOCK, DEPOSITS MIRROR & REFERENCE TG DEPOSIT ALERT -->
+<!-- PART 10 / 12 : 12-DIGIT UTR DEPOSIT (SINGLE TG PHOTO ALERT), WITHDRAWAL & TEAM REFERRAL -->
 <script>
-  function openWalletMode(mode){
-    const isW=mode==="withdraw";
-    wlTabDep.classList.toggle("active",!isW);
-    wlTabWd.classList.toggle("active",isW);
-    wlDepositPanel.style.display=isW?"none":"block";
-    wlWithdrawPanel.style.display=isW?"block":"none";
-    if(isW)switchWdMode(wdMode);
-  }
-  function switchWdMode(mode){
-    wdMode=mode==="upi"?"upi":"bank";
-    wdModeBank.classList.toggle("active",wdMode==="bank");
-    wdModeUpi.classList.toggle("active",wdMode==="upi");
-    wdBankFields.style.display=wdMode==="bank"?"block":"none";
-    wdUpiFields.style.display=wdMode==="upi"?"block":"none";
-  }
+  function openWalletMode(mode){const isW=mode==="withdraw";wlTabDep.classList.toggle("active",!isW);wlTabWd.classList.toggle("active",isW);wlDepositPanel.style.display=isW?"none":"block";wlWithdrawPanel.style.display=isW?"block":"none";if(isW)switchWdMode(wdMode)}
+  function switchWdMode(mode){wdMode=mode==="upi"?"upi":"bank";wdModeBank.classList.toggle("active",wdMode==="bank");wdModeUpi.classList.toggle("active",wdMode==="upi");wdBankFields.style.display=wdMode==="bank"?"block":"none";wdUpiFields.style.display=wdMode==="upi"?"block":"none"}
   function setDepAmt(v){depAmt.value=v}
-  function openDepositModal(presetAmt){
-    const v=Number(presetAmt||depAmt.value||500);
-    modDepAmt.value=v>0?v:500;modDepUtr.value="";
-    ripDepModal.classList.add("open");
-    qrIdx=0;updateQrView();
-    clearInterval(qrTimer);qrTimer=setInterval(()=>{qrIdx=(qrIdx+1)%QR_CODES.length;updateQrView()},60000);
-  }
-  function updateQrView(){
-    const img=QR_CODES[qrIdx];
-    depQrImg.src=img;
-    wlFrontQrImg.src=img;wlQrBadge.textContent=`QR #${qrIdx+1} Active`;
-  }
+  function openDepositModal(presetAmt){const v=Number(presetAmt||depAmt.value||500);modDepAmt.value=v>0?v:500;modDepUtr.value="";ripDepModal.classList.add("open");qrIdx=0;updateQrView();clearInterval(qrTimer);qrTimer=setInterval(()=>{qrIdx=(qrIdx+1)%QR_CODES.length;updateQrView()},60000)}
+  function updateQrView(){const img=QR_CODES[qrIdx];depQrImg.src=img;wlFrontQrImg.src=img;wlQrBadge.textContent=`QR #${qrIdx+1} Active`}
   function closeDepositModal(){clearInterval(qrTimer);ripDepModal.classList.remove("open")}
   function copyActiveUpi(){navigator.clipboard?.writeText(UPI_LIST[qrIdx%UPI_LIST.length]);toast("Active UPI ID copied!")}
-
-  function startCircularTimer(totalSec=300){
-    clearInterval(wdTimer);
-    let left=totalSec;
-    wlTimerCard.style.display="block";
-    const paint=()=>{
-      const m=String(Math.floor(left/60)).padStart(2,"0");
-      const s=String(left%60).padStart(2,"0");
-      wlTimerText.textContent=`${m}:${s}`;
-      wlCircleTimer.style.setProperty("--p",`${Math.max(0,(left/totalSec)*100)}%`);
-    };
-    paint();
-    wdTimer=setInterval(()=>{
-      left--;
-      paint();
-      if(left<=0)clearInterval(wdTimer);
-    },1000);
-  }
-  function backFromTimer(){
-    clearInterval(wdTimer);
-    wlTimerCard.style.display="none";
-    openWalletMode("deposit");
-  }
-
+  function startCircularTimer(totalSec=300){clearInterval(wdTimer);let left=totalSec;wlTimerCard.style.display="block";const paint=()=>{wlTimerText.textContent=`${String(Math.floor(left/60)).padStart(2,"0")}:${String(left%60).padStart(2,"0")}`;wlCircleTimer.style.setProperty("--p",`${Math.max(0,(left/totalSec)*100)}%`)};paint();wdTimer=setInterval(()=>{left--;paint();if(left<=0)clearInterval(wdTimer)},1000)}
+  function backFromTimer(){clearInterval(wdTimer);wlTimerCard.style.display="none";openWalletMode("deposit")}
   async function isDuplicateUtr(utr){
-    const allPending=await rtdbGet("pendingDeposits");
-    if(allPending&&typeof allPending==="object"){
-      if(Object.values(allPending).some(d=>String(d?.utr||"")===utr))return true;
-    }
-    const allDeposits=await rtdbGet("deposits");
-    if(allDeposits&&typeof allDeposits==="object"){
-      if(Object.values(allDeposits).some(d=>String(d?.utr||"")===utr))return true;
-    }
-    const legacy=await rtdbGet(`recharges/${utr}`);
-    if(legacy)return true;
-    return txHistory.some(x=>String(x.utr||"")===utr);
+    const [pDep,dep]=await Promise.all([rtdbGet("pendingDeposits"),rtdbGet("deposits")]);
+    const inP=pDep&&Object.values(pDep).some(d=>String(d?.utr||"")===utr);
+    const inD=dep&&Object.values(dep).some(d=>String(d?.utr||"")===utr);
+    return Boolean(inP||inD||txHistory.some(x=>String(x.utr||"")===utr));
   }
-  function fileToDataUrl(file){
-    return new Promise(res=>{
-      if(!file)return res("");
-      const r=new FileReader();
-      r.onload=()=>res(String(r.result||""));
-      r.onerror=()=>res("");
-      r.readAsDataURL(file);
-    });
-  }
-
   async function submitDepositRequest(){
-    const amt=Number(modDepAmt.value||0),utr=modDepUtr.value.replace(/\D/g,"").slice(0,12);
-    const file=modDepFile.files?.[0]||null;
+    if(_depSubmitting)return;
+    const amt=Number(modDepAmt.value||0),utr=String(modDepUtr.value||"").replace(/\D/g,"").slice(0,12),file=modDepFile.files?.[0]||null;
+    const btn=document.querySelector("#ripDepModal .btn-gold");
     if(amt<100)return toast("Minimum deposit ₹100.");
-    if(!/^\d{12}$/.test(utr))return toast("UTR must be exactly 12 digits.");
-    if(await isDuplicateUtr(utr))return toast("Duplicate 12-digit UTR already used.");
-
-    const stamp=nowStamp(),depId="DEP_"+Date.now();
-    const activeUpi=UPI_LIST[qrIdx%UPI_LIST.length];
-    const p10=phoneKey(member?.mobile);
-    const slipDataUrl=await fileToDataUrl(file);
-    const payload={
-      id:depId,phone:`+91 ${p10}`,name:member?.full_name||"Member",userName:member?.full_name||"Member",
-      utr,amount:amt,upiUsed:activeUpi,slip:slipDataUrl,
-      status:"PENDING",processed:false,timestamp:`${stamp.date} ${stamp.time}`,createdAt:Date.now()
-    };
-    await rtdbPut(`pendingDeposits/${depId}`,payload);
-    await ripRecordDepositLedger(depId,payload);
-    pushTx("DEPOSIT",amt,`UTR ${utr}`,"PENDING",utr);
-    closeDepositModal();renderTxHistory();startCircularTimer(300);
-
-    const caption=
-      `💰 <b>NEW DEPOSIT REQUEST - REALTYINVESTPRO</b>\n\n`+
-      `👤 User: ${payload.name}\n`+
-      `📱 Mobile: +91 ${p10}\n`+
-      `💵 Amount: ₹${amt.toFixed(2)}\n`+
-      `🔢 UTR No: <code>${utr}</code>\n`+
-      `🏦 UPI ID: <code>${activeUpi}</code>\n`+
-      `🆔 Deposit ID: <code>${depId}</code>\n`+
-      `⏰ Time: ${stamp.time}\n\n`+
-      `Tap below to Approve or Reject:`;
-    const kb={inline_keyboard:[[
-      {text:"✅ Approve Deposit",callback_data:`approve_dep:${depId}`},
-      {text:"❌ Reject Deposit",callback_data:`reject_dep:${depId}`}
-    ]]};
-    const sent=file?await tgSendPhoto(file,caption,kb):await tgSendMessage(caption,kb);
-    if(!sent)toast("Telegram alert check: verify bot /start on 9251859190");
+    if(!/^\d{12}$/.test(utr))return toast("UTR must be exact 12 digits.");
+    _depSubmitting=true;
+    if(btn){btn.disabled=true;btn.textContent="Submitting..."}
+    try{
+      if(await isDuplicateUtr(utr)){toast("Duplicate 12-digit UTR already used.");return}
+      const stamp=nowStamp(),depId="DEP_"+Date.now(),activeUpi=UPI_LIST[qrIdx%UPI_LIST.length],p10=phoneKey(member?.mobile);
+      const payload={id:depId,phone:`+91 ${p10}`,name:member?.full_name||"Member",userName:member?.full_name||"Member",utr,amount:amt,upiUsed:activeUpi,status:"PENDING",processed:false,timestamp:`${stamp.date} ${stamp.time}`,createdAt:Date.now()};
+      await Promise.all([rtdbPatch(`pendingDeposits/${depId}`,payload),ripRecordDepositLedger(depId,payload)]);
+      pushTx("DEPOSIT",amt,`UTR ${utr}`,"PENDING",utr);
+      closeDepositModal();renderTxHistory();startCircularTimer(300);
+      const caption=`💰 <b>NEW DEPOSIT REQUEST - REALTYINVESTPRO</b>\n\n👤 User: ${payload.name}\n📱 Mobile: +91 ${p10}\n💵 Amount: ₹${amt.toFixed(2)}\n🔢 UTR No: <code>${utr}</code>\n🏦 UPI ID: <code>${activeUpi}</code>\n🆔 Deposit ID: <code>${depId}</code>\n⏰ Time: ${stamp.time}\n\nTap below to Approve or Reject:`;
+      const kb={inline_keyboard:[[{text:"✅ Approve Deposit",callback_data:`approve_dep:${depId}`},{text:"❌ Reject Deposit",callback_data:`reject_dep:${depId}`}]]};
+      const sent=file?await tgSendPhoto(file,caption,kb):await tgSendMessage(caption,kb);
+      if(!sent)toast("Telegram alert check: verify bot /start on 9251859190");
+    }catch(e){toast("Submit error: "+(e?.message||"Try again"))}
+    finally{_depSubmitting=false;if(btn){btn.disabled=false;btn.textContent="Submit"}}
   }
-</script>
-<!-- PART 10b / 11 : WITHDRAWAL (BANK/UPI, INSTANT CUT, REFUND ON REJECT), WITHDRAWALS MIRROR, REFERENCE TG ALERT, LEDGER & TEAM REFERRAL -->
-<script>
   async function submitWithdraw(){
-    const amt=Number(wdAmt.value||0);
-    if(amt<300)return toast("Minimum withdrawal is ₹300.");
-    const p10=phoneKey(member?.mobile);
-    const dbState=(await rtdbGet(`users/${p10}/state`))||{};
-    const earn=Number(dbState.earningsBalance??member?.earning_balance??0);
+    const amt=Number(wdAmt.value||0);if(amt<300)return toast("Minimum withdrawal is ₹300.");
+    const p10=phoneKey(member?.mobile),dbState=(await rtdbGet(`users/${p10}/state`))||{},earn=Number(dbState.earningsBalance??member?.earning_balance??0);
     if(amt>earn)return toast("Insufficient earning balance.");
-
     let holderName="",account="",ifsc="UPI";
-    if(wdMode==="bank"){
-      holderName=(document.getElementById("wdHolderName")?.value||member?.full_name||"").trim();
-      const bankName=wdBankName.value.trim();
-      const accNo=wdAccNo.value.trim();
-      const accConfirm=wdAccConfirm.value.trim();
-      ifsc=wdIfsc.value.trim().toUpperCase();
-      if(!holderName||!bankName||!accNo||!accConfirm||!ifsc)return toast("Fill Holder Name, Bank, Account No., Confirm No. & IFSC.");
-      if(accNo!==accConfirm)return toast("Account numbers do not match.");
-      account=`${bankName} | ${accNo}`;
-    }else{
-      holderName=(document.getElementById("wdUpiHolder")?.value||member?.full_name||"").trim();
-      const upiId=wdUpiId.value.trim();
-      if(!holderName||!upiId||!upiId.includes("@"))return toast("Enter Holder Name & valid UPI ID.");
-      account=upiId;
-    }
-
-    const stamp=nowStamp(),wdId="WD_"+Date.now();
-    const nextEarn=earn-amt;
-    const nextWdTotal=Number(dbState.totalWithdrawn??member?.total_withdrawn??0)+amt;
-
-    await rtdbPatch(`users/${p10}/state`,{
-      earningsBalance:nextEarn,totalWithdrawn:nextWdTotal,lastDeductionAt:new Date().toISOString()
-    });
+    if(wdMode==="bank"){holderName=(wdHolderName.value||member?.full_name||"").trim();const b=wdBankName.value.trim(),a1=wdAccNo.value.trim(),a2=wdAccConfirm.value.trim();ifsc=wdIfsc.value.trim().toUpperCase();if(!holderName||!b||!a1||!a2||!ifsc||a1!==a2)return toast("Check bank details & confirm account no.");account=`${b} | ${a1}`}
+    else{holderName=(wdUpiHolder.value||member?.full_name||"").trim();const u=wdUpiId.value.trim();if(!holderName||!u.includes("@"))return toast("Enter valid UPI ID.");account=u}
+    const stamp=nowStamp(),wdId="WD_"+Date.now(),nextEarn=earn-amt,nextWdTotal=Number(dbState.totalWithdrawn??member?.total_withdrawn??0)+amt;
+    await rtdbPatch(`users/${p10}/state`,{earningsBalance:nextEarn,totalWithdrawn:nextWdTotal,lastDeductionAt:new Date().toISOString()});
     await sb.from("members").update({earning_balance:nextEarn,total_withdrawn:nextWdTotal}).eq("id",member.id);
-
-    const payload={
-      id:wdId,phone:`+91 ${p10}`,name:member.full_name||"Member",amount:amt,
-      holderName,account,ifsc,status:"PENDING",processed:false,timestamp:`${stamp.date} ${stamp.time}`
-    };
-    await rtdbPut(`pendingWithdrawals/${wdId}`,payload);
-    await ripRecordWithdrawLedger(wdId,payload);
-    pushTx("WITHDRAW",amt,account,"PENDING");
-    wdAmt.value="";
-    if(document.getElementById("wdHolderName"))wdHolderName.value="";
-    if(document.getElementById("wdUpiHolder"))wdUpiHolder.value="";
-    wdBankName.value="";wdAccNo.value="";wdAccConfirm.value="";wdIfsc.value="";wdUpiId.value="";
-    member.earning_balance=nextEarn;member.total_withdrawn=nextWdTotal;
-    paintBalances();renderTxHistory();startCircularTimer(300);
-
-    await tgSendMessage(
-      `🏧 <b>NEW WITHDRAWAL REQUEST - REALTYINVESTPRO</b>\n\n`+
-      `👤 User: ${payload.name}\n`+
-      `📱 Mobile: +91 ${p10}\n`+
-      `💵 Amount: ₹${amt.toFixed(2)}\n`+
-      `👤 Holder Name: ${holderName}\n`+
-      `🏦 Account / UPI: <code>${account}</code>\n`+
-      `🏛️ IFSC: <code>${ifsc}</code>\n`+
-      `🆔 Request ID: <code>${wdId}</code>\n`+
-      `⏰ Time: ${stamp.time}\n\n`+
-      `Tap below to Approve or Reject:`,
-      {inline_keyboard:[[
-        {text:"✅ Approve Withdrawal",callback_data:`approve_wd:${wdId}`},
-        {text:"❌ Reject Withdrawal",callback_data:`reject_wd:${wdId}`}
-      ]]}
-    );
+    const payload={id:wdId,phone:`+91 ${p10}`,name:member.full_name||"Member",amount:amt,holderName,account,ifsc,status:"PENDING",processed:false,timestamp:`${stamp.date} ${stamp.time}`};
+    await Promise.all([rtdbPatch(`pendingWithdrawals/${wdId}`,payload),ripRecordWithdrawLedger(wdId,payload)]);
+    pushTx("WITHDRAW",amt,account,"PENDING");wdAmt.value="";member.earning_balance=nextEarn;member.total_withdrawn=nextWdTotal;paintBalances();renderTxHistory();startCircularTimer(300);
+    await tgSendMessage(`🏧 <b>NEW WITHDRAWAL REQUEST - REALTYINVESTPRO</b>\n\n👤 User: ${payload.name}\n📱 Mobile: +91 ${p10}\n💵 Amount: ₹${amt.toFixed(2)}\n👤 Holder: ${holderName}\n🏦 Account / UPI: <code>${account}</code>\n🏛️ IFSC: <code>${ifsc}</code>\n🆔 Request ID: <code>${wdId}</code>\n⏰ Time: ${stamp.time}`,{inline_keyboard:[[{text:"✅ Approve Withdrawal",callback_data:`approve_wd:${wdId}`},{text:"❌ Reject Withdrawal",callback_data:`reject_wd:${wdId}`}]]});
   }
-  function pushTx(type,amount,note,status,utr=""){
-    if(!member)return;
-    const k="rip_tx_"+member.id;
-    const arr=JSON.parse(localStorage.getItem(k)||"[]");
-    arr.unshift({type,amount,note,status,utr,dt:new Date().toLocaleDateString("en-IN",{day:"2-digit",month:"short"})});
-    localStorage.setItem(k,JSON.stringify(arr.slice(0,25)));
-    txHistory=arr.slice(0,25);
-  }
-  function renderTxHistory(){
-    if(!member)return;
-    txHistory=JSON.parse(localStorage.getItem("rip_tx_"+member.id)||"[]");
-    if(!txHistory.length){wlHistoryList.innerHTML=`<div style="text-align:center;font-size:11px;color:#b9d4c9">No transactions yet.</div>`;return}
-    wlHistoryList.innerHTML=txHistory.map(x=>`<div class="rip-wd-row"><span><b style="color:#fff">${x.type} • ₹${Number(x.amount).toLocaleString("en-IN")}</b><br><span style="color:#9ad6b7;font-size:9.5px">${x.note} • ${x.dt}</span></span><span class="rip-ver">${x.status}</span></div>`).join("");
-  }
+  function pushTx(type,amount,note,status,utr=""){if(!member)return;const k="rip_tx_"+member.id,arr=JSON.parse(localStorage.getItem(k)||"[]");arr.unshift({type,amount,note,status,utr,dt:new Date().toLocaleDateString("en-IN",{day:"2-digit",month:"short"})});localStorage.setItem(k,JSON.stringify(arr.slice(0,25)));txHistory=arr.slice(0,25)}
+  function renderTxHistory(){if(!member)return;txHistory=JSON.parse(localStorage.getItem("rip_tx_"+member.id)||"[]");if(!txHistory.length){wlHistoryList.innerHTML=`<div style="text-align:center;font-size:11px;color:#b9d4c9">No transactions yet.</div>`;return}wlHistoryList.innerHTML=txHistory.map(x=>`<div class="rip-wd-row"><span><b style="color:#fff">${x.type} • ₹${Number(x.amount).toLocaleString("en-IN")}</b><br><span style="color:#9ad6b7;font-size:9.5px">${x.note} • ${x.dt}</span></span><span class="rip-ver">${x.status}</span></div>`).join("")}
   function inviteUrl(){return `${location.origin}${location.pathname}?ref=${encodeURIComponent(member?.referral_code||"")}`}
   function ripCopyRef(){navigator.clipboard?.writeText(inviteUrl());toast("Invite link copied!")}
-  function ripShareWA(){const msg=`Join RealtyInvestPro for Dubai & UAE property plans using my invite link:\n${inviteUrl()}`;window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`,"_blank","noopener")}
-  function maskWord(w){const s=String(w||"");if(s.length<=2)return (s[0]||"*")+"*";return s[0]+"*".repeat(Math.min(4,s.length-2))+s[s.length-1]}
+  function ripShareWA(){window.open(`https://wa.me/?text=${encodeURIComponent(inviteUrl())}`,"_blank","noopener")}
+  function maskWord(w){const s=String(w||"");return s.length<=2?(s[0]||"*")+"*":s[0]+"*".repeat(Math.min(4,s.length-2))+s[s.length-1]}
   function maskName(n){return String(n||"Member").trim().split(/\s+/).slice(0,2).map(maskWord).join(" ")}
-  async function loadTeam(){
-    if(!member?.referral_code)return;const myCode=member.referral_code.toUpperCase();
-    const{data:l1}=await sb.from("members").select("id,full_name,referral_code,referred_by,total_invested,level,created_at").eq("referred_by",myCode);
-    const L1=(l1||[]).map(x=>({...x,lvl:"L1"}));const l1Codes=L1.map(x=>x.referral_code).filter(Boolean);
-    let L2=[],L3=[];
-    if(l1Codes.length){const{data:l2}=await sb.from("members").select("id,full_name,referral_code,referred_by,total_invested,level,created_at").in("referred_by",l1Codes);L2=(l2||[]).map(x=>({...x,lvl:"L2"}));const l2Codes=L2.map(x=>x.referral_code).filter(Boolean);if(l2Codes.length){const{data:l3}=await sb.from("members").select("id,full_name,referral_code,referred_by,total_invested,level,created_at").in("referred_by",l2Codes);L3=(l3||[]).map(x=>({...x,lvl:"L3"}))}}
-    teamRows=[...L1,...L2,...L3];const activeCnt=teamRows.filter(x=>Number(x.total_invested||0)>0).length;
-    const estComm=L1.reduce((s,x)=>s+Number(x.total_invested||0)*0.10,0)+L2.reduce((s,x)=>s+Number(x.total_invested||0)*0.05,0)+L3.reduce((s,x)=>s+Number(x.total_invested||0)*0.02,0);
-    ripTeamCount.textContent=teamRows.length;accTeam.textContent=teamRows.length;tmTotal.textContent=teamRows.length;tmActive.textContent=activeCnt;tmL1.textContent=L1.length;tmComm.textContent=fmt(estComm);
-    tmL1Sub.textContent=`${L1.length} Members`;tmL2Sub.textContent=`${L2.length} Members`;tmL3Sub.textContent=`${L3.length} Members`;
-    const target=teamRows.length>=25?50:teamRows.length>=10?25:10;const rank=teamRows.length>=25?"Crown Syndicate":teamRows.length>=10?"Senior Desk":"Partner";
-    tmRankBadge.textContent=rank;tmProgLbl.textContent=`${teamRows.length} / ${target}`;tmProgBar.style.width=Math.min(100,(teamRows.length/target)*100)+"%";
-    tmNextRank.textContent=teamRows.length>=25?"Crown Syndicate tier active across your desk.":`Add ${target-teamRows.length} more member(s) to unlock the next desk rank.`;renderTeamList();
-  }
+  async function loadTeam(){if(!member?.referral_code)return;const{data:l1}=await sb.from("members").select("id,full_name,referral_code,referred_by,total_invested,level,created_at").eq("referred_by",member.referral_code.toUpperCase());teamRows=(l1||[]).map(x=>({...x,lvl:"L1"}));ripTeamCount.textContent=teamRows.length;accTeam.textContent=teamRows.length;tmTotal.textContent=teamRows.length;tmL1.textContent=teamRows.length;renderTeamList()}
   function filterTeam(f){teamFilter=f;document.querySelectorAll(".tm-fbtn").forEach(b=>b.classList.toggle("active",b.dataset.tf===f));renderTeamList()}
-  function renderTeamList(){let rows=teamRows;if(teamFilter==="L1"||teamFilter==="L2"||teamFilter==="L3")rows=teamRows.filter(r=>r.lvl===teamFilter);if(teamFilter==="ACTIVE")rows=teamRows.filter(r=>Number(r.total_invested||0)>0);if(!rows.length){tmMemberList.innerHTML=`<div class="rip-box" style="text-align:center;font-size:11.5px;color:#b9d4c9">No members in this view yet. Share your invite link to grow your team.</div>`;return}tmMemberList.innerHTML=rows.map(r=>{const mn=maskName(r.full_name),init=(r.full_name||"M")[0].toUpperCase(),inv=Number(r.total_invested||0),dt=r.created_at?new Date(r.created_at).toLocaleDateString("en-IN",{day:"2-digit",month:"short"}):"—",tier=inv>0?(r.level&&r.level!=="None"?r.level:"Active"):"Registered";return `<div class="tm-member"><div class="tm-m-left"><span class="tm-m-av">${init}</span><div><b style="font-size:12px;color:#fff">${mn}</b><div style="font-size:9.5px;color:#9ad6b7">${r.lvl} • Joined ${dt}</div></div></div><div style="text-align:right"><span class="rip-ver">${tier}</span><div style="font-size:9.5px;color:#f4cf6a;font-weight:800;margin-top:2px">₹${inv.toLocaleString("en-IN")}</div></div></div>`}).join("")}
+  function renderTeamList(){const rows=teamFilter==="ACTIVE"?teamRows.filter(r=>Number(r.total_invested||0)>0):teamRows;if(!rows.length){tmMemberList.innerHTML=`<div class="rip-box" style="text-align:center;font-size:11.5px;color:#b9d4c9">No members yet.</div>`;return}tmMemberList.innerHTML=rows.map(r=>`<div class="tm-member"><div class="tm-m-left"><span class="tm-m-av">${(r.full_name||"M")[0].toUpperCase()}</span><div><b style="font-size:12px;color:#fff">${maskName(r.full_name)}</b><div style="font-size:9.5px;color:#9ad6b7">${r.lvl}</div></div></div><span class="rip-ver">₹${Number(r.total_invested||0).toLocaleString("en-IN")}</span></div>`).join("")}
 </script>
-<!-- PART 11 / 11 : LIVE WITHDRAWALS, SUPPORT DESK, NAVIGATION, PRESERVED LOGOUT, LIVE RTDB SYNC & BOOT -->
+<!-- PART 11 / 12 : LIVE WITHDRAWALS, SUPPORT DESK, NAVIGATION, SAFE LOGOUT & BOOT -->
 <script>
-  function nextWithdrawalEntry(){const base=WD_POOL[wdCursor++%WD_POOL.length];const jitter=Math.floor(Math.random()*900)-300;const amt=Math.max(2000,Math.min(20000,base.amt+jitter));const utrTail=String(Math.floor(1000+Math.random()*9000));return{name:`${maskWord(base.first)} ${maskWord(base.last)}`,amt:"₹"+amt.toLocaleString("en-IN"),mode:"Bank Transfer",utr:"UTR •••••"+utrTail}}
+  function nextWithdrawalEntry(){const base=WD_POOL[wdCursor++%WD_POOL.length];const amt=Math.max(2000,Math.min(20000,base.amt+Math.floor(Math.random()*600)-300));return{name:`${maskWord(base.first)} ${maskWord(base.last)}`,amt:"₹"+amt.toLocaleString("en-IN"),mode:"Bank Transfer",utr:"UTR •••••"+String(Math.floor(1000+Math.random()*9000))}}
   function initWithdrawals(){recentWd=Array.from({length:5},nextWithdrawalEntry);renderWithdrawals(true)}
-  function tickWithdrawals(){const fresh=nextWithdrawalEntry();recentWd=[fresh,...recentWd.slice(0,4)];renderWithdrawals(true)}
-  function renderWithdrawals(highlightFirst){const top=recentWd[0];if(top){ripLiveText.innerHTML=`${top.name} • <span class="rip-live-amt">${top.amt}</span> • ${top.mode}`;ripLiveUtr.textContent=top.utr}if(ripRecentWdList)ripRecentWdList.innerHTML=recentWd.map((it,idx)=>`<div class="rip-wd-row ${highlightFirst&&idx===0?'hot':''}"><span><b style="color:#f5fbf8">${it.name}</b><br><span style="color:#9ad6b7;font-size:9.5px">${it.mode} • ${it.utr}</span></span><b style="color:#f4cf6a;font-size:12px">${it.amt}</b></div>`).join("")}
-  function ripOpenChat(){chatMiss=0;escBox.innerHTML="";chatMsgs.innerHTML=`<div class="chat-b chat-in">Welcome to RealtyInvestPro Desk. Ask anything about deposits, 12-digit UTR, withdrawals (min ₹300), certificates, plans, or team referrals.</div>`;chatFull.classList.add("open")}
-  function sendChat(preset){const inp=document.getElementById("chatInp");const q=(preset||inp.value||"").trim();if(!q)return;chatMsgs.innerHTML+=`<div class="chat-b chat-out">${q}</div>`;if(!preset)inp.value="";chatMsgs.scrollTop=chatMsgs.scrollHeight;const lq=q.toLowerCase();const tid="t"+Date.now();chatMsgs.innerHTML+=`<div class="chat-b chat-in" id="${tid}">Typing...</div>`;chatMsgs.scrollTop=chatMsgs.scrollHeight;setTimeout(()=>{let ans="";if(lq.includes("utr")||lq.includes("deposit")||lq.includes("recharge"))ans="Open Wallet → Add Funds. Enter exact 12-digit UTR and screenshot; Submit sends to Telegram for verification and starts the 5-minute circular timer.";else if(lq.includes("withdraw")||lq.includes("payout"))ans="Minimum withdrawal is ₹300. Requests are sent to Telegram for approval.";else if(lq.includes("cert")||lq.includes("licence"))ans="Open the UAE Regulatory Accreditation Grid on Home and tap View Certificate (valid through 31-12-2045).";else if(lq.includes("team")||lq.includes("ref"))ans="Share your invite link from the Team tab for 10% / 5% / 2% level tracking.";else if(lq.includes("plan")||lq.includes("invest"))ans="All 11 UAE plans (Silver ₹500–1,151, Gold ₹1,551–2,100, Crown ₹2,551+) use Recharge Balance only.";else{chatMiss++;ans="I couldn't find an exact match. Try asking about 12-digit UTR, withdrawals, certificates, plans, or team."}const el=document.getElementById(tid);if(el)el.textContent=ans;chatMsgs.scrollTop=chatMsgs.scrollHeight;if(chatMiss>=2)escBox.innerHTML=`<button class="btn-gold" onclick="toast('Connecting you to RealtyInvestPro Support Desk...')">Talk to Real Support →</button>`},450)}
-  function ripTab(t){
-    ripDD.classList.remove("open");
-    document.querySelectorAll(".rip-nav button").forEach(b=>b.classList.toggle("active",b.dataset.nav===t));
-    document.getElementById("rip-home").style.display=t==="home"?"block":"none";
-    document.getElementById("rip-invest").style.display=t==="invest"?"block":"none";
-    document.getElementById("rip-team").style.display=t==="team"?"flex":"none";
-    document.getElementById("rip-wallet").style.display=t==="wallet"?"flex":"none";
-    document.getElementById("rip-account").style.display=t==="account"?"flex":"none";
-    window.scrollTo({top:0,behavior:"instant"});
-    if(typeof paintBalances==="function")paintBalances();
-    if(typeof renderTxHistory==="function")renderTxHistory();
-    if(t==="account"||t==="wallet")refreshMember();
-    if(t==="invest")renderPlans();
-    if(t==="team")loadTeam();
-  }
+  function tickWithdrawals(){recentWd=[nextWithdrawalEntry(),...recentWd.slice(0,4)];renderWithdrawals(true)}
+  function renderWithdrawals(h){const top=recentWd[0];if(top){ripLiveText.innerHTML=`${top.name} • <span class="rip-live-amt">${top.amt}</span> • ${top.mode}`;ripLiveUtr.textContent=top.utr}if(ripRecentWdList)ripRecentWdList.innerHTML=recentWd.map((it,i)=>`<div class="rip-wd-row ${h&&i===0?'hot':''}"><span><b style="color:#f5fbf8">${it.name}</b><br><span style="color:#9ad6b7;font-size:9.5px">${it.mode} • ${it.utr}</span></span><b style="color:#f4cf6a;font-size:12px">${it.amt}</b></div>`).join("")}
+  function ripOpenChat(){chatMiss=0;escBox.innerHTML="";chatMsgs.innerHTML=`<div class="chat-b chat-in">Welcome to RealtyInvestPro Desk.</div>`;chatFull.classList.add("open")}
+  function sendChat(preset){const inp=document.getElementById("chatInp"),q=(preset||inp.value||"").trim();if(!q)return;chatMsgs.innerHTML+=`<div class="chat-b chat-out">${q}</div>`;if(!preset)inp.value="";setTimeout(()=>{chatMsgs.innerHTML+=`<div class="chat-b chat-in">12-digit UTR & min ₹300 withdrawal are synced to Telegram for approval.</div>`;chatMsgs.scrollTop=chatMsgs.scrollHeight},350)}
+  function ripTab(t){ripDD.classList.remove("open");document.querySelectorAll(".rip-nav button").forEach(b=>b.classList.toggle("active",b.dataset.nav===t));rip-home.style.display=t==="home"?"block":"none";rip-invest.style.display=t==="invest"?"block":"none";rip-team.style.display=t==="team"?"flex":"none";rip-wallet.style.display=t==="wallet"?"flex":"none";rip-account.style.display=t==="account"?"flex":"none";window.scrollTo({top:0,behavior:"instant"});if(t==="account"||t==="wallet")refreshMember();if(t==="invest")renderPlans();if(t==="team")loadTeam()}
   function ripToggleDD(){ripDD.classList.toggle("open")}
   function ripScrollTo(id){document.getElementById(id)?.scrollIntoView({behavior:"smooth",block:"start"})}
   function ripToggleMask(){masked=!masked;paintBalances()}
-  function ripOpenNotifs(){ripModalTitle.textContent="Notifications";ripModalExtra.innerHTML="";ripModalBody.innerHTML=`<div style="display:flex;flex-direction:column;gap:7px"><div style="background:#072c21;border:1px solid rgba(244,207,106,.4);border-radius:10px;padding:8px"><b style="color:#f4cf6a">Auto-Referral Live</b><br><span style="font-size:11px;color:#b9d4c9">Team & WhatsApp Invite • Just now</span></div><div style="background:#072c21;border:1px solid rgba(244,207,106,.4);border-radius:10px;padding:8px"><b style="color:#20e07d">11 UAE Plans Live</b><br><span style="font-size:11px;color:#b9d4c9">Construction Live • Silver, Gold & Crown</span></div></div>`;ripModal.classList.add("open")}
-  function ripLogout(){localStorage.removeItem("rip_member_id");location.reload()}
+  function ripOpenNotifs(){ripModalTitle.textContent="Notifications";ripModalExtra.innerHTML="";ripModalBody.innerHTML=`<div style="background:#072c21;border:1px solid rgba(244,207,106,.4);border-radius:10px;padding:8px"><b style="color:#f4cf6a">11 UAE Plans Live</b><br><span style="font-size:11px;color:#b9d4c9">Recharge balance only</span></div>`;ripModal.classList.add("open")}
+  async function ripLogout(){
+    if(member){
+      const p10=phoneKey(member.mobile),stamp=nowStamp();
+      localStorage.setItem("rip_cached_member",JSON.stringify(member));
+      await Promise.all([
+        ripSafeStateMerge(p10,{rechargeBalance:Number(member.recharge_balance||0),earningsBalance:Number(member.earning_balance||0),totalInvested:Number(member.total_invested||0),totalWithdrawn:Number(member.total_withdrawn||0)}),
+        rtdbPatch(`users/${p10}/login`,{loggedIn:false,lastLogoutAt:Date.now(),lastLogoutDate:`${stamp.date} ${stamp.time}`})
+      ]);
+    }
+    localStorage.removeItem("rip_member_id");
+    member=null;appShell.classList.remove("active");ripNav.classList.remove("show");
+    document.getElementById("screen-auth").style.display="flex";
+    switchAuthTab("login");
+    toast("Logged out safely. Data preserved.");
+  }
   document.addEventListener("click",e=>{if(!e.target.closest(".lang-wrap"))langMenu.classList.remove("open");if(!e.target.closest(".rip-top-r"))ripDD.classList.remove("open")});
-
-  // Boot & Live RTDB Polling (syncs Telegram Approve/Reject balance updates every 5s)
-  captureRefFromUrl();
-  renderLangMenu();
-  setLang(activeLang);
-  switchAuthTab(authMode);
-  mountAndPreloadCerts();
-  renderPlans();
-  initWithdrawals();
-  setInterval(tickWithdrawals,3000);
-  setInterval(()=>{if(member)ripSyncLiveStateFromDb()},5000);
-  restoreSession();
+  captureRefFromUrl();renderLangMenu();setLang(activeLang);mountAndPreloadCerts();renderPlans();initWithdrawals();
+  setInterval(tickWithdrawals,3000);setInterval(()=>{if(member)ripSyncLiveStateFromDb()},5000);restoreSession();
 </script>
 </body>
 </html>
