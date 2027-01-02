@@ -246,7 +246,7 @@
         </div>
         <div class="rip-qgrid">
           <button class="rip-qbtn" onclick="ripTab('invest')"><span style="font-size:17px">📈</span>Invest Now<span class="rip-qarr">→</span></button>
-          <button class="rip-qbtn" onclick="ripTab('wallet');openWalletMode('withdraw')"><span style="font-size:17px">👛</span>Withdraw<span class="rip-qarr">→</span></button>
+          <button class="rip-qbtn" onclick="openWalletMode('withdraw')"><span style="font-size:17px">👛</span>Withdraw<span class="rip-qarr">→</span></button>
           <button class="rip-qbtn" onclick="ripTab('team')"><span style="font-size:17px">👥</span>My Team<span class="rip-qarr">→</span></button>
           <button class="rip-qbtn" onclick="ripOpenChat()"><span style="font-size:17px">💬</span>Support<span class="rip-qarr">→</span></button>
         </div>
@@ -259,7 +259,7 @@
           <div class="rip-box rip-box-w">
             <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:900"><span>👛 Wallet Account</span><span style="color:#12a85b;cursor:pointer" onclick="ripTab('wallet')">View →</span></div>
             <div style="font-size:21px;font-weight:900;margin-top:4px" id="ripWalletBal">₹0.00</div><div style="font-size:10.5px;color:#48665b">Recharge Balance</div>
-            <div style="display:flex;gap:6px;margin-top:8px"><button class="rip-btn-g" onclick="ripTab('wallet');openDepositModal()">+ Add Money</button><button class="rip-btn-o" onclick="ripTab('wallet');openWalletMode('withdraw')">Withdraw</button></div>
+            <div style="display:flex;gap:6px;margin-top:8px"><button class="rip-btn-g" onclick="openWalletMode('deposit');openDepositModal()">+ Add Money</button><button class="rip-btn-o" onclick="openWalletMode('withdraw')">Withdraw</button></div>
           </div>
         </div>
         <div class="rip-g2">
@@ -556,7 +556,7 @@
     const cur=(await rtdbGet(`users/${p10}/state`))||{};
     const merged={
       ...cur,...patch,
-      rechargeBalance:patch.rechargeBalance!==undefined?Math.max(Number(patch.rechargeBalance||0),Number(patch.rechargeBalance===0&&!cur.rechargeBalance?0:patch.rechargeBalance)):Number(cur.rechargeBalance||0),
+      rechargeBalance:patch.rechargeBalance!==undefined?Number(patch.rechargeBalance):Number(cur.rechargeBalance||0),
       earningsBalance:patch.earningsBalance!==undefined?Number(patch.earningsBalance):Number(cur.earningsBalance||0),
       totalDeposited:Math.max(Number(cur.totalDeposited||0),Number(patch.totalDeposited||0)),
       totalWithdrawn:Math.max(Number(cur.totalWithdrawn||0),Number(patch.totalWithdrawn||0)),
@@ -619,7 +619,7 @@
     enterApp(data);
   }
 </script>
-<!-- PART 9 / 12 : SESSION GATE, SAFE RTDB SYNC & RECHARGE-ONLY PLAN PURCHASE -->
+<!-- PART 9 / 12 : SESSION GATE, SAFE RTDB SYNC, INVEST TEAM & RECHARGE-ONLY PLAN PURCHASE -->
 <script>
   function enterApp(m){
     member=m;localStorage.setItem("rip_member_id",m.id);localStorage.setItem("rip_cached_member",JSON.stringify(m));
@@ -639,7 +639,8 @@
     const p10=phoneKey(member.mobile);
     const dbState=await rtdbGet(`users/${p10}/state`);
     if(dbState){
-      member.recharge_balance=Number(dbState.rechargeBalance??member.recharge_balance??0);
+      const curRec=Number(member.recharge_balance||0),dbRec=Number(dbState.rechargeBalance??curRec);
+      member.recharge_balance=dbState.lastDeductionAt&&dbRec<curRec?dbRec:Math.max(dbRec,curRec);
       member.earning_balance=Number(dbState.earningsBalance??member.earning_balance??0);
       member.total_recharge_approved=Number(dbState.totalDeposited??member.total_recharge_approved??0);
       member.total_withdrawn=Number(dbState.totalWithdrawn??member.total_withdrawn??0);
@@ -676,12 +677,12 @@
   function ripOpenCert(m,i){const c=(CERTS[m]||CERTS.UAE)[i];if(!c)return;if(!certStage.children.length)mountAndPreloadCerts();certAuthLbl.textContent=c.auth;certTitleLbl.textContent=c.title;certRegLbl.textContent=c.reg;certExpLbl.textContent=`Validity: Active • Exp ${c.exp}`;certAuditLbl.textContent=c.auditId;certPortalBtn.href=c.url;certStage.querySelectorAll(".cert-full-img").forEach(img=>img.classList.remove("active"));const t=document.getElementById("img_"+c.key);if(t)t.classList.add("active");ripCertView.classList.add("open")}
   function filterPlans(tier){activeTier=tier;document.querySelectorAll(".inv-tab").forEach(b=>b.classList.toggle("active",b.dataset.tier===tier));renderPlans()}
   function renderPlans(){const list=activeTier==="ALL"?PLANS:PLANS.filter(p=>p.tier===activeTier);invCountBadge.textContent=list.length+" Plans";invPlansList.innerHTML=list.map(p=>`<div class="inv-card"><div class="inv-main"><div class="inv-img-wrap"><img class="inv-img" src="${p.img}" alt="${p.name}" referrerpolicy="no-referrer" onerror="this.closest('.inv-img-wrap').classList.add('broken')" /><div class="inv-fb"><div><div style="font-size:16px;font-weight:900;color:#fff">${p.name}</div><div style="font-size:11px;color:#b9d4c9">${p.loc}</div></div></div><span class="inv-tier tier-${p.tier}">${p.tier}</span><span class="inv-dur">${p.days} Days</span><span class="inv-proc"><span class="inv-dot"></span>Construction Live • In Process</span></div><div class="inv-body"><h3 class="inv-title">${p.id}. ${p.name}</h3><div class="inv-meta">${p.loc} • ${p.aed} • Handover ${p.handover}</div><div class="inv-price-row"><span>Invest Amount</span><b>₹${p.price.toLocaleString("en-IN")}</b></div><div class="inv-hl-grid"><div class="inv-hl inv-hl-daily"><span>Daily Income</span><b>₹${p.daily.toLocaleString("en-IN")}</b></div><div class="inv-hl inv-hl-total"><span>Total Income</span><b>₹${p.total.toLocaleString("en-IN")}</b></div></div><button class="btn-gold" onclick="openInvestModal(${p.id})">Invest Now →</button></div></div><aside class="inv-rail"><span class="inv-rail-map">${p.map}</span><span class="inv-rail-bar"></span><span class="inv-rail-work">LIVE WORK</span></aside></div>`).join("")}
-  function openInvestModal(id){const p=PLANS.find(x=>x.id===id);if(!p)return;const rec=Number(member?.recharge_balance||0);ripModalTitle.textContent=`${p.tier} Tier — ${p.name}`;ripModalBody.innerHTML=`Invest: <b style="color:#f4cf6a">₹${p.price.toLocaleString("en-IN")}</b> • Recharge Balance: <b>${fmt(rec)}</b> (Plans use Recharge Balance only)`;ripModalExtra.innerHTML=rec>=p.price?`<button class="btn-gold" onclick="activatePlan(${p.id})">Activate Plan →</button>`:`<button class="btn-gold" onclick="ripModal.classList.remove('open');ripTab('wallet');openDepositModal(${p.price})">Pay ₹${p.price.toLocaleString("en-IN")} via UPI QR →</button>`;ripModal.classList.add("open")}
+  function openInvestModal(id){const p=PLANS.find(x=>x.id===id);if(!p)return;const rec=Number(member?.recharge_balance||0);ripModalTitle.textContent=`${p.tier} Tier — ${p.name}`;ripModalBody.innerHTML=`Invest: <b style="color:#f4cf6a">₹${p.price.toLocaleString("en-IN")}</b> • Recharge Balance: <b>${fmt(rec)}</b> (Plans use Recharge Balance only)`;ripModalExtra.innerHTML=rec>=p.price?`<button class="btn-gold" onclick="activatePlan(${p.id})">Activate Plan →</button>`:`<button class="btn-gold" onclick="ripModal.classList.remove('open');openWalletMode('deposit');openDepositModal(${p.price})">Pay ₹${p.price.toLocaleString("en-IN")} via UPI QR →</button>`;ripModal.classList.add("open")}
   async function activatePlan(id){
     const p=PLANS.find(x=>x.id===id);if(!p||!member)return;
     const p10=phoneKey(member.mobile),dbState=(await rtdbGet(`users/${p10}/state`))||{};
     const rec=Number(dbState.rechargeBalance??member.recharge_balance??0);
-    if(rec<p.price){ripModal.classList.remove("open");ripTab("wallet");return openDepositModal(p.price)}
+    if(rec<p.price){ripModal.classList.remove("open");openWalletMode("deposit");return openDepositModal(p.price)}
     const newRec=rec-p.price,newInv=Number(dbState.totalInvested??member.total_invested??0)+p.price,newDaily=Number(dbState.dailyIncome??member.daily_income??0)+p.daily;
     const activePlans=Array.isArray(dbState.activePlans)?dbState.activePlans:[];
     activePlans.push({id:p.id,name:p.name,tier:p.tier,price:p.price,daily:p.daily,days:p.days,activatedAt:Date.now()});
@@ -696,7 +697,14 @@
 </script>
 <!-- PART 10 / 12 : 12-DIGIT UTR DEPOSIT (SINGLE TG PHOTO ALERT), WITHDRAWAL & TEAM REFERRAL -->
 <script>
-  function openWalletMode(mode){const isW=mode==="withdraw";wlTabDep.classList.toggle("active",!isW);wlTabWd.classList.toggle("active",isW);wlDepositPanel.style.display=isW?"none":"block";wlWithdrawPanel.style.display=isW?"block":"none";if(isW)switchWdMode(wdMode)}
+  function openWalletMode(mode){
+    ripTab("wallet");
+    const isW=mode==="withdraw";
+    wlTabDep.classList.toggle("active",!isW);wlTabWd.classList.toggle("active",isW);
+    wlDepositPanel.style.display=isW?"none":"block";wlWithdrawPanel.style.display=isW?"block":"none";
+    if(isW)switchWdMode(wdMode);
+    paintBalances();
+  }
   function switchWdMode(mode){wdMode=mode==="upi"?"upi":"bank";wdModeBank.classList.toggle("active",wdMode==="bank");wdModeUpi.classList.toggle("active",wdMode==="upi");wdBankFields.style.display=wdMode==="bank"?"block":"none";wdUpiFields.style.display=wdMode==="upi"?"block":"none"}
   function setDepAmt(v){depAmt.value=v}
   function openDepositModal(presetAmt){const v=Number(presetAmt||depAmt.value||500);modDepAmt.value=v>0?v:500;modDepUtr.value="";ripDepModal.classList.add("open");qrIdx=0;updateQrView();clearInterval(qrTimer);qrTimer=setInterval(()=>{qrIdx=(qrIdx+1)%QR_CODES.length;updateQrView()},60000)}
@@ -755,7 +763,19 @@
   function ripShareWA(){window.open(`https://wa.me/?text=${encodeURIComponent(inviteUrl())}`,"_blank","noopener")}
   function maskWord(w){const s=String(w||"");return s.length<=2?(s[0]||"*")+"*":s[0]+"*".repeat(Math.min(4,s.length-2))+s[s.length-1]}
   function maskName(n){return String(n||"Member").trim().split(/\s+/).slice(0,2).map(maskWord).join(" ")}
-  async function loadTeam(){if(!member?.referral_code)return;const{data:l1}=await sb.from("members").select("id,full_name,referral_code,referred_by,total_invested,level,created_at").eq("referred_by",member.referral_code.toUpperCase());teamRows=(l1||[]).map(x=>({...x,lvl:"L1"}));ripTeamCount.textContent=teamRows.length;accTeam.textContent=teamRows.length;tmTotal.textContent=teamRows.length;tmL1.textContent=teamRows.length;renderTeamList()}
+  async function loadTeam(){
+    if(!member)return;
+    const refCode=String(member.referral_code||"").trim().toUpperCase();
+    if(!refCode){ripTeamCount.textContent="0";accTeam.textContent="0";tmTotal.textContent="0";tmL1.textContent="0";return}
+    const{data:l1}=await sb.from("members").select("id,full_name,referral_code,referred_by,total_invested,level,created_at").ilike("referred_by",refCode);
+    teamRows=(l1||[]).map(x=>({...x,lvl:"L1"}));
+    const activeCnt=teamRows.filter(r=>Number(r.total_invested||0)>0).length;
+    const comm=teamRows.reduce((s,r)=>s+Number(r.total_invested||0)*0.10,0);
+    ripTeamCount.textContent=teamRows.length;accTeam.textContent=teamRows.length;tmTotal.textContent=teamRows.length;
+    tmActive.textContent=activeCnt;tmComm.textContent=fmt(comm);tmL1.textContent=teamRows.length;tmL1Sub.textContent=`${teamRows.length} Members`;
+    tmProgLbl.textContent=`${Math.min(teamRows.length,10)} / 10`;tmProgBar.style.width=`${Math.min(100,teamRows.length*10)}%`;
+    renderTeamList();
+  }
   function filterTeam(f){teamFilter=f;document.querySelectorAll(".tm-fbtn").forEach(b=>b.classList.toggle("active",b.dataset.tf===f));renderTeamList()}
   function renderTeamList(){const rows=teamFilter==="ACTIVE"?teamRows.filter(r=>Number(r.total_invested||0)>0):teamRows;if(!rows.length){tmMemberList.innerHTML=`<div class="rip-box" style="text-align:center;font-size:11.5px;color:#b9d4c9">No members yet.</div>`;return}tmMemberList.innerHTML=rows.map(r=>`<div class="tm-member"><div class="tm-m-left"><span class="tm-m-av">${(r.full_name||"M")[0].toUpperCase()}</span><div><b style="font-size:12px;color:#fff">${maskName(r.full_name)}</b><div style="font-size:9.5px;color:#9ad6b7">${r.lvl}</div></div></div><span class="rip-ver">₹${Number(r.total_invested||0).toLocaleString("en-IN")}</span></div>`).join("")}
 </script>
