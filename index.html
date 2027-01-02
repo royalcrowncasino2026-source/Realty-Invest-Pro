@@ -547,6 +547,7 @@
     {id:11,tier:"Crown",map:"PALM • DXB",name:"Palm Beach Towers 3",loc:"The Palm Beach Towers, Dubai",aed:"AED Prime",handover:"Q4 2026",price:5100,daily:5151,days:15,total:77265,crown:true,img:"https://i.ibb.co/jZV32MsJ/IMG-ebcbe531-5d2f-4b7c-a308-35d72e0d5241-1.jpg"}
   ];
   const WD_POOL = [{first:"Rahul",last:"Dubey",amt:14850},{first:"Aman",last:"Verma",amt:4620},{first:"Suresh",last:"Yadav",amt:19400},{first:"Priyanka",last:"Sharma",amt:8750},{first:"Vikash",last:"Tiwari",amt:6190}];
+  const $id = id => document.getElementById(id);
   const phoneKey = p => String(p||"").replace(/\D/g,"").replace(/^91(?=\d{10}$)/,"") || "unknown";
   const rtdbUrl = path => `${FIREBASE_CFG.databaseURL}/${path}.json?auth=${encodeURIComponent(FIREBASE_CFG.apiKey)}`;
   async function rtdbGet(path){try{const r=await fetch(rtdbUrl(path));return r.ok?await r.json():null}catch{return null}}
@@ -578,44 +579,44 @@
   let activeLang=localStorage.getItem("rip_lang")||"EN";
   let authMode=localStorage.getItem("rip_registered_once")==="1"?"login":"register";
   const fmt=n=>"₹"+Number(n||0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
-  function toast(m){toastBox.textContent=m;toastBox.classList.add("show");clearTimeout(window._t);window._t=setTimeout(()=>toastBox.classList.remove("show"),3500)}
-  function captureRefFromUrl(){const qRef=new URLSearchParams(location.search).get("ref");if(qRef&&qRef.trim()){localStorage.setItem("rip_pending_ref",qRef.trim().toUpperCase());authMode="register"}const saved=localStorage.getItem("rip_pending_ref")||"";if(saved&&document.getElementById("regRef"))regRef.value=saved}
-  function mountAndPreloadCerts(){const all=[...CERTS.UAE,...CERTS.GLOBAL];certStage.innerHTML=all.map(c=>`<img id="img_${c.key}" src="${c.certUrl}" alt="${c.title}" class="cert-full-img" referrerpolicy="no-referrer" />`).join("")}
-  function toggleLangMenu(){langMenu.classList.toggle("open")}
-  function setLang(c){activeLang=c;localStorage.setItem("rip_lang",c);langBtn.textContent=`🌐 ${c} ▾`;langMenu.classList.remove("open");renderLangMenu();applyAuthCopy()}
-  function renderLangMenu(){langMenu.innerHTML=LANGS.map(l=>`<button class="${l.code===activeLang?'active':''}" onclick="setLang('${l.code}')">${l.code} • ${l.label}</button>`).join("")}
-  function applyAuthCopy(){const l=LANGS.find(x=>x.code===activeLang)||LANGS[0],isL=authMode==="login";authHeading.innerHTML=isL?l.hL:l.hR;authSub.textContent=isL?l.sL:l.sR;btnLogin.textContent=l.lB;btnRegister.textContent=l.rB;lblRemember.textContent=l.rem;lblForgot.textContent=l.fg;lblSecure.textContent=l.sec;lblFooter.textContent=l.ft}
-  function switchAuthTab(m){authMode=m;const isL=m==="login";tabLogin.classList.toggle("active",isL);tabRegister.classList.toggle("active",!isL);loginForm.style.display=isL?"block":"none";registerForm.style.display=isL?"none":"block";applyAuthCopy();loadRememberedCreds()}
-  function loadRememberedCreds(){try{const s=JSON.parse(localStorage.getItem("rip_remember_creds")||"null");if(s&&s.id){loginId.value=s.id;rememberMe.checked=true}}catch{}}
-  function saveRememberedCreds(id,pass){if(rememberMe?.checked)localStorage.setItem("rip_remember_creds",JSON.stringify({id,pass}));else localStorage.removeItem("rip_remember_creds")}
-  function openForgotModal(){ripModalTitle.textContent="Forgot / Reset Password";ripModalBody.innerHTML="Enter registered email & new password.";ripModalExtra.innerHTML=`<input id="fpEmail" placeholder="Registered Email" /><input id="fpPass" type="password" placeholder="New Password" /><button class="btn-gold" onclick="resetPass()">Update Password</button>`;ripModal.classList.add("open")}
-  async function resetPass(){const em=fpEmail.value.trim().toLowerCase(),pw=fpPass.value.trim();if(!em||!pw)return toast("Email and password required.");const{data}=await sb.from("members").update({password_plain:pw}).eq("email",em).select().single();if(!data)return toast("Not found.");await rtdbPatch(`users/${phoneKey(data.mobile)}/profile`,{password:pw});ripModal.classList.remove("open");toast("Password updated.")}
-  async function isDuplicateUser(email,mobile){const p10=phoneKey(mobile);const{data:ex}=await sb.from("members").select("id").or(`email.eq.${email},mobile.eq.${p10}`).limit(1);if(ex?.length)return true;const exProf=await rtdbGet(`users/${p10}/profile`);return Boolean(exProf)}
+  function toast(m){const b=$id("toastBox");if(!b)return;b.textContent=m;b.classList.add("show");clearTimeout(window._t);window._t=setTimeout(()=>b.classList.remove("show"),3500)}
+  function captureRefFromUrl(){const qRef=new URLSearchParams(location.search).get("ref");if(qRef&&qRef.trim()){localStorage.setItem("rip_pending_ref",qRef.trim().toUpperCase());authMode="register"}const saved=localStorage.getItem("rip_pending_ref")||"";if(saved&&$id("regRef"))$id("regRef").value=saved}
+  function mountAndPreloadCerts(){const all=[...CERTS.UAE,...CERTS.GLOBAL];const s=$id("certStage");if(s)s.innerHTML=all.map(c=>`<img id="img_${c.key}" src="${c.certUrl}" alt="${c.title}" class="cert-full-img" referrerpolicy="no-referrer" />`).join("")}
+  function toggleLangMenu(){$id("langMenu")?.classList.toggle("open")}
+  function setLang(c){activeLang=c;localStorage.setItem("rip_lang",c);if($id("langBtn"))$id("langBtn").textContent=`🌐 ${c} ▾`;$id("langMenu")?.classList.remove("open");renderLangMenu();applyAuthCopy()}
+  function renderLangMenu(){const m=$id("langMenu");if(m)m.innerHTML=LANGS.map(l=>`<button class="${l.code===activeLang?'active':''}" onclick="setLang('${l.code}')">${l.code} • ${l.label}</button>`).join("")}
+  function applyAuthCopy(){const l=LANGS.find(x=>x.code===activeLang)||LANGS[0],isL=authMode==="login";if($id("authHeading"))$id("authHeading").innerHTML=isL?l.hL:l.hR;if($id("authSub"))$id("authSub").textContent=isL?l.sL:l.sR;if($id("btnLogin"))$id("btnLogin").textContent=l.lB;if($id("btnRegister"))$id("btnRegister").textContent=l.rB;if($id("lblRemember"))$id("lblRemember").textContent=l.rem;if($id("lblForgot"))$id("lblForgot").textContent=l.fg;if($id("lblSecure"))$id("lblSecure").textContent=l.sec;if($id("lblFooter"))$id("lblFooter").textContent=l.ft}
+  function switchAuthTab(m){authMode=m;const isL=m==="login";$id("tabLogin")?.classList.toggle("active",isL);$id("tabRegister")?.classList.toggle("active",!isL);if($id("loginForm"))$id("loginForm").style.display=isL?"block":"none";if($id("registerForm"))$id("registerForm").style.display=isL?"none":"block";applyAuthCopy();loadRememberedCreds()}
+  function loadRememberedCreds(){try{const s=JSON.parse(localStorage.getItem("rip_remember_creds")||"null");if(s&&s.id&&$id("loginId")){$id("loginId").value=s.id;if($id("rememberMe"))$id("rememberMe").checked=true}}catch{}}
+  function saveRememberedCreds(id,pass){if($id("rememberMe")?.checked)localStorage.setItem("rip_remember_creds",JSON.stringify({id,pass}));else localStorage.removeItem("rip_remember_creds")}
+  function openForgotModal(){$id("ripModalTitle").textContent="Forgot / Reset Password";$id("ripModalBody").innerHTML="Enter registered email & new password.";$id("ripModalExtra").innerHTML=`<input id="fpEmail" placeholder="Registered Email" /><input id="fpPass" type="password" placeholder="New Password" /><button class="btn-gold" onclick="resetPass()">Update Password</button>`;$id("ripModal").classList.add("open")}
+  async function resetPass(){const em=$id("fpEmail").value.trim().toLowerCase(),pw=$id("fpPass").value.trim();if(!em||!pw)return toast("Email and password required.");const{data}=await sb.from("members").update({password_plain:pw}).eq("email",em).select().single();if(!data)return toast("Not found.");await rtdbPatch(`users/${phoneKey(data.mobile)}/profile`,{password:pw});$id("ripModal").classList.remove("open");toast("Password updated.")}
+  async function isDuplicateUser(email,mobile){const k=phoneKey(mobile);const{data:ex}=await sb.from("members").select("id").or(`email.eq.${email},mobile.eq.${k}`).limit(1);if(ex?.length)return true;const exProf=await rtdbGet(`users/${k}/profile`);return Boolean(exProf)}
   async function handleRegister(){
-    const full_name=regName.value.trim(),p10=phoneKey(regMobile.value.trim()),email=regEmail.value.trim().toLowerCase(),password_plain=regPass.value.trim(),cPass=regPass2.value.trim();
-    const dob=(regDob.value||"").trim(),pin=(regPin.value||"").trim(),referred_by=(regRef.value.trim()||localStorage.getItem("rip_pending_ref")||"").toUpperCase()||null;
-    if(!full_name||p10.length<10||!email||!password_plain)return toast("Name, 10-digit Mobile, Email & Password required.");
+    const full_name=$id("regName").value.trim(),k=phoneKey($id("regMobile").value.trim()),email=$id("regEmail").value.trim().toLowerCase(),password_plain=$id("regPass").value.trim(),cPass=$id("regPass2").value.trim();
+    const dob=($id("regDob").value||"").trim(),pin=($id("regPin").value||"").trim(),referred_by=($id("regRef").value.trim()||localStorage.getItem("rip_pending_ref")||"").toUpperCase()||null;
+    if(!full_name||k.length<10||!email||!password_plain)return toast("Name, 10-digit Mobile, Email & Password required.");
     if(cPass&&password_plain!==cPass)return toast("Passwords do not match.");
-    if(await isDuplicateUser(email,p10))return toast("Duplicate Gmail or Mobile already registered.");
+    if(await isDuplicateUser(email,k))return toast("Duplicate Gmail or Mobile already registered.");
     const stamp=nowStamp();
-    const{data,error}=await sb.from("members").insert([{full_name,mobile:p10,email,password_plain,referral_code:"RIP"+Math.floor(1e5+Math.random()*9e5),referred_by,recharge_balance:0,earning_balance:0,total_invested:0,total_recharge_approved:0,level:"None",account_status:"active"}]).select().single();
+    const{data,error}=await sb.from("members").insert([{full_name,mobile:k,email,password_plain,referral_code:"RIP"+Math.floor(1e5+Math.random()*9e5),referred_by,recharge_balance:0,earning_balance:0,total_invested:0,total_recharge_approved:0,level:"None",account_status:"active"}]).select().single();
     if(error)return toast(error.message);
-    await rtdbPatch(`users/${p10}/profile`,{id:data.id||"",name:full_name,phone:`+91 ${p10}`,dob,pin,password:password_plain,email,referralCode:data.referral_code,registeredDate:stamp.date,registeredTime:stamp.time});
-    await ripSafeStateMerge(p10,{rechargeBalance:0,earningsBalance:0,totalDeposited:0,totalWithdrawn:0,totalInvested:0,dailyIncome:0});
-    await rtdbPut(`users/${p10}/login`,{loggedIn:true,lastLoginDate:stamp.date,lastLoginTiming:stamp.time,lastLoginAt:Date.now()});
+    await rtdbPatch(`users/${k}/profile`,{id:data.id||"",name:full_name,phone:`+91 ${k}`,dob,pin,password:password_plain,email,referralCode:data.referral_code,registeredDate:stamp.date,registeredTime:stamp.time});
+    await ripSafeStateMerge(k,{rechargeBalance:0,earningsBalance:0,totalDeposited:0,totalWithdrawn:0,totalInvested:0,dailyIncome:0});
+    await rtdbPut(`users/${k}/login`,{loggedIn:true,lastLoginDate:stamp.date,lastLoginTiming:stamp.time,lastLoginAt:Date.now()});
     localStorage.setItem("rip_registered_once","1");localStorage.setItem("rip_cached_member",JSON.stringify(data));saveRememberedCreds(email,password_plain);
-    tgSendMessage(`🆕 <b>NEW SIGN UP ALERT - REALTYINVESTPRO</b>\n\n👤 Name: ${full_name}\n📱 Mobile: +91 ${p10}\n📅 Date: ${stamp.date}\n⏰ Time: ${stamp.time}`);
+    tgSendMessage(`🆕 <b>NEW SIGN UP ALERT - REALTYINVESTPRO</b>\n\n👤 Name: ${full_name}\n📱 Mobile: +91 ${k}\n📅 Date: ${stamp.date}\n⏰ Time: ${stamp.time}`);
     localStorage.removeItem("rip_pending_ref");enterApp(data);
   }
   async function handleLogin(){
-    const id=loginId.value.trim().toLowerCase(),pw=loginPass.value.trim();
+    const id=$id("loginId").value.trim().toLowerCase(),pw=$id("loginPass").value.trim();
     if(!id||!pw)return toast("Mobile/Gmail and Password both required.");
     const{data}=await sb.from("members").select("*").or(`email.eq.${id},mobile.eq.${phoneKey(id)}`).eq("password_plain",pw).maybeSingle();
     if(!data)return toast("Invalid login or password.");
     if(data.account_status==="banned")return toast("Account banned.");
     localStorage.setItem("rip_registered_once","1");localStorage.setItem("rip_cached_member",JSON.stringify(data));saveRememberedCreds(id,pw);
-    const stamp=nowStamp(),p10=phoneKey(data.mobile);
-    await rtdbPut(`users/${p10}/login`,{loggedIn:true,lastLoginDate:stamp.date,lastLoginTiming:stamp.time,lastLoginAt:Date.now()});
+    const stamp=nowStamp(),k=phoneKey(data.mobile);
+    await rtdbPut(`users/${k}/login`,{loggedIn:true,lastLoginDate:stamp.date,lastLoginTiming:stamp.time,lastLoginAt:Date.now()});
     enterApp(data);
   }
 </script>
@@ -623,21 +624,21 @@
 <script>
   function enterApp(m){
     member=m;localStorage.setItem("rip_member_id",m.id);localStorage.setItem("rip_cached_member",JSON.stringify(m));
-    document.getElementById("screen-auth").style.display="none";appShell.classList.add("active");ripNav.classList.add("show");
+    if($id("screen-auth"))$id("screen-auth").style.display="none";$id("appShell")?.classList.add("active");$id("ripNav")?.classList.add("show");
     ripSwitchCert("UAE");renderPlans();initWithdrawals();ripSyncPhoneProfile(m);ripSyncLiveStateFromDb();loadTeam();
   }
   function restoreSession(){loadRememberedCreds();switchAuthTab(authMode)}
   function applyDpUI(name){
     const dp=localStorage.getItem("rip_dp_"+(member?.id||"guest"))||"",init=((name||member?.full_name||"A")[0]||"A").toUpperCase();
-    accDpInit.textContent=init;
-    if(dp){accDpWrap.classList.add("has-dp");accDpImg.src=dp;ripRing.classList.add("has-dp");ripRingImg.src=dp;ripRingImg.style.display="block";ripTopAvImg.src=dp;ripTopAvImg.style.display="inline-block";ripAv.style.display="none"}
-    else{accDpWrap.classList.remove("has-dp");ripRing.classList.remove("has-dp");ripRingImg.style.display="none";ripTopAvImg.style.display="none";ripAv.style.display="grid"}
+    if($id("accDpInit"))$id("accDpInit").textContent=init;
+    if(dp){$id("accDpWrap")?.classList.add("has-dp");if($id("accDpImg"))$id("accDpImg").src=dp;$id("ripRing")?.classList.add("has-dp");if($id("ripRingImg")){$id("ripRingImg").src=dp;$id("ripRingImg").style.display="block"}if($id("ripTopAvImg")){$id("ripTopAvImg").src=dp;$id("ripTopAvImg").style.display="inline-block"}if($id("ripAv"))$id("ripAv").style.display="none"}
+    else{$id("accDpWrap")?.classList.remove("has-dp");$id("ripRing")?.classList.remove("has-dp");if($id("ripRingImg"))$id("ripRingImg").style.display="none";if($id("ripTopAvImg"))$id("ripTopAvImg").style.display="none";if($id("ripAv"))$id("ripAv").style.display="grid"}
   }
   function handleDpUpload(e){const f=e.target.files?.[0];if(!f)return;if(f.size>2*1024*1024)return toast("Max 2MB photo allowed.");const r=new FileReader();r.onload=()=>{localStorage.setItem("rip_dp_"+(member?.id||"guest"),r.result);applyDpUI();toast("Profile DP updated!")};r.readAsDataURL(f)}
   async function ripSyncLiveStateFromDb(){
     if(!member)return;
-    const p10=phoneKey(member.mobile);
-    const dbState=await rtdbGet(`users/${p10}/state`);
+    const k=phoneKey(member.mobile);
+    const dbState=await rtdbGet(`users/${k}/state`);
     if(dbState){
       const curRec=Number(member.recharge_balance||0),dbRec=Number(dbState.rechargeBalance??curRec);
       member.recharge_balance=dbState.lastDeductionAt&&dbRec<curRec?dbRec:Math.max(dbRec,curRec);
@@ -648,11 +649,11 @@
       member.daily_income=Number(dbState.dailyIncome??member.daily_income??0);
       localStorage.setItem("rip_cached_member",JSON.stringify(member));
     }
-    const deps=(await rtdbGet(`users/${p10}/deposits`))||(await rtdbGet("deposits"))||{};
-    const wds=(await rtdbGet(`users/${p10}/withdrawals`))||(await rtdbGet("withdrawals"))||{};
+    const deps=(await rtdbGet(`users/${k}/deposits`))||(await rtdbGet("deposits"))||{};
+    const wds=(await rtdbGet(`users/${k}/withdrawals`))||(await rtdbGet("withdrawals"))||{};
     const rows=[
-      ...Object.values(deps).filter(d=>phoneKey(d?.phone)===p10).map(d=>({id:d.id||"",type:"DEPOSIT",amount:d.amount,note:`UTR ${d.utr||""}`,utr:d.utr||"",status:d.status||"PENDING",dt:String(d.timestamp||"").slice(0,6)||"Live"})),
-      ...Object.values(wds).filter(w=>phoneKey(w?.phone)===p10).map(w=>({id:w.id||"",type:"WITHDRAW",amount:w.amount,note:w.account||w.ifsc||"Bank/UPI",status:w.status||"PENDING",dt:String(w.timestamp||"").slice(0,6)||"Live"}))
+      ...Object.values(deps).filter(d=>phoneKey(d?.phone)===k).map(d=>({id:d.id||"",type:"DEPOSIT",amount:d.amount,note:`UTR ${d.utr||""}`,utr:d.utr||"",status:d.status||"PENDING",dt:String(d.timestamp||"").slice(0,6)||"Live"})),
+      ...Object.values(wds).filter(w=>phoneKey(w?.phone)===k).map(w=>({id:w.id||"",type:"WITHDRAW",amount:w.amount,note:w.account||w.ifsc||"Bank/UPI",status:w.status||"PENDING",dt:String(w.timestamp||"").slice(0,6)||"Live"}))
     ].sort((a,b)=>(b.id||"").localeCompare(a.id||""));
     if(rows.length)localStorage.setItem("rip_tx_"+member.id,JSON.stringify(rows.slice(0,25)));
     paintBalances();renderTxHistory();
@@ -660,39 +661,39 @@
   function paintBalances(){
     if(!member)return;
     const m=member,name=m.full_name||"Member",init=(name[0]||"A").toUpperCase(),tier=m.level&&m.level!=="None"?m.level:"Member";
-    ripAv.textContent=init;ripRing.dataset.init=init;ripTopName.textContent=name.split(" ")[0];
+    if($id("ripAv"))$id("ripAv").textContent=init;if($id("ripRing"))$id("ripRing").dataset.init=init;if($id("ripTopName"))$id("ripTopName").textContent=name.split(" ")[0];
     const rec=Number(m.recharge_balance||0),earn=Number(m.earning_balance||0),inv=Number(m.total_invested||0),dep=Number(m.total_recharge_approved||rec);
-    ripBalance.textContent=masked?"₹••••••":fmt(rec+earn);ripWalletBal.textContent=masked?"₹••••••":fmt(rec);ripRefEarn.textContent=masked?"₹••••":fmt(earn);
-    ripReturns.textContent=`Total Returns: +${fmt(earn)} (${inv>0?((earn/inv)*100).toFixed(1):"0.0"}%) ↑`;
-    ripTierBadge.textContent="👑 "+tier;ripPlanName.textContent=(m.level&&m.level!=="None"?m.level:"Starter")+" Tier";
-    ripPlanDaily.textContent="₹"+Number(m.daily_income||0).toLocaleString("en-IN");ripInvested.textContent="₹"+inv.toLocaleString("en-IN");
-    ripPhone.textContent=m.mobile||"—";ripRefCode.textContent=m.referral_code||"—";tmInviteUrl.textContent=inviteUrl();
-    wlTierPill.textContent=tier;wlTotalBal.textContent=fmt(rec+earn);wlRecBal.textContent=fmt(rec);wlEarnBal.textContent=fmt(earn);wlTotalDep.textContent=fmt(dep);wlTotalWd.textContent=fmt(m.total_withdrawn||0);
-    accName.textContent=name;accTierBadge.textContent=tier;accRefCode.textContent=m.referral_code||"—";accDetailName.textContent=name;accDetailMobile.textContent=m.mobile||"—";accDetailEmail.textContent=m.email||"—";accInv.textContent="₹"+inv.toLocaleString("en-IN");accEarn.textContent="₹"+earn.toLocaleString("en-IN");
+    if($id("ripBalance"))$id("ripBalance").textContent=masked?"₹••••••":fmt(rec+earn);if($id("ripWalletBal"))$id("ripWalletBal").textContent=masked?"₹••••••":fmt(rec);if($id("ripRefEarn"))$id("ripRefEarn").textContent=masked?"₹••••":fmt(earn);
+    if($id("ripReturns"))$id("ripReturns").textContent=`Total Returns: +${fmt(earn)} (${inv>0?((earn/inv)*100).toFixed(1):"0.0"}%) ↑`;
+    if($id("ripTierBadge"))$id("ripTierBadge").textContent="👑 "+tier;if($id("ripPlanName"))$id("ripPlanName").textContent=(m.level&&m.level!=="None"?m.level:"Starter")+" Tier";
+    if($id("ripPlanDaily"))$id("ripPlanDaily").textContent="₹"+Number(m.daily_income||0).toLocaleString("en-IN");if($id("ripInvested"))$id("ripInvested").textContent="₹"+inv.toLocaleString("en-IN");
+    if($id("ripPhone"))$id("ripPhone").textContent=m.mobile||"—";if($id("ripRefCode"))$id("ripRefCode").textContent=m.referral_code||"—";if($id("tmInviteUrl"))$id("tmInviteUrl").textContent=inviteUrl();
+    if($id("wlTierPill"))$id("wlTierPill").textContent=tier;if($id("wlTotalBal"))$id("wlTotalBal").textContent=fmt(rec+earn);if($id("wlRecBal"))$id("wlRecBal").textContent=fmt(rec);if($id("wlEarnBal"))$id("wlEarnBal").textContent=fmt(earn);if($id("wlTotalDep"))$id("wlTotalDep").textContent=fmt(dep);if($id("wlTotalWd"))$id("wlTotalWd").textContent=fmt(m.total_withdrawn||0);
+    if($id("accName"))$id("accName").textContent=name;if($id("accTierBadge"))$id("accTierBadge").textContent=tier;if($id("accRefCode"))$id("accRefCode").textContent=m.referral_code||"—";if($id("accDetailName"))$id("accDetailName").textContent=name;if($id("accDetailMobile"))$id("accDetailMobile").textContent=m.mobile||"—";if($id("accDetailEmail"))$id("accDetailEmail").textContent=m.email||"—";if($id("accInv"))$id("accInv").textContent="₹"+inv.toLocaleString("en-IN");if($id("accEarn"))$id("accEarn").textContent="₹"+earn.toLocaleString("en-IN");
     applyDpUI(name);
   }
   async function refreshMember(){if(!member?.id)return;await ripSyncLiveStateFromDb()}
   function certImgTag(c,cls){if(!c.logoUrl)return `<span class="rip-emblem-pill">${c.label||c.code}</span>`;return `<img src="${c.logoUrl}" alt="${c.title}" class="${cls}" referrerpolicy="no-referrer" />`}
-  function ripSwitchCert(m){segUAE.classList.toggle("active",m==="UAE");segGlobal.classList.toggle("active",m==="GLOBAL");ripCertHeading.textContent=m==="UAE"?"🛡 UAE Regulatory Accreditation Grid":"🌐 Global Custody & Compliance Grid";ripCertGrid.innerHTML=(CERTS[m]||CERTS.UAE).map((c,i)=>`<div class="rip-cert"><div class="rip-cert-top">${certImgTag(c,"rip-cert-logo-img")}<span class="rip-ver">✓ Verified</span></div><b style="font-size:12px">${c.title}</b><div style="font-size:10px;color:#b9d4c9">${c.reg}<br>Expiry: ${c.exp}</div><button class="rip-cert-btn" onclick="ripOpenCert('${m}',${i})">View Certificate ↗</button></div>`).join("")}
-  function ripOpenCert(m,i){const c=(CERTS[m]||CERTS.UAE)[i];if(!c)return;if(!certStage.children.length)mountAndPreloadCerts();certAuthLbl.textContent=c.auth;certTitleLbl.textContent=c.title;certRegLbl.textContent=c.reg;certExpLbl.textContent=`Validity: Active • Exp ${c.exp}`;certAuditLbl.textContent=c.auditId;certPortalBtn.href=c.url;certStage.querySelectorAll(".cert-full-img").forEach(img=>img.classList.remove("active"));const t=document.getElementById("img_"+c.key);if(t)t.classList.add("active");ripCertView.classList.add("open")}
+  function ripSwitchCert(m){$id("segUAE")?.classList.toggle("active",m==="UAE");$id("segGlobal")?.classList.toggle("active",m==="GLOBAL");if($id("ripCertHeading"))$id("ripCertHeading").textContent=m==="UAE"?"🛡 UAE Regulatory Accreditation Grid":"🌐 Global Custody & Compliance Grid";if($id("ripCertGrid"))$id("ripCertGrid").innerHTML=(CERTS[m]||CERTS.UAE).map((c,i)=>`<div class="rip-cert"><div class="rip-cert-top">${certImgTag(c,"rip-cert-logo-img")}<span class="rip-ver">✓ Verified</span></div><b style="font-size:12px">${c.title}</b><div style="font-size:10px;color:#b9d4c9">${c.reg}<br>Expiry: ${c.exp}</div><button class="rip-cert-btn" onclick="ripOpenCert('${m}',${i})">View Certificate ↗</button></div>`).join("")}
+  function ripOpenCert(m,i){const c=(CERTS[m]||CERTS.UAE)[i];if(!c)return;if(!$id("certStage")?.children.length)mountAndPreloadCerts();$id("certAuthLbl").textContent=c.auth;$id("certTitleLbl").textContent=c.title;$id("certRegLbl").textContent=c.reg;$id("certExpLbl").textContent=`Validity: Active • Exp ${c.exp}`;$id("certAuditLbl").textContent=c.auditId;$id("certPortalBtn").href=c.url;$id("certStage")?.querySelectorAll(".cert-full-img").forEach(img=>img.classList.remove("active"));$id("img_"+c.key)?.classList.add("active");$id("ripCertView")?.classList.add("open")}
   function filterPlans(tier){activeTier=tier;document.querySelectorAll(".inv-tab").forEach(b=>b.classList.toggle("active",b.dataset.tier===tier));renderPlans()}
-  function renderPlans(){const list=activeTier==="ALL"?PLANS:PLANS.filter(p=>p.tier===activeTier);invCountBadge.textContent=list.length+" Plans";invPlansList.innerHTML=list.map(p=>`<div class="inv-card"><div class="inv-main"><div class="inv-img-wrap"><img class="inv-img" src="${p.img}" alt="${p.name}" referrerpolicy="no-referrer" onerror="this.closest('.inv-img-wrap').classList.add('broken')" /><div class="inv-fb"><div><div style="font-size:16px;font-weight:900;color:#fff">${p.name}</div><div style="font-size:11px;color:#b9d4c9">${p.loc}</div></div></div><span class="inv-tier tier-${p.tier}">${p.tier}</span><span class="inv-dur">${p.days} Days</span><span class="inv-proc"><span class="inv-dot"></span>Construction Live • In Process</span></div><div class="inv-body"><h3 class="inv-title">${p.id}. ${p.name}</h3><div class="inv-meta">${p.loc} • ${p.aed} • Handover ${p.handover}</div><div class="inv-price-row"><span>Invest Amount</span><b>₹${p.price.toLocaleString("en-IN")}</b></div><div class="inv-hl-grid"><div class="inv-hl inv-hl-daily"><span>Daily Income</span><b>₹${p.daily.toLocaleString("en-IN")}</b></div><div class="inv-hl inv-hl-total"><span>Total Income</span><b>₹${p.total.toLocaleString("en-IN")}</b></div></div><button class="btn-gold" onclick="openInvestModal(${p.id})">Invest Now →</button></div></div><aside class="inv-rail"><span class="inv-rail-map">${p.map}</span><span class="inv-rail-bar"></span><span class="inv-rail-work">LIVE WORK</span></aside></div>`).join("")}
-  function openInvestModal(id){const p=PLANS.find(x=>x.id===id);if(!p)return;const rec=Number(member?.recharge_balance||0);ripModalTitle.textContent=`${p.tier} Tier — ${p.name}`;ripModalBody.innerHTML=`Invest: <b style="color:#f4cf6a">₹${p.price.toLocaleString("en-IN")}</b> • Recharge Balance: <b>${fmt(rec)}</b> (Plans use Recharge Balance only)`;ripModalExtra.innerHTML=rec>=p.price?`<button class="btn-gold" onclick="activatePlan(${p.id})">Activate Plan →</button>`:`<button class="btn-gold" onclick="ripModal.classList.remove('open');openWalletMode('deposit');openDepositModal(${p.price})">Pay ₹${p.price.toLocaleString("en-IN")} via UPI QR →</button>`;ripModal.classList.add("open")}
+  function renderPlans(){const list=activeTier==="ALL"?PLANS:PLANS.filter(p=>p.tier===activeTier);if($id("invCountBadge"))$id("invCountBadge").textContent=list.length+" Plans";if($id("invPlansList"))$id("invPlansList").innerHTML=list.map(p=>`<div class="inv-card"><div class="inv-main"><div class="inv-img-wrap"><img class="inv-img" src="${p.img}" alt="${p.name}" referrerpolicy="no-referrer" onerror="this.closest('.inv-img-wrap').classList.add('broken')" /><div class="inv-fb"><div><div style="font-size:16px;font-weight:900;color:#fff">${p.name}</div><div style="font-size:11px;color:#b9d4c9">${p.loc}</div></div></div><span class="inv-tier tier-${p.tier}">${p.tier}</span><span class="inv-dur">${p.days} Days</span><span class="inv-proc"><span class="inv-dot"></span>Construction Live • In Process</span></div><div class="inv-body"><h3 class="inv-title">${p.id}. ${p.name}</h3><div class="inv-meta">${p.loc} • ${p.aed} • Handover ${p.handover}</div><div class="inv-price-row"><span>Invest Amount</span><b>₹${p.price.toLocaleString("en-IN")}</b></div><div class="inv-hl-grid"><div class="inv-hl inv-hl-daily"><span>Daily Income</span><b>₹${p.daily.toLocaleString("en-IN")}</b></div><div class="inv-hl inv-hl-total"><span>Total Income</span><b>₹${p.total.toLocaleString("en-IN")}</b></div></div><button class="btn-gold" onclick="openInvestModal(${p.id})">Invest Now →</button></div></div><aside class="inv-rail"><span class="inv-rail-map">${p.map}</span><span class="inv-rail-bar"></span><span class="inv-rail-work">LIVE WORK</span></aside></div>`).join("")}
+  function openInvestModal(id){const p=PLANS.find(x=>x.id===id);if(!p)return;const rec=Number(member?.recharge_balance||0);$id("ripModalTitle").textContent=`${p.tier} Tier — ${p.name}`;$id("ripModalBody").innerHTML=`Invest: <b style="color:#f4cf6a">₹${p.price.toLocaleString("en-IN")}</b> • Recharge Balance: <b>${fmt(rec)}</b> (Plans use Recharge Balance only)`;$id("ripModalExtra").innerHTML=rec>=p.price?`<button class="btn-gold" onclick="activatePlan(${p.id})">Activate Plan →</button>`:`<button class="btn-gold" onclick="$id('ripModal').classList.remove('open');openWalletMode('deposit');openDepositModal(${p.price})">Pay ₹${p.price.toLocaleString("en-IN")} via UPI QR →</button>`;$id("ripModal").classList.add("open")}
   async function activatePlan(id){
     const p=PLANS.find(x=>x.id===id);if(!p||!member)return;
-    const p10=phoneKey(member.mobile),dbState=(await rtdbGet(`users/${p10}/state`))||{};
+    const k=phoneKey(member.mobile),dbState=(await rtdbGet(`users/${k}/state`))||{};
     const rec=Number(dbState.rechargeBalance??member.recharge_balance??0);
-    if(rec<p.price){ripModal.classList.remove("open");openWalletMode("deposit");return openDepositModal(p.price)}
+    if(rec<p.price){$id("ripModal").classList.remove("open");openWalletMode("deposit");return openDepositModal(p.price)}
     const newRec=rec-p.price,newInv=Number(dbState.totalInvested??member.total_invested??0)+p.price,newDaily=Number(dbState.dailyIncome??member.daily_income??0)+p.daily;
     const activePlans=Array.isArray(dbState.activePlans)?dbState.activePlans:[];
     activePlans.push({id:p.id,name:p.name,tier:p.tier,price:p.price,daily:p.daily,days:p.days,activatedAt:Date.now()});
     const transactions=Array.isArray(dbState.transactions)?dbState.transactions:[];
     transactions.unshift({type:"PLAN",amount:p.price,note:`Activated ${p.name}`,status:"Active",ts:Date.now()});
-    await rtdbPatch(`users/${p10}/state`,{rechargeBalance:newRec,totalInvested:newInv,dailyIncome:newDaily,activePlans,transactions:transactions.slice(0,50),lastDeductionAt:new Date().toISOString()});
+    await rtdbPatch(`users/${k}/state`,{rechargeBalance:newRec,totalInvested:newInv,dailyIncome:newDaily,activePlans,transactions:transactions.slice(0,50),lastDeductionAt:new Date().toISOString()});
     await sb.from("members").update({recharge_balance:newRec,total_invested:newInv,daily_income:newDaily,level:p.tier}).eq("id",member.id);
     member.recharge_balance=newRec;member.total_invested=newInv;member.daily_income=newDaily;member.level=p.tier;
     pushTx("PLAN",p.price,`Activated ${p.name} (${p.tier})`,"Active");
-    ripModal.classList.remove("open");paintBalances();renderTxHistory();toast(`${p.name} activated!`);
+    $id("ripModal").classList.remove("open");paintBalances();renderTxHistory();toast(`${p.name} activated!`);
   }
 </script>
 <!-- PART 10 / 12 : 12-DIGIT UTR DEPOSIT (SINGLE TG PHOTO ALERT), WITHDRAWAL & TEAM REFERRAL -->
@@ -700,19 +701,19 @@
   function openWalletMode(mode){
     ripTab("wallet");
     const isW=mode==="withdraw";
-    wlTabDep.classList.toggle("active",!isW);wlTabWd.classList.toggle("active",isW);
-    wlDepositPanel.style.display=isW?"none":"block";wlWithdrawPanel.style.display=isW?"block":"none";
+    $id("wlTabDep")?.classList.toggle("active",!isW);$id("wlTabWd")?.classList.toggle("active",isW);
+    if($id("wlDepositPanel"))$id("wlDepositPanel").style.display=isW?"none":"block";if($id("wlWithdrawPanel"))$id("wlWithdrawPanel").style.display=isW?"block":"none";
     if(isW)switchWdMode(wdMode);
     paintBalances();
   }
-  function switchWdMode(mode){wdMode=mode==="upi"?"upi":"bank";wdModeBank.classList.toggle("active",wdMode==="bank");wdModeUpi.classList.toggle("active",wdMode==="upi");wdBankFields.style.display=wdMode==="bank"?"block":"none";wdUpiFields.style.display=wdMode==="upi"?"block":"none"}
-  function setDepAmt(v){depAmt.value=v}
-  function openDepositModal(presetAmt){const v=Number(presetAmt||depAmt.value||500);modDepAmt.value=v>0?v:500;modDepUtr.value="";ripDepModal.classList.add("open");qrIdx=0;updateQrView();clearInterval(qrTimer);qrTimer=setInterval(()=>{qrIdx=(qrIdx+1)%QR_CODES.length;updateQrView()},60000)}
-  function updateQrView(){const img=QR_CODES[qrIdx];depQrImg.src=img;wlFrontQrImg.src=img;wlQrBadge.textContent=`QR #${qrIdx+1} Active`}
-  function closeDepositModal(){clearInterval(qrTimer);ripDepModal.classList.remove("open")}
+  function switchWdMode(mode){wdMode=mode==="upi"?"upi":"bank";$id("wdModeBank")?.classList.toggle("active",wdMode==="bank");$id("wdModeUpi")?.classList.toggle("active",wdMode==="upi");if($id("wdBankFields"))$id("wdBankFields").style.display=wdMode==="bank"?"block":"none";if($id("wdUpiFields"))$id("wdUpiFields").style.display=wdMode==="upi"?"block":"none"}
+  function setDepAmt(v){if($id("depAmt"))$id("depAmt").value=v}
+  function openDepositModal(presetAmt){const v=Number(presetAmt||$id("depAmt")?.value||500);if($id("modDepAmt"))$id("modDepAmt").value=v>0?v:500;if($id("modDepUtr"))$id("modDepUtr").value="";$id("ripDepModal")?.classList.add("open");qrIdx=0;updateQrView();clearInterval(qrTimer);qrTimer=setInterval(()=>{qrIdx=(qrIdx+1)%QR_CODES.length;updateQrView()},60000)}
+  function updateQrView(){const img=QR_CODES[qrIdx];if($id("depQrImg"))$id("depQrImg").src=img;if($id("wlFrontQrImg"))$id("wlFrontQrImg").src=img;if($id("wlQrBadge"))$id("wlQrBadge").textContent=`QR #${qrIdx+1} Active`}
+  function closeDepositModal(){clearInterval(qrTimer);$id("ripDepModal")?.classList.remove("open")}
   function copyActiveUpi(){navigator.clipboard?.writeText(UPI_LIST[qrIdx%UPI_LIST.length]);toast("Active UPI ID copied!")}
-  function startCircularTimer(totalSec=300){clearInterval(wdTimer);let left=totalSec;wlTimerCard.style.display="block";const paint=()=>{wlTimerText.textContent=`${String(Math.floor(left/60)).padStart(2,"0")}:${String(left%60).padStart(2,"0")}`;wlCircleTimer.style.setProperty("--p",`${Math.max(0,(left/totalSec)*100)}%`)};paint();wdTimer=setInterval(()=>{left--;paint();if(left<=0)clearInterval(wdTimer)},1000)}
-  function backFromTimer(){clearInterval(wdTimer);wlTimerCard.style.display="none";openWalletMode("deposit")}
+  function startCircularTimer(totalSec=300){clearInterval(wdTimer);let left=totalSec;if($id("wlTimerCard"))$id("wlTimerCard").style.display="block";const paint=()=>{if($id("wlTimerText"))$id("wlTimerText").textContent=`${String(Math.floor(left/60)).padStart(2,"0")}:${String(left%60).padStart(2,"0")}`;$id("wlCircleTimer")?.style.setProperty("--p",`${Math.max(0,(left/totalSec)*100)}%`)};paint();wdTimer=setInterval(()=>{left--;paint();if(left<=0)clearInterval(wdTimer)},1000)}
+  function backFromTimer(){clearInterval(wdTimer);if($id("wlTimerCard"))$id("wlTimerCard").style.display="none";openWalletMode("deposit")}
   async function isDuplicateUtr(utr){
     const [pDep,dep]=await Promise.all([rtdbGet("pendingDeposits"),rtdbGet("deposits")]);
     const inP=pDep&&Object.values(pDep).some(d=>String(d?.utr||"")===utr);
@@ -721,20 +722,19 @@
   }
   async function submitDepositRequest(){
     if(_depSubmitting)return;
-    const amt=Number(modDepAmt.value||0),utr=String(modDepUtr.value||"").replace(/\D/g,"").slice(0,12),file=modDepFile.files?.[0]||null;
+    const amt=Number($id("modDepAmt")?.value||0),utr=String($id("modDepUtr")?.value||"").replace(/\D/g,"").slice(0,12),file=$id("modDepFile")?.files?.[0]||null;
     const btn=document.querySelector("#ripDepModal .btn-gold");
     if(amt<100)return toast("Minimum deposit ₹100.");
     if(!/^\d{12}$/.test(utr))return toast("UTR must be exact 12 digits.");
-    _depSubmitting=true;
-    if(btn){btn.disabled=true;btn.textContent="Submitting..."}
+    _depSubmitting=true;if(btn){btn.disabled=true;btn.textContent="Submitting..."}
     try{
       if(await isDuplicateUtr(utr)){toast("Duplicate 12-digit UTR already used.");return}
-      const stamp=nowStamp(),depId="DEP_"+Date.now(),activeUpi=UPI_LIST[qrIdx%UPI_LIST.length],p10=phoneKey(member?.mobile);
-      const payload={id:depId,phone:`+91 ${p10}`,name:member?.full_name||"Member",userName:member?.full_name||"Member",utr,amount:amt,upiUsed:activeUpi,status:"PENDING",processed:false,timestamp:`${stamp.date} ${stamp.time}`,createdAt:Date.now()};
+      const stamp=nowStamp(),depId="DEP_"+Date.now(),activeUpi=UPI_LIST[qrIdx%UPI_LIST.length],k=phoneKey(member?.mobile);
+      const payload={id:depId,phone:`+91 ${k}`,name:member?.full_name||"Member",userName:member?.full_name||"Member",utr,amount:amt,upiUsed:activeUpi,status:"PENDING",processed:false,timestamp:`${stamp.date} ${stamp.time}`,createdAt:Date.now()};
       await Promise.all([rtdbPatch(`pendingDeposits/${depId}`,payload),ripRecordDepositLedger(depId,payload)]);
       pushTx("DEPOSIT",amt,`UTR ${utr}`,"PENDING",utr);
       closeDepositModal();renderTxHistory();startCircularTimer(300);
-      const caption=`💰 <b>NEW DEPOSIT REQUEST - REALTYINVESTPRO</b>\n\n👤 User: ${payload.name}\n📱 Mobile: +91 ${p10}\n💵 Amount: ₹${amt.toFixed(2)}\n🔢 UTR No: <code>${utr}</code>\n🏦 UPI ID: <code>${activeUpi}</code>\n🆔 Deposit ID: <code>${depId}</code>\n⏰ Time: ${stamp.time}\n\nTap below to Approve or Reject:`;
+      const caption=`💰 <b>NEW DEPOSIT REQUEST - REALTYINVESTPRO</b>\n\n👤 User: ${payload.name}\n📱 Mobile: +91 ${k}\n💵 Amount: ₹${amt.toFixed(2)}\n🔢 UTR No: <code>${utr}</code>\n🏦 UPI ID: <code>${activeUpi}</code>\n🆔 Deposit ID: <code>${depId}</code>\n⏰ Time: ${stamp.time}\n\nTap below to Approve or Reject:`;
       const kb={inline_keyboard:[[{text:"✅ Approve Deposit",callback_data:`approve_dep:${depId}`},{text:"❌ Reject Deposit",callback_data:`reject_dep:${depId}`}]]};
       const sent=file?await tgSendPhoto(file,caption,kb):await tgSendMessage(caption,kb);
       if(!sent)toast("Telegram alert check: verify bot /start on 9251859190");
@@ -742,22 +742,22 @@
     finally{_depSubmitting=false;if(btn){btn.disabled=false;btn.textContent="Submit"}}
   }
   async function submitWithdraw(){
-    const amt=Number(wdAmt.value||0);if(amt<300)return toast("Minimum withdrawal is ₹300.");
-    const p10=phoneKey(member?.mobile),dbState=(await rtdbGet(`users/${p10}/state`))||{},earn=Number(dbState.earningsBalance??member?.earning_balance??0);
+    const amt=Number($id("wdAmt")?.value||0);if(amt<300)return toast("Minimum withdrawal is ₹300.");
+    const k=phoneKey(member?.mobile),dbState=(await rtdbGet(`users/${k}/state`))||{},earn=Number(dbState.earningsBalance??member?.earning_balance??0);
     if(amt>earn)return toast("Insufficient earning balance.");
     let holderName="",account="",ifsc="UPI";
-    if(wdMode==="bank"){holderName=(wdHolderName.value||member?.full_name||"").trim();const b=wdBankName.value.trim(),a1=wdAccNo.value.trim(),a2=wdAccConfirm.value.trim();ifsc=wdIfsc.value.trim().toUpperCase();if(!holderName||!b||!a1||!a2||!ifsc||a1!==a2)return toast("Check bank details & confirm account no.");account=`${b} | ${a1}`}
-    else{holderName=(wdUpiHolder.value||member?.full_name||"").trim();const u=wdUpiId.value.trim();if(!holderName||!u.includes("@"))return toast("Enter valid UPI ID.");account=u}
+    if(wdMode==="bank"){holderName=($id("wdHolderName")?.value||member?.full_name||"").trim();const b=$id("wdBankName")?.value.trim(),a1=$id("wdAccNo")?.value.trim(),a2=$id("wdAccConfirm")?.value.trim();ifsc=$id("wdIfsc")?.value.trim().toUpperCase();if(!holderName||!b||!a1||!a2||!ifsc||a1!==a2)return toast("Check bank details & confirm account no.");account=`${b} | ${a1}`}
+    else{holderName=($id("wdUpiHolder")?.value||member?.full_name||"").trim();const u=$id("wdUpiId")?.value.trim();if(!holderName||!u.includes("@"))return toast("Enter valid UPI ID.");account=u}
     const stamp=nowStamp(),wdId="WD_"+Date.now(),nextEarn=earn-amt,nextWdTotal=Number(dbState.totalWithdrawn??member?.total_withdrawn??0)+amt;
-    await rtdbPatch(`users/${p10}/state`,{earningsBalance:nextEarn,totalWithdrawn:nextWdTotal,lastDeductionAt:new Date().toISOString()});
+    await rtdbPatch(`users/${k}/state`,{earningsBalance:nextEarn,totalWithdrawn:nextWdTotal,lastDeductionAt:new Date().toISOString()});
     await sb.from("members").update({earning_balance:nextEarn,total_withdrawn:nextWdTotal}).eq("id",member.id);
-    const payload={id:wdId,phone:`+91 ${p10}`,name:member.full_name||"Member",amount:amt,holderName,account,ifsc,status:"PENDING",processed:false,timestamp:`${stamp.date} ${stamp.time}`};
+    const payload={id:wdId,phone:`+91 ${k}`,name:member.full_name||"Member",amount:amt,holderName,account,ifsc,status:"PENDING",processed:false,timestamp:`${stamp.date} ${stamp.time}`};
     await Promise.all([rtdbPatch(`pendingWithdrawals/${wdId}`,payload),ripRecordWithdrawLedger(wdId,payload)]);
-    pushTx("WITHDRAW",amt,account,"PENDING");wdAmt.value="";member.earning_balance=nextEarn;member.total_withdrawn=nextWdTotal;paintBalances();renderTxHistory();startCircularTimer(300);
-    await tgSendMessage(`🏧 <b>NEW WITHDRAWAL REQUEST - REALTYINVESTPRO</b>\n\n👤 User: ${payload.name}\n📱 Mobile: +91 ${p10}\n💵 Amount: ₹${amt.toFixed(2)}\n👤 Holder: ${holderName}\n🏦 Account / UPI: <code>${account}</code>\n🏛️ IFSC: <code>${ifsc}</code>\n🆔 Request ID: <code>${wdId}</code>\n⏰ Time: ${stamp.time}`,{inline_keyboard:[[{text:"✅ Approve Withdrawal",callback_data:`approve_wd:${wdId}`},{text:"❌ Reject Withdrawal",callback_data:`reject_wd:${wdId}`}]]});
+    pushTx("WITHDRAW",amt,account,"PENDING");if($id("wdAmt"))$id("wdAmt").value="";member.earning_balance=nextEarn;member.total_withdrawn=nextWdTotal;paintBalances();renderTxHistory();startCircularTimer(300);
+    await tgSendMessage(`🏧 <b>NEW WITHDRAWAL REQUEST - REALTYINVESTPRO</b>\n\n👤 User: ${payload.name}\n📱 Mobile: +91 ${k}\n💵 Amount: ₹${amt.toFixed(2)}\n👤 Holder: ${holderName}\n🏦 Account / UPI: <code>${account}</code>\n🏛️ IFSC: <code>${ifsc}</code>\n🆔 Request ID: <code>${wdId}</code>\n⏰ Time: ${stamp.time}`,{inline_keyboard:[[{text:"✅ Approve Withdrawal",callback_data:`approve_wd:${wdId}`},{text:"❌ Reject Withdrawal",callback_data:`reject_wd:${wdId}`}]]});
   }
   function pushTx(type,amount,note,status,utr=""){if(!member)return;const k="rip_tx_"+member.id,arr=JSON.parse(localStorage.getItem(k)||"[]");arr.unshift({type,amount,note,status,utr,dt:new Date().toLocaleDateString("en-IN",{day:"2-digit",month:"short"})});localStorage.setItem(k,JSON.stringify(arr.slice(0,25)));txHistory=arr.slice(0,25)}
-  function renderTxHistory(){if(!member)return;txHistory=JSON.parse(localStorage.getItem("rip_tx_"+member.id)||"[]");if(!txHistory.length){wlHistoryList.innerHTML=`<div style="text-align:center;font-size:11px;color:#b9d4c9">No transactions yet.</div>`;return}wlHistoryList.innerHTML=txHistory.map(x=>`<div class="rip-wd-row"><span><b style="color:#fff">${x.type} • ₹${Number(x.amount).toLocaleString("en-IN")}</b><br><span style="color:#9ad6b7;font-size:9.5px">${x.note} • ${x.dt}</span></span><span class="rip-ver">${x.status}</span></div>`).join("")}
+  function renderTxHistory(){if(!member)return;txHistory=JSON.parse(localStorage.getItem("rip_tx_"+member.id)||"[]");const el=$id("wlHistoryList");if(!el)return;if(!txHistory.length){el.innerHTML=`<div style="text-align:center;font-size:11px;color:#b9d4c9">No transactions yet.</div>`;return}el.innerHTML=txHistory.map(x=>`<div class="rip-wd-row"><span><b style="color:#fff">${x.type} • ₹${Number(x.amount).toLocaleString("en-IN")}</b><br><span style="color:#9ad6b7;font-size:9.5px">${x.note} • ${x.dt}</span></span><span class="rip-ver">${x.status}</span></div>`).join("")}
   function inviteUrl(){return `${location.origin}${location.pathname}?ref=${encodeURIComponent(member?.referral_code||"")}`}
   function ripCopyRef(){navigator.clipboard?.writeText(inviteUrl());toast("Invite link copied!")}
   function ripShareWA(){window.open(`https://wa.me/?text=${encodeURIComponent(inviteUrl())}`,"_blank","noopener")}
@@ -766,48 +766,48 @@
   async function loadTeam(){
     if(!member)return;
     const refCode=String(member.referral_code||"").trim().toUpperCase();
-    if(!refCode){ripTeamCount.textContent="0";accTeam.textContent="0";tmTotal.textContent="0";tmL1.textContent="0";return}
+    if(!refCode){["ripTeamCount","accTeam","tmTotal","tmL1"].forEach(i=>{if($id(i))$id(i).textContent="0"});return}
     const{data:l1}=await sb.from("members").select("id,full_name,referral_code,referred_by,total_invested,level,created_at").ilike("referred_by",refCode);
     teamRows=(l1||[]).map(x=>({...x,lvl:"L1"}));
     const activeCnt=teamRows.filter(r=>Number(r.total_invested||0)>0).length;
     const comm=teamRows.reduce((s,r)=>s+Number(r.total_invested||0)*0.10,0);
-    ripTeamCount.textContent=teamRows.length;accTeam.textContent=teamRows.length;tmTotal.textContent=teamRows.length;
-    tmActive.textContent=activeCnt;tmComm.textContent=fmt(comm);tmL1.textContent=teamRows.length;tmL1Sub.textContent=`${teamRows.length} Members`;
-    tmProgLbl.textContent=`${Math.min(teamRows.length,10)} / 10`;tmProgBar.style.width=`${Math.min(100,teamRows.length*10)}%`;
+    if($id("ripTeamCount"))$id("ripTeamCount").textContent=teamRows.length;if($id("accTeam"))$id("accTeam").textContent=teamRows.length;if($id("tmTotal"))$id("tmTotal").textContent=teamRows.length;
+    if($id("tmActive"))$id("tmActive").textContent=activeCnt;if($id("tmComm"))$id("tmComm").textContent=fmt(comm);if($id("tmL1"))$id("tmL1").textContent=teamRows.length;if($id("tmL1Sub"))$id("tmL1Sub").textContent=`${teamRows.length} Members`;
+    if($id("tmProgLbl"))$id("tmProgLbl").textContent=`${Math.min(teamRows.length,10)} / 10`;if($id("tmProgBar"))$id("tmProgBar").style.width=`${Math.min(100,teamRows.length*10)}%`;
     renderTeamList();
   }
   function filterTeam(f){teamFilter=f;document.querySelectorAll(".tm-fbtn").forEach(b=>b.classList.toggle("active",b.dataset.tf===f));renderTeamList()}
-  function renderTeamList(){const rows=teamFilter==="ACTIVE"?teamRows.filter(r=>Number(r.total_invested||0)>0):teamRows;if(!rows.length){tmMemberList.innerHTML=`<div class="rip-box" style="text-align:center;font-size:11.5px;color:#b9d4c9">No members yet.</div>`;return}tmMemberList.innerHTML=rows.map(r=>`<div class="tm-member"><div class="tm-m-left"><span class="tm-m-av">${(r.full_name||"M")[0].toUpperCase()}</span><div><b style="font-size:12px;color:#fff">${maskName(r.full_name)}</b><div style="font-size:9.5px;color:#9ad6b7">${r.lvl}</div></div></div><span class="rip-ver">₹${Number(r.total_invested||0).toLocaleString("en-IN")}</span></div>`).join("")}
+  function renderTeamList(){const el=$id("tmMemberList");if(!el)return;const rows=teamFilter==="ACTIVE"?teamRows.filter(r=>Number(r.total_invested||0)>0):teamRows;if(!rows.length){el.innerHTML=`<div class="rip-box" style="text-align:center;font-size:11.5px;color:#b9d4c9">No members yet.</div>`;return}el.innerHTML=rows.map(r=>`<div class="tm-member"><div class="tm-m-left"><span class="tm-m-av">${(r.full_name||"M")[0].toUpperCase()}</span><div><b style="font-size:12px;color:#fff">${maskName(r.full_name)}</b><div style="font-size:9.5px;color:#9ad6b7">${r.lvl}</div></div></div><span class="rip-ver">₹${Number(r.total_invested||0).toLocaleString("en-IN")}</span></div>`).join("")}
 </script>
 <!-- PART 11 / 12 : LIVE WITHDRAWALS, SUPPORT DESK, NAVIGATION, SAFE LOGOUT & BOOT -->
 <script>
   function nextWithdrawalEntry(){const base=WD_POOL[wdCursor++%WD_POOL.length];const amt=Math.max(2000,Math.min(20000,base.amt+Math.floor(Math.random()*600)-300));return{name:`${maskWord(base.first)} ${maskWord(base.last)}`,amt:"₹"+amt.toLocaleString("en-IN"),mode:"Bank Transfer",utr:"UTR •••••"+String(Math.floor(1000+Math.random()*9000))}}
   function initWithdrawals(){recentWd=Array.from({length:5},nextWithdrawalEntry);renderWithdrawals(true)}
   function tickWithdrawals(){recentWd=[nextWithdrawalEntry(),...recentWd.slice(0,4)];renderWithdrawals(true)}
-  function renderWithdrawals(h){const top=recentWd[0];if(top){ripLiveText.innerHTML=`${top.name} • <span class="rip-live-amt">${top.amt}</span> • ${top.mode}`;ripLiveUtr.textContent=top.utr}if(ripRecentWdList)ripRecentWdList.innerHTML=recentWd.map((it,i)=>`<div class="rip-wd-row ${h&&i===0?'hot':''}"><span><b style="color:#f5fbf8">${it.name}</b><br><span style="color:#9ad6b7;font-size:9.5px">${it.mode} • ${it.utr}</span></span><b style="color:#f4cf6a;font-size:12px">${it.amt}</b></div>`).join("")}
-  function ripOpenChat(){chatMiss=0;escBox.innerHTML="";chatMsgs.innerHTML=`<div class="chat-b chat-in">Welcome to RealtyInvestPro Desk.</div>`;chatFull.classList.add("open")}
-  function sendChat(preset){const inp=document.getElementById("chatInp"),q=(preset||inp.value||"").trim();if(!q)return;chatMsgs.innerHTML+=`<div class="chat-b chat-out">${q}</div>`;if(!preset)inp.value="";setTimeout(()=>{chatMsgs.innerHTML+=`<div class="chat-b chat-in">12-digit UTR & min ₹300 withdrawal are synced to Telegram for approval.</div>`;chatMsgs.scrollTop=chatMsgs.scrollHeight},350)}
-  function ripTab(t){ripDD.classList.remove("open");document.querySelectorAll(".rip-nav button").forEach(b=>b.classList.toggle("active",b.dataset.nav===t));rip-home.style.display=t==="home"?"block":"none";rip-invest.style.display=t==="invest"?"block":"none";rip-team.style.display=t==="team"?"flex":"none";rip-wallet.style.display=t==="wallet"?"flex":"none";rip-account.style.display=t==="account"?"flex":"none";window.scrollTo({top:0,behavior:"instant"});if(t==="account"||t==="wallet")refreshMember();if(t==="invest")renderPlans();if(t==="team")loadTeam()}
-  function ripToggleDD(){ripDD.classList.toggle("open")}
-  function ripScrollTo(id){document.getElementById(id)?.scrollIntoView({behavior:"smooth",block:"start"})}
+  function renderWithdrawals(h){const top=recentWd[0];if(top){if($id("ripLiveText"))$id("ripLiveText").innerHTML=`${top.name} • <span class="rip-live-amt">${top.amt}</span> • ${top.mode}`;if($id("ripLiveUtr"))$id("ripLiveUtr").textContent=top.utr}if($id("ripRecentWdList"))$id("ripRecentWdList").innerHTML=recentWd.map((it,i)=>`<div class="rip-wd-row ${h&&i===0?'hot':''}"><span><b style="color:#f5fbf8">${it.name}</b><br><span style="color:#9ad6b7;font-size:9.5px">${it.mode} • ${it.utr}</span></span><b style="color:#f4cf6a;font-size:12px">${it.amt}</b></div>`).join("")}
+  function ripOpenChat(){chatMiss=0;if($id("escBox"))$id("escBox").innerHTML="";if($id("chatMsgs"))$id("chatMsgs").innerHTML=`<div class="chat-b chat-in">Welcome to RealtyInvestPro Desk.</div>`;$id("chatFull")?.classList.add("open")}
+  function sendChat(preset){const inp=$id("chatInp"),q=(preset||inp?.value||"").trim();if(!q)return;if($id("chatMsgs"))$id("chatMsgs").innerHTML+=`<div class="chat-b chat-out">${q}</div>`;if(!preset&&inp)inp.value="";setTimeout(()=>{if($id("chatMsgs")){$id("chatMsgs").innerHTML+=`<div class="chat-b chat-in">12-digit UTR & min ₹300 withdrawal are synced to Telegram for approval.</div>`;$id("chatMsgs").scrollTop=$id("chatMsgs").scrollHeight}},350)}
+  function ripTab(t){$id("ripDD")?.classList.remove("open");document.querySelectorAll(".rip-nav button").forEach(b=>b.classList.toggle("active",b.dataset.nav===t));const d={home:"block",invest:"block",team:"flex",wallet:"flex",account:"flex"};["home","invest","team","wallet","account"].forEach(k=>{const el=$id("rip-"+k);if(el)el.style.display=k===t?d[k]:"none"});window.scrollTo({top:0,behavior:"instant"});if(t==="account"||t==="wallet")refreshMember();if(t==="invest")renderPlans();if(t==="team")loadTeam()}
+  function ripToggleDD(){$id("ripDD")?.classList.toggle("open")}
+  function ripScrollTo(id){$id(id)?.scrollIntoView({behavior:"smooth",block:"start"})}
   function ripToggleMask(){masked=!masked;paintBalances()}
-  function ripOpenNotifs(){ripModalTitle.textContent="Notifications";ripModalExtra.innerHTML="";ripModalBody.innerHTML=`<div style="background:#072c21;border:1px solid rgba(244,207,106,.4);border-radius:10px;padding:8px"><b style="color:#f4cf6a">11 UAE Plans Live</b><br><span style="font-size:11px;color:#b9d4c9">Recharge balance only</span></div>`;ripModal.classList.add("open")}
+  function ripOpenNotifs(){$id("ripModalTitle").textContent="Notifications";$id("ripModalExtra").innerHTML="";$id("ripModalBody").innerHTML=`<div style="background:#072c21;border:1px solid rgba(244,207,106,.4);border-radius:10px;padding:8px"><b style="color:#f4cf6a">11 UAE Plans Live</b><br><span style="font-size:11px;color:#b9d4c9">Recharge balance only</span></div>`;$id("ripModal").classList.add("open")}
   async function ripLogout(){
     if(member){
-      const p10=phoneKey(member.mobile),stamp=nowStamp();
+      const k=phoneKey(member.mobile),stamp=nowStamp();
       localStorage.setItem("rip_cached_member",JSON.stringify(member));
       await Promise.all([
-        ripSafeStateMerge(p10,{rechargeBalance:Number(member.recharge_balance||0),earningsBalance:Number(member.earning_balance||0),totalInvested:Number(member.total_invested||0),totalWithdrawn:Number(member.total_withdrawn||0)}),
-        rtdbPatch(`users/${p10}/login`,{loggedIn:false,lastLogoutAt:Date.now(),lastLogoutDate:`${stamp.date} ${stamp.time}`})
+        ripSafeStateMerge(k,{rechargeBalance:Number(member.recharge_balance||0),earningsBalance:Number(member.earning_balance||0),totalInvested:Number(member.total_invested||0),totalWithdrawn:Number(member.total_withdrawn||0)}),
+        rtdbPatch(`users/${k}/login`,{loggedIn:false,lastLogoutAt:Date.now(),lastLogoutDate:`${stamp.date} ${stamp.time}`})
       ]);
     }
     localStorage.removeItem("rip_member_id");
-    member=null;appShell.classList.remove("active");ripNav.classList.remove("show");
-    document.getElementById("screen-auth").style.display="flex";
+    member=null;$id("appShell")?.classList.remove("active");$id("ripNav")?.classList.remove("show");
+    if($id("screen-auth"))$id("screen-auth").style.display="flex";
     switchAuthTab("login");
     toast("Logged out safely. Data preserved.");
   }
-  document.addEventListener("click",e=>{if(!e.target.closest(".lang-wrap"))langMenu.classList.remove("open");if(!e.target.closest(".rip-top-r"))ripDD.classList.remove("open")});
+  document.addEventListener("click",e=>{if(!e.target.closest(".lang-wrap"))$id("langMenu")?.classList.remove("open");if(!e.target.closest(".rip-top-r"))$id("ripDD")?.classList.remove("open")});
   captureRefFromUrl();renderLangMenu();setLang(activeLang);mountAndPreloadCerts();renderPlans();initWithdrawals();
   setInterval(tickWithdrawals,3000);setInterval(()=>{if(member)ripSyncLiveStateFromDb()},5000);restoreSession();
 </script>
